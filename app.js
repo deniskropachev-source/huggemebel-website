@@ -25,7 +25,7 @@ if (catalogueLink) {
     </div>
     <div class="menu-level menu-level-two">
       <div class="menu-item has-sub"><a href="divany/">Диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории диванов" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="divany/">Все диваны</a><a href="uglovye-divany/">Угловые диваны</a><a href="divany/luna/">Luna</a><a href="divany/nord/">Nord</a></div>
+        <div class="menu-level menu-level-three"><a href="divany/">Прямые диваны</a><a href="uglovye-divany/">Угловые диваны</a><a href="divany/luna/">Диван Luna</a><a href="divany/nord/">Диван Nord</a></div>
       </div>
       <div class="menu-item has-sub"><a href="kresla/">Кресла</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории кресел" aria-expanded="false">›</button>
         <div class="menu-level menu-level-three"><a href="kresla/">Все кресла</a><a href="kresla/01/">Модель 01</a><a href="kresla/02/">Модель 02</a></div>
