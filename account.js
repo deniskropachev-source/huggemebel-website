@@ -39,3 +39,16 @@ roleLinks?.addEventListener('click',event=>{
  event.preventDefault();
  openTab(link.getAttribute('href').replace('#panel-',''));
 });
+
+
+/* Expandable order cards and their status timelines */
+document.querySelectorAll('.order-detail-toggle').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const panel=document.getElementById(button.getAttribute('aria-controls'));
+  if(!panel)return;
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!expanded));
+  panel.hidden=expanded;
+  button.innerHTML=expanded?'Подробнее <span>＋</span>':'Свернуть <span>−</span>';
+ });
+});
