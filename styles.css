@@ -446,3 +446,48 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .account-role{padding:0 8px;font-size:10px}
  .role-workspace-links{min-width:0}
 }
+
+
+/* Order tracking: milestones, approvals and production release gate */
+.order-demo-notice{margin:0 0 18px}
+.order-detail-card{margin:0 0 14px;background:#fff;border:1px solid var(--line)}
+.order-detail-card>.order-row{margin:0;padding:17px 19px;display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;align-items:center;gap:14px}
+.order-detail-card .order-main{min-width:0}
+.order-detail-toggle{
+ border:1px solid var(--line);background:transparent;color:var(--ink);
+ min-height:36px;padding:0 12px;font:600 10px var(--font-body);cursor:pointer;
+}
+.order-detail-toggle:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.order-detail-toggle span{margin-left:7px}
+.order-detail-content{padding:22px 24px 25px;border-top:1px solid var(--line)}
+.order-detail-content[hidden]{display:none}
+.order-detail-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.order-detail-summary>div{padding:13px;background:#f4f3ef}
+.order-detail-summary span{display:block;margin-bottom:7px;color:#718087;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.order-detail-summary b{font-size:11px;line-height:1.5}
+.order-detail-content h3{margin:0 0 18px;font-size:16px}
+.order-timeline{position:relative;display:grid;gap:0;list-style:none;margin:0 0 23px;padding:0}
+.order-timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:15px;width:1px;background:#d7dfdf}
+.order-timeline li{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr);gap:14px;padding:0 0 20px}
+.order-timeline li:last-child{padding-bottom:0}
+.timeline-dot{position:relative;z-index:1;width:13px;height:13px;border:1px solid #aebbbc;border-radius:50%;background:#fff}
+.order-timeline li.is-complete .timeline-dot{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.order-timeline li.is-active .timeline-dot{border:3px solid var(--blue);background:#fff}
+.order-timeline li b{display:block;font-size:12px;line-height:1.4}
+.order-timeline li small{display:block;margin-top:4px;color:#718087;font-size:10px;line-height:1.6}
+.order-timeline li:not(.is-complete):not(.is-active){opacity:.72}
+.order-timeline li.timeline-gated{opacity:1}
+.order-timeline li.timeline-gated b:after{content:" · обязательные условия";color:#718087;font-size:9px;font-weight:400}
+.order-gate-note{padding:17px 19px;background:#f4f3ef;border-left:3px solid var(--blue)}
+.order-gate-note b{font-size:12px}
+.order-gate-note p,.order-detail-hint{margin:7px 0 0;color:#66747a;font-size:11px;line-height:1.8}
+.order-detail-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
+.order-detail-actions a{font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.order-detail-actions a:hover{color:#317e96}
+@media(max-width:700px){
+ .order-detail-card>.order-row{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:14px}
+ .order-detail-card .status-pill{grid-column:2;justify-self:start}
+ .order-detail-toggle{grid-column:3;grid-row:1/3}
+ .order-detail-summary{grid-template-columns:1fr}
+ .order-detail-content{padding:18px 15px}
+}
