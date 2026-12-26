@@ -1,4 +1,4 @@
-const searchField=document.getElementById('catalog-search');
+const searchField=document.getElementById('site-search-input');
 const filterButtons=[...document.querySelectorAll('.filter-chip')];
 const tiles=[...document.querySelectorAll('.catalog-tile')];
 const empty=document.getElementById('catalog-empty');
@@ -11,7 +11,7 @@ const searchTerms={
  pouf:'пуф пуфы пуфик пуфики зона отдыха лаунж кафе отель гостиница дополнительное место',
  modular:'модульный модульные модуль диван диваны конфигурация секционный ресторан отель лаунж общественное пространство'
 };
-const normalize=value=>value.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9\s-]/gi,' ').replace(/\s+/g,' ').trim();
+const normalize=value=>value.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9\\s-]/gi,' ').replace(/\\s+/g,' ').trim();
 function filterCatalog(){
  const q=normalize(searchField?.value||'');
  const words=q.split(' ').filter(word=>word&&!['для','и','в','на','по','с','из','под'].includes(word));
