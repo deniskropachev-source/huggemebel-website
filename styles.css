@@ -629,3 +629,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Transparent preliminary price breakdown */
 .price-breakdown{margin:18px 0;padding:16px;border:1px solid #d9dedb;background:#fff;display:grid;gap:10px}.price-breakdown>div{display:flex;justify-content:space-between;gap:12px;font-size:13px}.price-breakdown b{text-align:right}.price-breakdown .configuration-total{border-top:1px solid #d9dedb;padding-top:12px;margin:0;font-size:18px}.price-breakdown small{color:#536168;font-size:11px}
+
+/* Cart prototype */
+.cart-page{padding-top:40px;padding-bottom:60px}.cart-item{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid #d9dedb}.cart-item h2{font-size:22px}.cart-item input{width:80px;padding:8px;border:1px solid #d9dedb}.cart-item button{padding:10px;border:1px solid #d9dedb;background:#fff;color:#17252b;cursor:pointer}.cart-summary{font-size:22px;font-weight:700;margin:24px 0}#add-to-cart{width:100%;margin-bottom:8px;cursor:pointer}#cart-feedback{font-size:13px}@media(max-width:650px){.cart-item{grid-template-columns:1fr 1fr}.cart-item>div{grid-column:1/-1}.nav-actions{flex-wrap:wrap}}
