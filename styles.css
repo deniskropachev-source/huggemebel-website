@@ -119,3 +119,27 @@
 .header-bottom .menu-toggle{display:none}
 @media(max-width:1100px) and (min-width:801px){.header-top .nav-actions,.header-top .catalog-nav-actions{gap:10px}.header-top .site-search{width:145px}.header-top .nav-config-cta{padding:0 14px}}
 @media(max-width:800px){.header-top{min-height:68px;gap:10px}.header-top .nav-actions,.header-top .catalog-nav-actions{display:none}.header-bottom{min-height:0;justify-content:flex-end;padding:0 16px}.header-bottom .menu-toggle{display:block;margin-left:auto}.header-bottom .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:20px 24px;flex-direction:column;align-items:stretch;gap:18px;border-top:1px solid var(--line);box-shadow:0 12px 24px #17252b18}.header-bottom .menu.open{display:flex}.header-bottom .menu .nav-config-mobile{display:block}.header-bottom .menu .nav-config-mobile{padding:14px;background:var(--ink);color:#fff;text-align:center}}
+
+/* HuggeMebel Typography System 1.0 — Onest + Literata */
+:root{
+ --font-body:"Onest",Arial,sans-serif;
+ --font-display:"Literata",Georgia,serif;
+}
+html,body,button,input,select,textarea{
+ font-family:var(--font-body);
+}
+body{font-weight:400;letter-spacing:-.012em}
+.brand,.menu,.nav-phone,.nav-account,.nav-config-cta,.button,
+input,select,textarea{font-family:var(--font-body)}
+.hero h1,.hero h1 em,.intro h2 em,.section h2 em,.horeca h2 em,
+.contact h2 em,.brief-hero h1 em,.brief-aside-card h3 em,
+.product-title em,.editorial-heading em{
+ font-family:var(--font-display);
+ font-weight:400;
+}
+.hero h1{font-family:var(--font-body);font-weight:600;letter-spacing:-.055em}
+.hero h1 em{font-style:italic;letter-spacing:-.045em}
+h1,h2,h3,h4{font-family:var(--font-body);font-weight:600;letter-spacing:-.045em}
+p,li{font-family:var(--font-body)}
+.button{font-weight:700;letter-spacing:-.01em}
+.eyebrow,.card-number,.hero-index{font-family:var(--font-body);letter-spacing:.12em}
