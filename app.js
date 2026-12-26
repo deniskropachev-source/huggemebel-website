@@ -67,7 +67,7 @@ if (catalogueLink) {
 
 // Both audience entry points intentionally open the shared catalogue.
 if (menu) menu.querySelectorAll('a').forEach(link => {
-  const label = link.textContent.trim().replace(/\\s+/g, ' ');
+  const label = link.textContent.trim().replace(/\s+/g, ' ');
   if (label === 'Для дома' || label === 'HoReCa' || label === 'Для HoReCa') link.setAttribute('href', 'catalog.html');
 });
 const year = document.getElementById('year');
