@@ -12,6 +12,51 @@ if (toggle && menu) {
     toggle.textContent = '☰';
   }));
 }
+
+/* Three-level catalogue navigation */
+const catalogueLink = menu && Array.from(menu.querySelectorAll(':scope > a')).find(link => link.textContent.trim() === 'Каталог');
+if (catalogueLink) {
+  const dropdown = document.createElement('div');
+  dropdown.className = 'menu-dropdown';
+  dropdown.innerHTML = `
+    <div class="menu-dropdown-head">
+      <a class="menu-dropdown-main" href="catalog.html">Каталог</a>
+      <button class="menu-sub-toggle" type="button" aria-label="Открыть категории каталога" aria-expanded="false">⌄</button>
+    </div>
+    <div class="menu-level menu-level-two">
+      <div class="menu-item has-sub"><a href="divany/">Диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории диванов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="divany/">Все диваны</a><a href="uglovye-divany/">Угловые диваны</a><a href="divany/luna/">Luna</a><a href="divany/nord/">Nord</a></div>
+      </div>
+      <div class="menu-item has-sub"><a href="kresla/">Кресла</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории кресел" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="kresla/">Все кресла</a><a href="kresla/01/">Модель 01</a><a href="kresla/02/">Модель 02</a></div>
+      </div>
+      <div class="menu-item has-sub"><a href="modulnye-divany/">Модульные диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории модульных диванов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="modulnye-divany/">Все модульные диваны</a><a href="modulnye-divany/01/">Модель 01</a><a href="modulnye-divany/02/">Модель 02</a></div>
+      </div>
+      <div class="menu-item has-sub"><a href="banketki/">Банкетки</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории банкеток" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="banketki/">Все банкетки</a><a href="banketki/01/">Модель 01</a><a href="banketki/02/">Модель 02</a></div>
+      </div>
+      <div class="menu-item has-sub"><a href="pufy/">Пуфы</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории пуфов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="pufy/">Все пуфы</a><a href="pufy/01/">Модель 01</a><a href="pufy/02/">Модель 02</a></div>
+      </div>
+      <a class="menu-all-link" href="catalog.html">Весь каталог ↗</a>
+    </div>`;
+  catalogueLink.replaceWith(dropdown);
+  dropdown.querySelectorAll('.menu-sub-toggle').forEach(button => button.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    const parent = button.closest('.menu-dropdown, .menu-item');
+    const opened = parent.classList.toggle('submenu-open');
+    button.setAttribute('aria-expanded', String(opened));
+  }));
+  dropdown.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      dropdown.querySelectorAll('.submenu-open').forEach(item => item.classList.remove('submenu-open'));
+      dropdown.querySelectorAll('[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+    }
+  });
+}
+
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 const form = document.getElementById('contact-form');
