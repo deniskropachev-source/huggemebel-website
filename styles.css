@@ -588,3 +588,5 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 /* Mobile-only account access */
 .mobile-account-link{display:none}
 @media(max-width:800px){.header-bottom .menu .mobile-account-link{display:block}}
+
+.model-selection{padding-top:24px}.model-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.model-card{background:#fff;min-width:0}.model-card img,.model-placeholder{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.model-placeholder{display:grid;place-items:center;background:var(--paper);color:var(--ink);font-size:13px;border:1px solid var(--line)}.model-card-body{padding:22px}.model-card-body h2{font-size:26px;margin:0 0 12px}.model-card-body p{font-size:13px}.model-card-body span{font-size:12px;font-weight:700}@media(max-width:600px){.model-grid{grid-template-columns:1fr}}
