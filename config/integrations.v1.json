@@ -67,11 +67,11 @@
       "id": "yandex-metrica",
       "system": "Yandex Metrica",
       "role": "web analytics",
-      "status": "pending-counter-and-service-access",
+      "status": "counter-created-awaiting-consent-gated-GTM-tag-and-live-validation",
       "adapter": "IAnalyticsAdapter",
-      "secretEnv": [
-        "Analytics__YandexMetricaId"
-      ]
+      "secretEnv": [],
+      "counterId": "115857218",
+      "notes": "Install through GTM-PBQS35VX as a consent-gated Custom HTML tag. Preserve webvisor, clickmap, ecommerce=dataLayer, accurateTrackBounce and trackLinks settings. Do not paste the counter directly into the site or add a second copy. Validate only after site deployment and consent acceptance."
     },
     {
       "id": "google-search-console",
@@ -127,21 +127,21 @@
       "id": "google-tag-manager",
       "system": "Google Tag Manager",
       "role": "consent-gated tag management",
-      "status": "container-id-recorded-needs-GA4-tag-configuration-and-publish",
+      "status": "container-version-2-published-awaiting-site-install-and-live-validation",
       "containerId": "GTM-PBQS35VX",
       "adapter": "IAnalyticsAdapter",
       "secretEnv": [],
-      "notes": "GTM loader is injected only after explicit analytics consent. Configure one GA4 Google tag using G-WR8FCDRE7B and All Pages trigger; do not install a duplicate direct GA tag."
+      "notes": "Container GTM-PBQS35VX version 2 is published. Site installation and Tag Assistant validation are still pending. Load only after analytics consent; avoid duplicate direct GA4 or Metrica snippets."
     },
     {
       "id": "google-analytics-4",
       "system": "Google Analytics 4",
       "role": "web analytics and ecommerce events",
-      "status": "measurement-id-recorded-needs-GA4-tag-in-GTM-and-live-validation",
+      "status": "measurement-id-configured-in-published-GTM-awaiting-site-install-and-live-validation",
       "measurementId": "G-WR8FCDRE7B",
       "adapter": "IAnalyticsAdapter",
       "secretEnv": [],
-      "notes": "Loaded through GTM after explicit analytics consent. Validate realtime collection after GTM container publication."
+      "notes": "Measurement ID G-WR8FCDRE7B is configured in the published GTM container. Validate realtime collection after site deployment and analytics consent."
     }
   ],
   "releasePolicy": {
