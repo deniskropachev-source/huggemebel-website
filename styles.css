@@ -172,3 +172,22 @@ p,li{font-family:var(--font-body)}
 .header-top>.nav-actions,.header-top>.catalog-nav-actions{order:3;margin-left:auto}
 .header-top .nav-actions .site-search,.header-top .catalog-nav-actions .site-search{display:none}
 @media(max-width:800px){.header-top>.site-search{display:none}}
+
+/* HuggeMebel full-width editorial footer */
+.footer-rich{background:#f3f2ee;color:#17252b;padding:54px 0 0;margin-top:0;border-top:1px solid #e6e5df}
+.footer-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(22px,3.3vw,64px);padding-bottom:54px}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.footer-column h2{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.02em;margin:0 0 4px}
+.footer-column h3{font-size:13px;line-height:1.4;font-weight:700;margin:14px 0 0}
+.footer-column a,.footer-column p{font-size:13px;line-height:1.55;color:#263238;text-decoration:none;margin:0;transition:color .2s ease}
+.footer-column a:hover,.footer-policy a:hover,.footer-social a:hover{color:#278ca7}
+.footer-column .footer-phone{font-variant-numeric:tabular-nums;letter-spacing:.015em}
+.footer-column p{color:#737b7d;max-width:230px}
+.footer-legal{position:relative;display:grid;grid-template-columns:1.2fr 1fr 1.6fr auto;align-items:center;gap:26px;padding:24px 0 28px;border-top:1px solid #deded8}
+.footer-legal .brand{justify-self:start}
+.footer-social,.footer-policy{display:flex;flex-wrap:wrap;gap:12px 20px}
+.footer-social a,.footer-policy a,.footer-copyright{font-size:12px;line-height:1.5;color:#777e80;text-decoration:none}
+.footer-to-top{position:absolute;right:-42px;bottom:22px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#d7d8d5;color:#fff;text-decoration:none;font-size:26px;transition:background .2s}
+.footer-to-top:hover{background:#17252b;color:#fff}
+@media(max-width:1100px){.footer-columns{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}.footer-legal{grid-template-columns:1fr 1fr}.footer-to-top{right:0}}
+@media(max-width:650px){.footer-rich{padding-top:36px}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;padding-bottom:36px}.footer-column h2{font-size:13px}.footer-column a,.footer-column p{font-size:12px}.footer-legal{grid-template-columns:1fr;gap:16px;padding-right:60px}.footer-social,.footer-policy{gap:10px 16px}.footer-to-top{right:0;bottom:24px;width:44px;height:44px}}
