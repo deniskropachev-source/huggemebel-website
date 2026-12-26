@@ -95,3 +95,6 @@
 
 .catalog-result-count{font-size:10px;color:#7b898d;margin:12px 0 18px;min-height:14px}
 .catalog-tile[hidden]{display:none!important}
+
+/* Hide the former top announcement strip site-wide */
+.topline{display:none!important}
