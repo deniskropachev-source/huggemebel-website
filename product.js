@@ -44,6 +44,15 @@ if(root&&p){
   </div>
  </div></section>
  <section class="section product-bottom"><div class="container"><p class="eyebrow dark"><span></span> Следующий шаг</p><h2>Подберём исполнение <em>под ваш проект.</em></h2><p>Передайте размеры, количество и требования к эксплуатации — команда HuggeMebel подготовит техническое решение и расчёт.</p><a class="button button-dark" href="project-request.html">Обсудить индивидуальный проект ↗</a></div></section>`;
+ const configuratorLink=root.querySelector("#open-product-configurator");
+ if(!p.configurator?.enabled){
+  if(configuratorLink)configuratorLink.hidden=true;
+  const note=root.querySelector(".product-disclaimer");
+  if(note)note.textContent="3D-конфигуратор для этой категории пока не поддерживает отдельную проверенную модель. Укажите размеры и отправьте запрос менеджеру; похожая демонстрационная модель не будет подставляться вместо вашего изделия.";
+ }else if(p.configurator.productMapping!=="approved"){
+  const note=root.querySelector(".product-disclaimer");
+  if(note)note.textContent="Для этой категории доступен только демонстрационный 3D-конструктор. Точная модель не сопоставлена с артикулом сайта, поэтому конфигурация будет предварительным запросом и потребует проверки менеджером.";
+ }
  const selectedFabric=fabricOptions[0];
  let fabric=selectedFabric;
  let returnedConfigurator=null;
