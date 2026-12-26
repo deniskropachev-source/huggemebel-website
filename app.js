@@ -19,6 +19,6 @@ if (form) form.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(form);
   const subject = encodeURIComponent('Запрос с сайта HuggeMebel');
-  const body = encodeURIComponent('Имя: ' + data.get('name') + '\\nКонтакт: ' + data.get('contact') + '\\nПроект: ' + data.get('message'));
+  const body = encodeURIComponent('Имя: ' + data.get('name') + '\nКонтакт: ' + data.get('contact') + '\nПроект: ' + data.get('message'));
   window.location.href = 'mailto:info@huggemebel.ru?subject=' + subject + '&body=' + body;
 });
