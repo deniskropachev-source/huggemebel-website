@@ -584,3 +584,7 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:800px){.header-bottom .menu.open,.menu.open{max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain}.menu-toggle{min-width:44px;min-height:44px}.catalog-tools{flex-wrap:wrap}.catalog-search{min-width:0;max-width:100%;width:100%}.catalog-breadcrumb{flex-wrap:wrap}.hero-actions .button{max-width:100%;white-space:normal}.brief-fields input,.brief-fields select,.brief-fields textarea,.contact-form input,.contact-form textarea,.message-composer textarea{font-size:16px;max-width:100%}}
 @media(max-width:600px){.catalog-tile{min-width:0}.account-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.account-tab{min-width:0;min-height:44px;overflow-wrap:anywhere}.panel-heading .button{white-space:normal;max-width:100%}.filter-chip{min-height:44px}.fabric-picker-heading{flex-wrap:wrap}.footer-column{min-width:0;overflow-wrap:anywhere}.message-conversation{min-width:0}.message-composer-foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product-card img,.catalog-tile img,.button,.nav-config-cta{transition:none}}
+
+/* Mobile-only account access */
+.mobile-account-link{display:none}
+@media(max-width:800px){.header-bottom .menu .mobile-account-link{display:block}}
