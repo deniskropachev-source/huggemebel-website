@@ -122,6 +122,26 @@
         "Notifications__SmtpUser",
         "Notifications__SmtpPassword"
       ]
+    },
+    {
+      "id": "google-tag-manager",
+      "system": "Google Tag Manager",
+      "role": "consent-gated tag management",
+      "status": "container-id-recorded-needs-GA4-tag-configuration-and-publish",
+      "containerId": "GTM-PBQS35VX",
+      "adapter": "IAnalyticsAdapter",
+      "secretEnv": [],
+      "notes": "GTM loader is injected only after explicit analytics consent. Configure one GA4 Google tag using G-WR8FCDRE7B and All Pages trigger; do not install a duplicate direct GA tag."
+    },
+    {
+      "id": "google-analytics-4",
+      "system": "Google Analytics 4",
+      "role": "web analytics and ecommerce events",
+      "status": "measurement-id-recorded-needs-GA4-tag-in-GTM-and-live-validation",
+      "measurementId": "G-WR8FCDRE7B",
+      "adapter": "IAnalyticsAdapter",
+      "secretEnv": [],
+      "notes": "Loaded through GTM after explicit analytics consent. Validate realtime collection after GTM container publication."
     }
   ],
   "releasePolicy": {
