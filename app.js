@@ -84,6 +84,22 @@ if (menu) menu.querySelectorAll('a').forEach(link => {
   const label = link.textContent.trim().replace(/\s+/g, ' ');
   if (label === 'Для дома' || label === 'HoReCa' || label === 'Для HoReCa') link.setAttribute('href', 'catalog.html');
 });
+// Keyboard accessibility for the responsive navigation.
+if (toggle && menu) {
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Открыть меню');
+    toggle.textContent = '☰';
+    menu.querySelectorAll('.submenu-open').forEach(item => item.classList.remove('submenu-open'));
+    menu.querySelectorAll('[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+    toggle.focus();
+  });
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-label', menu.classList.contains('open') ? 'Закрыть меню' : 'Открыть меню');
+  });
+}
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 const form = document.getElementById('contact-form');
