@@ -12,7 +12,7 @@ const searchTerms={
  pouf:'пуф пуфы round cube кубический пуфик пуфики зона отдыха лаунж кафе отель гостиница дополнительное место',
  modular:'модульный модульные модуль диван диваны конфигурация секционный ресторан отель лаунж общественное пространство'
 };
-const normalize=value=>value.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9\\s-]/gi,' ').replace(/\\s+/g,' ').trim();
+const normalize=value=>value.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[^a-zа-я0-9\s-]/gi,' ').replace(/\s+/g,' ').trim();
 function filterCatalog(){
  const q=normalize(searchField?.value||'');
  const words=q.split(' ').filter(word=>word&&!['для','и','в','на','по','с','из','под'].includes(word));
