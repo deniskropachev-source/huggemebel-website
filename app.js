@@ -49,7 +49,18 @@ if (catalogueLink) {
     event.preventDefault();
     event.stopPropagation();
     const parent = button.closest('.menu-dropdown, .menu-item');
-    const opened = parent.classList.toggle('submenu-open');
+    const opened = !parent.classList.contains('submenu-open');
+    const scope = parent.classList.contains('menu-dropdown') ? dropdown : parent.parentElement;
+    scope.querySelectorAll(':scope > .menu-item.submenu-open').forEach(item => {
+      item.classList.remove('submenu-open');
+      const control = item.querySelector(':scope > .menu-sub-toggle');
+      if (control) control.setAttribute('aria-expanded', 'false');
+    });
+    if (parent.classList.contains('menu-dropdown')) {
+      dropdown.querySelectorAll('.menu-item.submenu-open').forEach(item => item.classList.remove('submenu-open'));
+      dropdown.querySelectorAll('.menu-item .menu-sub-toggle[aria-expanded="true"]').forEach(control => control.setAttribute('aria-expanded', 'false'));
+    }
+    parent.classList.toggle('submenu-open', opened);
     button.setAttribute('aria-expanded', String(opened));
   }));
   dropdown.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
