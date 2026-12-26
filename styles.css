@@ -685,3 +685,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .product-purpose{margin:18px 0;padding:16px;border:1px solid var(--line,#d9dfdc);border-radius:12px}.product-purpose h3{margin:0 0 10px}.product-purpose label{display:block;margin-bottom:6px;font-size:13px}.product-purpose select{width:100%;padding:11px 12px;border:1px solid var(--line,#cbd3cf);border-radius:8px;background:var(--paper,#fff);color:inherit;font:inherit}.product-purpose p{margin:9px 0 0;font-size:13px;line-height:1.5;opacity:.78}
 /* Place the configurator after the other header actions. */
 .header-top .nav-actions > .nav-config-cta,.header-top .catalog-nav-actions > .nav-config-cta{order:1}
+
+/* Keep the designer partnership link in the top utility row, not in the main menu. */
+#main-menu a[href*="partner=designer"]{display:none!important}
