@@ -38,7 +38,7 @@ if(root&&p){
    <section class="budget-picker" aria-labelledby="budget-title"><h3 id="budget-title">2. Предпочтительный бюджет</h3><p>Выберите ориентир для подбора материалов и конструкции. Это не готовый тариф и не фиксированная цена.</p><div class="budget-options">${packages}</div></section>
    <section class="fabric-picker"><div class="fabric-picker-heading"><h3>3. Направление обивки</h3><a href="materials.html">Все материалы ↗</a></div><p class="fabric-picker-help">Цветовые образцы ниже демонстрационные и не являются подтверждёнными артикулами или данными о наличии.</p><div class="fabric-swatches" role="group" aria-label="Демонстрационные варианты цвета обивки">${fabricOptions.map((f,i)=>`<button type="button" class="fabric-swatch${i===0?' selected':''}" data-fabric-id="${f.id}" aria-pressed="${i===0}" title="${f.name} — ${f.tone}"><i style="--fabric-color:${f.hex}"></i><span>${f.name}</span></button>`).join('')}</div><div class="fabric-current" id="fabric-current">Демонстрационный выбор: <b>Nord Velvet — светло-серый</b></div></section>
    <div class="product-request-summary" aria-live="polite"><b>Ваш запрос</b><span id="request-summary-text">Размеры и комплектация будут добавлены в письмо менеджеру.</span><small>Это запрос на расчёт, не подтверждённый заказ.</small></div>
-   <a class="button button-primary product-request-button" id="product-request" href="mailto:info@huggemebel.ru">Запросить расчёт ↗</a>
+   <div class="product-actions"><button class="button button-dark" id="add-to-cart" type="button">Добавить в корзину</button><a class="button button-primary product-request-button" id="product-request" href="mailto:info@huggemebel.ru">Запросить расчёт ↗</a></div>
    <a class="product-config-link" id="open-product-configurator" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/" target="_blank">Открыть демонстрационный 3D-конфигуратор ↗</a>
    <small class="product-disclaimer">Связь этой товарной позиции с конкретной 3D-моделью ещё настраивается. Демонстрационные материалы не передаются в конфигуратор автоматически. Точные параметры, наличие, состав комплектации и стоимость подтверждаются производителем.</small>
   </div>
@@ -113,6 +113,16 @@ if(root&&p){
   root.querySelector('#request-summary-text')?.scrollIntoView({behavior:'smooth',block:'nearest'});
  });
  updateRequest();
+ root.querySelector('#add-to-cart')?.addEventListener('click',()=>{
+  const values={};formFields.forEach(key=>{const el=field(key);values[key]=el?.value?.trim()||'';});
+  for(const key of ['width','depth','height']){if(values[key]&&(!Number.isFinite(Number(values[key]))||Number(values[key])<=0)){field(key)?.focus();field(key)?.reportValidity();return;}}
+  if(values.quantity&&(!Number.isInteger(Number(values.quantity))||Number(values.quantity)<1||Number(values.quantity)>999)){field('quantity')?.focus();field('quantity')?.reportValidity();return;}
+  const entry={lineId:'HM-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),productId:p.id,sku:p.sku,title:p.title,category:p.category,width:values.width,depth:values.depth,height:values.height,quantity:Number(values.quantity||1),budget:selectedPackage(),fabric:fabric.name+' — '+fabric.tone,config:returnedConfigurator,addedAt:new Date().toISOString(),priceStatus:'on_request'};
+  let cart=[];try{cart=JSON.parse(localStorage.getItem('huggemebel-cart-v1')||'[]');if(!Array.isArray(cart))cart=[];}catch(_){cart=[];}
+  cart.push(entry);localStorage.setItem('huggemebel-cart-v1',JSON.stringify(cart));
+  const btn=root.querySelector('#add-to-cart');if(btn){btn.textContent='Добавлено в корзину ✓';btn.disabled=true;}
+  const notice=document.createElement('p');notice.className='cart-send-notice';notice.innerHTML='Изделие сохранено. <a href="cart.html">Перейти в корзину ↗</a>';btn?.parentNode?.appendChild(notice);
+ });
  // SEO: product metadata is specific to the resolved catalogue item; no fictional Offer/price is emitted.
  const seoDescription=(p.description||p.subtitle||p.title).replace(/\s+/g,' ').slice(0,280);
  let descriptionTag=document.querySelector('meta[name="description"]');
