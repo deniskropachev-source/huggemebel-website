@@ -31,7 +31,7 @@ if(root&&p){
     <div class="product-dimensions">
      <label>Ширина, мм<input type="number" id="custom-width" min="1" step="1" inputmode="numeric" placeholder="Например, 2200"></label>
      <label>Глубина, мм<input type="number" id="custom-depth" min="1" step="1" inputmode="numeric" placeholder="Например, 950"></label>
-     <label>Высота, мм<input type="number" id="custom-height" min="1" step="1" inputmode="numeric" placeholder="Например, 850"></label>
+     <label>Высота, мм<input type="number" id="custom-height" min="1" step="1" inputmode="numeric" placeholder="Например, 900"></label>
      <label>Количество<input type="number" id="custom-quantity" min="1" max="999" step="1" inputmode="numeric" value="1"></label>
     </div><p class="product-field-hint" id="dimensions-hint">Размеры не проверяются автоматически по производственным пределам: диапазоны для этой модели ещё не опубликованы.</p>
    </section>
