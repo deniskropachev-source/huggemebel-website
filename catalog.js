@@ -5,7 +5,7 @@ const empty=document.getElementById('catalog-empty');
 const resultCount=document.getElementById('catalog-result-count');
 let activeFilter='all';
 const searchTerms={
- sofa:'диван диваны прямой прямые угловой угловые мягкая мебель ресторан рестораны кафе бар отель отели гостиница гостиницы лаунж lounge lobby лобби зона ожидания зона отдыха',
+ 'sofa-straight':'диван диваны прямой прямые мягкая мебель недорогой недорогие от производителя ресторан рестораны кафе отель отели гостиница гостиницы лаунж зона ожидания зона отдыха',\n 'sofa-corner':'диван диваны угловой угловые недорогой недорогие от производителя ресторан рестораны кафе отель отели гостиница гостиницы лаунж зона ожидания зона отдыха',
  armchair:'кресло кресла мягкое посадка ресторан рестораны кафе отель отели гостиница гостиницы лаунж зона отдыха зона ожидания',
  banquette:'банкетка банкетки ресторан рестораны кафе отель гостиница посадка ресторанная booth встроенная диванная зона',
  pouf:'пуф пуфы пуфик пуфики зона отдыха лаунж кафе отель гостиница дополнительное место',
@@ -37,7 +37,7 @@ searchField?.addEventListener('input',filterCatalog);
 const catalogParams=new URLSearchParams(window.location.search);
 const initialQuery=catalogParams.get('q');
 if(searchField&&initialQuery){searchField.value=initialQuery;filterCatalog();}else{filterCatalog();}
-const aliases={'диван':'sofa','диваны':'sofa','прямые диваны':'sofa','угловые диваны':'sofa','кресло':'armchair','кресла':'armchair','банкетка':'banquette','банкетки':'banquette','пуф':'pouf','пуфы':'pouf','модульные диваны':'modular','модульный':'modular'};
+const aliases={'диван':'sofa-straight','диваны':'sofa-straight','прямые диваны':'sofa-straight','угловые диваны':'sofa-corner','прямой диван':'sofa-straight','угловой диван':'sofa-corner','кресло':'armchair','кресла':'armchair','банкетка':'banquette','банкетки':'banquette','пуф':'pouf','пуфы':'pouf','модульные диваны':'modular','модульный':'modular'};
 if(searchField)searchField.addEventListener('change',()=>{
  const category=aliases[normalize(searchField.value)];
  if(category){activeFilter=category;filterButtons.forEach(button=>button.classList.toggle('active',button.dataset.filter===category));}
