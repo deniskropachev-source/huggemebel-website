@@ -623,3 +623,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Upholstery filters */
 .fabric-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.fabric-filters label{display:grid;gap:6px;font-size:12px}.fabric-filters select{width:100%;min-width:0;padding:9px;border:1px solid #d9dedb;background:#fff;color:#17252b;font:inherit}.fabric-swatch small{display:block;font-size:10px;line-height:1.4;color:#536168}.fabric-current{overflow-wrap:anywhere}.fabric-picker #fabric-empty{font-size:13px;color:#536168}
+
+/* Dimension controls */
+.dimension-control{display:grid;gap:8px;min-width:0}.dimension-stepper{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}.dimension-stepper button{border:1px solid #d9dedb;background:#fff;color:#17252b;font-size:20px;cursor:pointer}.dimension-stepper input{width:100%;min-width:0;text-align:center}.dimension-fixed{grid-column:1/-1;display:grid;gap:5px;padding:12px;background:#f4f3ef;font-size:13px}.dimension-fixed span{color:#536168}
