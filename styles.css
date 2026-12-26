@@ -38,7 +38,11 @@
 
 /* Always-visible configurator action beside consultation in desktop header */
 .nav-actions{display:flex;align-items:center;gap:18px}
-.nav-config-cta{display:inline-flex;align-items:center;gap:12px;padding:12px 15px;background:var(--blue);color:#14262c;font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}
-.nav-config-cta:hover{background:#a2e0f0;transform:translateY(-1px)}
-.nav-config-cta span{font-size:15px}
-@media(max-width:800px){.nav-actions{display:none}}
+.nav-config-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:52px;padding:0 22px;background:#17252b;color:#fff;font:800 11px Manrope,Arial,sans-serif;white-space:nowrap;transition:background .2s,transform .2s}
+.nav-config-cta:hover{background:#2c4852;color:#fff;transform:translateY(-1px)}
+.nav-config-cta:focus-visible{outline:2px solid #328aa7;outline-offset:3px}
+.nav-config-cta span{font-size:17px;color:#fff}
+.menu .nav-config-mobile{display:none}
+@media(min-width:801px) and (max-width:1100px){.nav:has(.nav-config-cta) .menu{gap:16px}.nav-actions{gap:10px}.nav-config-cta{padding:0 16px;gap:12px}.nav-actions .nav-cta{white-space:nowrap}}
+@media(min-width:801px) and (max-width:960px){.nav-actions .nav-cta{display:none}}
+@media(max-width:800px){.nav-actions{display:none}.menu .nav-config-mobile{display:inline-flex;align-self:flex-start}.menu .nav-config-mobile:hover{color:#fff}}
