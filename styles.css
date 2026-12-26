@@ -574,3 +574,12 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .message-composer-foot button{min-height:39px;padding:0 14px;white-space:nowrap}
 @media(max-width:720px){.message-center{grid-template-columns:1fr}.message-threads{border-right:0;border-bottom:1px solid var(--line);padding:12px}.message-thread{padding:10px 6px}.message-thread-copy em{display:none}.message-conversation{min-height:470px}.message-stream{min-height:260px;max-height:360px}.message-bubble{max-width:92%}}
 @media(max-width:430px){.message-conversation-head{align-items:flex-start;flex-direction:column}.message-composer-foot{align-items:flex-start;flex-direction:column}.message-composer-foot button{width:100%}}
+
+/* Compact catalog cards: desktop 3 columns, tablet 2, phone 1. */
+.catalog-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.catalog-tile{min-height:0}
+.catalog-tile-image{aspect-ratio:4/3}
+.catalog-tile>div.catalog-tile-body{padding:18px;min-height:180px}
+.catalog-tile-footer{padding-top:16px}
+@media(max-width:900px){.catalog-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){.catalog-results{grid-template-columns:1fr;gap:18px}.catalog-tile>div.catalog-tile-body{min-height:0}}
