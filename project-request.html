@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17252b">
+<title>Карточка проекта — HuggeMebel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=project-brief-1">
+</head>
+<body>
+<div class="topline"><div class="container topline-inner"><span>Мебель, созданная для гостеприимства</span><a href="index.html#contacts">Обсудить проект</a></div></div>
+<header class="header"><div class="container nav">
+<a class="brand" href="index.html"><span class="brand-mark">H</span><span>hugge<span class="brand-light">mebel</span></span></a>
+<button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+<nav class="menu"><a href="catalog.html">Каталог</a><a href="index.html#horeca">Для HoReCa</a><a href="materials.html">Материалы</a><a href="index.html#about">О производстве</a></nav>
+<a class="nav-cta" href="index.html#contacts">Получить консультацию</a>
+</div></header>
+<main>
+<section class="brief-hero"><div class="container"><p class="eyebrow dark"><span></span> Индивидуальный заказ</p><h1>Карточка <em>проекта.</em></h1><p>Расскажите о задаче — это поможет подготовить предметное предложение по мебели, материалам, срокам и стоимости. Можно заполнить только известные вам поля.</p><div class="catalog-breadcrumb"><a href="index.html">Главная</a><span>/</span><b>Карточка проекта</b></div></div></section>
+<section class="brief-section"><div class="container brief-grid">
+<form id="project-brief" class="brief-form">
+<div class="brief-step"><span>01</span><div><h2>О проекте</h2><p>Для какого пространства нужна мебель?</p></div></div>
+<div class="brief-fields">
+<label>Тип объекта<select name="object"><option value="">Выберите тип объекта</option><option>Отель / гостиница</option><option>Ресторан</option><option>Кафе / кофейня</option><option>Бар / лаунж</option><option>Офис / общественное пространство</option><option>Частный интерьер</option><option>Другое</option></select></label>
+<label>Название проекта или объекта<input name="project" placeholder="Например, ресторан в центре города"></label>
+<label>Город / регион<input name="city" placeholder="Где находится объект?"></label>
+</div>
+<div class="brief-step"><span>02</span><div><h2>Мебель и количество</h2><p>Укажите интересующие изделия и ориентировочный объём.</p></div></div>
+<div class="brief-fields">
+<label>Тип мебели<select name="furniture"><option value="">Выберите категорию</option><option>Диваны</option><option>Кресла</option><option>Банкетки</option><option>Пуфы</option><option>Модульная мебель</option><option>Комплексное оснащение</option><option>Мебель по индивидуальному проекту</option></select></label>
+<label>Ориентировочное количество<input name="quantity" placeholder="Например, 12 изделий"></label>
+<label>Размеры / габариты<input name="dimensions" placeholder="Если известны, укажите в мм"></label>
+<label class="brief-full">Пожелания к конструкции и исполнению<textarea name="details" rows="3" placeholder="Форма, посадка, особенности эксплуатации, требования к прочности…"></textarea></label>
+</div>
+<div class="brief-step"><span>03</span><div><h2>Материалы и сроки</h2><p>Можно указать предпочтения или оставить подбор нашей команде.</p></div></div>
+<div class="brief-fields">
+<label>Обивка<select name="upholstery"><option value="">Пока не определились</option><option>Ткань</option><option>Искусственная кожа</option><option>Натуральная кожа</option><option>Нужна рекомендация</option></select></label>
+<label>Бюджет проекта<input name="budget" placeholder="Диапазон или сумма, по желанию"></label>
+<label>Желаемый срок<input name="deadline" placeholder="Например, сентябрь 2027"></label>
+<label>Есть дизайн-проект или чертежи?<select name="design"><option value="">Выберите ответ</option><option>Да, подготовлены</option><option>Есть эскизы / референсы</option><option>Пока нет</option></select></label>
+</div>
+<div class="brief-step"><span>04</span><div><h2>Контактные данные</h2><p>Как с вами связаться для уточнения деталей?</p></div></div>
+<div class="brief-fields">
+<label>Имя<input name="name" autocomplete="name" required placeholder="Ваше имя"></label>
+<label>Компания<input name="company" autocomplete="organization" placeholder="Название компании"></label>
+<label>Телефон<input name="phone" autocomplete="tel" placeholder="+7 …"></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+<label class="brief-full">Дополнительный комментарий<textarea name="comment" rows="3" placeholder="Любая важная информация по проекту"></textarea></label>
+</div>
+<label class="brief-consent"><input type="checkbox" required> <span>Я согласен(на) на обработку указанных данных для ответа на мой запрос.</span></label>
+<button class="button button-dark" type="submit">Подготовить заявку <span>↗</span></button>
+<p class="brief-note" id="brief-note">Демонстрационный этап: заявка будет подготовлена в почтовом приложении. Автоматическая отправка в CRM и сохранение в личном кабинете подключаются отдельно.</p>
+</form>
+<aside class="brief-aside">
+<div class="brief-aside-card"><p class="eyebrow"><span></span> Уже выбрали модель?</p><h3>Соберите её<br><em>в 3D.</em></h3><p>Настройте внешний вид и параметры в конфигураторе. Затем укажите выбранную модель и параметры в карточке проекта.</p><a class="button button-primary" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">Открыть 3D-конфигуратор</a></div>
+<div class="brief-aside-card brief-aside-light"><b>Что будет дальше?</b><ol><li>Менеджер изучит вводные данные.</li><li>Уточнит размеры, материалы и комплектацию.</li><li>Подготовит предложение и предварительный расчёт.</li><li>Согласует дальнейшие шаги и документы.</li></ol></div>
+<a class="brief-back" href="index.html">← Вернуться на главную</a>
+</aside>
+</div></section>
+</main>
+<footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> HuggeMebel</span><a href="index.html">Главная</a></div></footer>
+<script src="app.js"></script>
+<script>
+const brief=document.getElementById('project-brief');
+if(brief) brief.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(brief);const labels={object:'Тип объекта',project:'Проект',city:'Город',furniture:'Мебель',quantity:'Количество',dimensions:'Габариты',details:'Конструкция и исполнение',upholstery:'Обивка',budget:'Бюджет',deadline:'Срок',design:'Дизайн-проект',name:'Имя',company:'Компания',phone:'Телефон',email:'E-mail',comment:'Комментарий'};const lines=[];for(const [k,v] of d.entries()){if(k!=='consent'&&String(v).trim())lines.push((labels[k]||k)+': '+v)}const subject=encodeURIComponent('Карточка проекта с сайта HuggeMebel');const body=encodeURIComponent(lines.join('\n'));window.location.href='mailto:info@huggemebel.ru?subject='+subject+'&body='+body;});
+</script>
+</body></html>
