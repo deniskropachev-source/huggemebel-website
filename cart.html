@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Корзина — HuggeMebel</title>
+<meta name="description" content="Проверьте выбранную мягкую мебель, размеры и комплектацию перед отправкой запроса на расчёт HuggeMebel.">
+<meta name="robots" content="noindex,follow"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="header"><div class="container header-inner"><div class="header-top"><a class="brand" href="index.html"><span class="brand-mark">H</span><span>Hugge<span class="brand-light">Mebel</span></span></a><div class="nav-actions"><a class="nav-phone" href="tel:+79229446670">8 922 944-66-70</a><a class="nav-account" href="account.html">Личный кабинет</a><a class="nav-cart" href="cart.html" aria-current="page">Корзина <span id="cart-count">0</span></a></div></div><div class="header-bottom"><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button><nav class="menu"><a href="catalog.html">Каталог</a><a href="index.html#horeca">Для HoReCa</a><a href="materials.html">Материалы</a><a href="index.html#custom">На заказ</a><a href="index.html#about">О производстве</a></nav></div></div></header>
+<main><section class="catalog-hero"><div class="container"><div class="catalog-breadcrumb"><a href="index.html">Главная</a><span>/</span><b>Корзина</b></div><p class="eyebrow dark"><span></span> Ваш выбор</p><h1>Корзина <em>HuggeMebel.</em></h1><p>Проверьте изделия, размеры и пожелания. Сейчас корзина формирует запрос на расчёт — цены и наличие подтвердит менеджер.</p></div></section>
+<section class="section"><div class="container cart-layout"><div><div id="cart-items" class="cart-items" aria-live="polite"></div><a class="button button-dark" href="catalog.html">Продолжить покупки ↗</a></div>
+<aside class="cart-checkout"><h2>Оформление запроса</h2><p>После отправки менеджер уточнит детали, возможность изготовления, стоимость и срок.</p><form id="checkout-form">
+<label>Ваше имя<input name="name" autocomplete="name" required maxlength="100" placeholder="Как к вам обращаться"></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+7 (___) ___-__-__"></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="160" placeholder="Необязательно"></label>
+<label>Комментарий<textarea name="comment" rows="4" maxlength="1500" placeholder="Пожелания, адрес доставки, сроки…"></textarea></label>
+<label class="cart-consent"><input type="checkbox" name="consent" required><span>Согласен на обработку персональных данных в соответствии с <a href="index.html#privacy">политикой конфиденциальности</a>.</span></label>
+<div class="cart-total"><span>Стоимость</span><b>Рассчитывается менеджером</b></div>
+<button class="button button-primary" type="submit">Отправить запрос менеджеру ↗</button>
+<p class="cart-disclaimer">Отправка запроса не является заключением договора или подтверждением заказа. Оплата не производится на этом этапе.</p>
+</form></aside></div></section></main>
+<footer class="footer-rich"><div class="container"><div class="footer-legal"><a class="brand" href="index.html"><span class="brand-mark">H</span><span>Hugge<span class="brand-light">Mebel</span></span></a><div class="footer-policy"><a href="index.html#privacy">Политика конфиденциальности</a></div><span class="footer-copyright">© <span id="year"></span> HuggeMebel</span><a class="footer-to-top" href="#top" aria-label="Наверх">↑</a></div></div></footer>
+<script src="app.js"></script><script src="cart.js"></script></body></html>
