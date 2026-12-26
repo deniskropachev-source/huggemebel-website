@@ -600,3 +600,14 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .catalog-tile-image{flex:0 0 auto;width:100%;aspect-ratio:4/3}
 .catalog-tile>div.catalog-tile-body{display:flex;flex-direction:column;flex:1;box-sizing:border-box;min-height:196px}
 .catalog-tile-footer{margin-top:auto}
+
+/* Compact model cards and sample standard prices */
+.model-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.model-card-body{padding:18px;display:flex;flex-direction:column;align-items:flex-start}
+.model-selection .model-card-body h2{font-size:clamp(18px,2vw,24px)}
+.model-card-body .model-price{font-size:22px;font-weight:700;margin:4px 0}
+.model-price-caption{font-size:11px;color:#536168;margin-bottom:14px}
+.model-card-body span{margin-top:auto}
+.standard-model-price{font-size:26px}
+@media(max-width:900px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.model-grid{gap:10px}.model-card-body{padding:12px 10px}.model-selection .model-card-body h2{font-size:clamp(16px,4.4vw,21px)}.model-card-body .model-price{font-size:18px}}
