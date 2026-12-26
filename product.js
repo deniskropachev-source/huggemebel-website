@@ -39,13 +39,16 @@ if(root&&p){
    <section class="fabric-picker"><div class="fabric-picker-heading"><h3>3. Направление обивки</h3><a href="materials.html">Все материалы ↗</a></div><p class="fabric-picker-help">Цветовые образцы ниже демонстрационные и не являются подтверждёнными артикулами или данными о наличии.</p><div class="fabric-swatches" role="group" aria-label="Демонстрационные варианты цвета обивки">${fabricOptions.map((f,i)=>`<button type="button" class="fabric-swatch${i===0?' selected':''}" data-fabric-id="${f.id}" aria-pressed="${i===0}" title="${f.name} — ${f.tone}"><i style="--fabric-color:${f.hex}"></i><span>${f.name}</span></button>`).join('')}</div><div class="fabric-current" id="fabric-current">Демонстрационный выбор: <b>Nord Velvet — светло-серый</b></div></section>
    <div class="product-request-summary" aria-live="polite"><b>Ваш запрос</b><span id="request-summary-text">Размеры и комплектация будут добавлены в письмо менеджеру.</span><small>Это запрос на расчёт, не подтверждённый заказ.</small></div>
    <a class="button button-primary product-request-button" id="product-request" href="mailto:info@huggemebel.ru">Запросить расчёт ↗</a>
-   <a class="product-config-link" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/" target="_blank" rel="noopener">Открыть демонстрационный 3D-конфигуратор ↗</a>
+   <a class="product-config-link" id="open-product-configurator" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/" target="_blank">Открыть демонстрационный 3D-конфигуратор ↗</a>
    <small class="product-disclaimer">Связь этой товарной позиции с конкретной 3D-моделью ещё настраивается. Демонстрационные материалы не передаются в конфигуратор автоматически. Точные параметры, наличие, состав комплектации и стоимость подтверждаются производителем.</small>
   </div>
  </div></section>
  <section class="section product-bottom"><div class="container"><p class="eyebrow dark"><span></span> Следующий шаг</p><h2>Подберём исполнение <em>под ваш проект.</em></h2><p>Передайте размеры, количество и требования к эксплуатации — команда HuggeMebel подготовит техническое решение и расчёт.</p><a class="button button-dark" href="project-request.html">Обсудить индивидуальный проект ↗</a></div></section>`;
  const selectedFabric=fabricOptions[0];
  let fabric=selectedFabric;
+ let returnedConfigurator=null;
+ let configuratorWindow=null;
+ const configuratorOrigin="https://deniskropachev-source.github.io";
  const formFields=['width','depth','height','quantity'];
  const fieldLabels={width:'Ширина',depth:'Глубина',height:'Высота',quantity:'Количество'};
  const field=id=>root.querySelector('#custom-'+id);
@@ -56,7 +59,8 @@ if(root&&p){
   const dims=formFields.slice(0,3).filter(key=>values[key]).map(key=>fieldLabels[key]+': '+values[key]+' мм').join('; ');
   const pack=packageNames[selectedPackage()]||'Стандарт';
   const quantity=values.quantity||'1';
-  const summary=[dims||'Размеры: требуется согласование','Бюджет: '+pack,'Количество: '+quantity,'Обивка (демо): '+fabric.name+' — '+fabric.tone].join(' · ');
+  const configSummary=returnedConfigurator?'3D: '+returnedConfigurator.product.name+' · '+returnedConfigurator.dimensions.width+'×'+returnedConfigurator.dimensions.depth+'×'+returnedConfigurator.dimensions.height+' мм · '+returnedConfigurator.modules.back+', '+returnedConfigurator.modules.arms+', '+returnedConfigurator.modules.seat:'3D-конфигурация ещё не передана';
+  const summary=[dims||'Размеры: требуется согласование','Бюджет: '+pack,'Количество: '+quantity,'Обивка (демо): '+fabric.name+' — '+fabric.tone,configSummary].join(' · ');
   root.querySelector('#request-summary-text').textContent=summary;
   const subject=encodeURIComponent('Запрос расчёта — '+p.title+' ('+p.sku+')');
   const body=encodeURIComponent('Прошу рассчитать изделие '+p.title+'; артикул '+p.sku+'.\n'+(dims||'Размеры: требуется консультация')+'\nПредпочтительный бюджет: '+pack+' (состав требует согласования).\nКоличество: '+quantity+'\nДемонстрационный цветовой ориентир: '+fabric.name+' — '+fabric.tone+' ('+fabric.id+').\n\nПрошу подтвердить возможность изготовления, предложить состав комплектации и сообщить стоимость.');
@@ -76,6 +80,29 @@ if(root&&p){
   root.querySelector('#fabric-current').innerHTML='Демонстрационный выбор: <b>'+escapeHtml(fabric.name)+' — '+escapeHtml(fabric.tone)+'</b>';
   updateRequest();
  }));
+ root.querySelector('#open-product-configurator')?.addEventListener('click',event=>{
+  event.preventDefault();
+  const returnUrl=new URL(location.href);
+  const target=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');
+  target.searchParams.set('returnUrl',returnUrl.href);
+  target.searchParams.set('siteProductId',p.id);
+  configuratorWindow=window.open(target.href,'_blank');
+  if(!configuratorWindow){window.location.href=target.href;}
+ });
+ window.addEventListener('message',event=>{
+  if(event.origin!==configuratorOrigin||event.source!==configuratorWindow)return;
+  const data=event.data;
+  if(!data||data.type!=='HUGGEMEBEL_CONFIG_V1'||!data.config)return;
+  const config=data.config,dimensions=config.dimensions,modules=config.modules,product=config.product,upholstery=config.upholstery;
+  if(config.schemaVersion!==1||!product||!['sofas','chairs','poufs'].includes(product.category)||!dimensions||dimensions.unit!=='mm'||!['width','depth','height'].every(key=>Number.isFinite(Number(dimensions[key]))&&Number(dimensions[key])>0)||!modules||!upholstery)return;
+  returnedConfigurator=config;
+  const link=document.getElementById('open-product-configurator');
+  if(link)link.textContent='Изменить 3D-конфигурацию ↗';
+  const disclaimer=root.querySelector('.product-disclaimer');
+  if(disclaimer)disclaimer.textContent='3D-конфигурация получена из демонстрационного конструктора. Она приложена к запросу расчёта, но пока не сопоставлена с производственным SKU, не проверена конструктором и не является подтверждённой спецификацией или заказом.';
+  updateRequest();
+  root.querySelector('#request-summary-text')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
  updateRequest();
  // SEO: product metadata is specific to the resolved catalogue item; no fictional Offer/price is emitted.
  const seoDescription=(p.description||p.subtitle||p.title).replace(/\s+/g,' ').slice(0,280);
