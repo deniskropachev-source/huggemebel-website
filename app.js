@@ -49,6 +49,13 @@ if (catalogueLink) {
     const opened = parent.classList.toggle('submenu-open');
     button.setAttribute('aria-expanded', String(opened));
   }));
+  dropdown.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }
+  }));
   dropdown.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       dropdown.querySelectorAll('.submenu-open').forEach(item => item.classList.remove('submenu-open'));
