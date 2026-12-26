@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img"><defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f0eee8"/><stop offset="1" stop-color="#d9d4ca"/></linearGradient>
+ <linearGradient id="fabric" x2=".2" y2="1"><stop stop-color="#c5b7a5"/><stop offset="1" stop-color="#9d8b78"/></linearGradient>
+ <linearGradient id="fabric2" x2="0" y2="1"><stop stop-color="#8d9a95"/><stop offset="1" stop-color="#64736e"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="25"/></filter>
+ </defs><rect width="1200" height="900" fill="url(#bg)"/><rect y="650" width="1200" height="250" fill="#c7beb1"/><path d="M0 651H1200" stroke="#b6ad9f" stroke-width="4"/><rect x="880" y="0" width="260" height="650" fill="#e4e0d7"/><rect x="905" y="0" width="210" height="620" fill="#cbd3cf"/><path d="M1010 0V620M905 310H1115" stroke="#f1eee8" stroke-width="16"/><ellipse cx="600" cy="730" rx="340" ry="55" fill="#4d443c" opacity=".22" filter="url(#blur)"/><g><path d="M380 565Q390 440 600 430Q810 440 820 565L800 690Q600 775 400 690Z" fill="url(#fabric)"/><ellipse cx="600" cy="565" rx="220" ry="95" fill="#c7b9a7"/><ellipse cx="600" cy="565" rx="185" ry="70" fill="#d2c5b5"/><path d="M390 580Q600 680 810 580" fill="none" stroke="#8f7e6d" stroke-width="5" opacity=".5"/></g><rect width="1200" height="900" fill="#18252a" opacity=".025"/></svg>
