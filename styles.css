@@ -147,9 +147,9 @@ p,li{font-family:var(--font-body)}
 /* Header search positioned beside the brand mark */
 .header-top{justify-content:flex-start}
 .header-top .brand{flex:0 0 auto}
-.header-top>.site-search{margin-left:34px;margin-right:auto;width:220px}
+.header-top>.site-search{display:flex;flex:0 1 220px;margin-left:30px;margin-right:0;width:220px;min-width:150px}
 .header-top .nav-actions,.header-top .catalog-nav-actions{margin-left:auto}
-@media(max-width:1100px) and (min-width:801px){.header-top>.site-search{margin-left:20px;width:175px}}
+@media(max-width:1100px) and (min-width:801px){.header-top>.site-search{margin-left:18px;flex-basis:175px;width:175px;min-width:130px}}
 @media(max-width:800px){.header-top>.site-search{display:none}}
 
 /* B2C product configuration and mixed-price explanation */
@@ -164,3 +164,11 @@ p,li{font-family:var(--font-body)}
 .mixed-price-note b{font-size:11px}
 .mixed-price-note span{font-size:10px;line-height:1.7;color:#758087}
 @media(max-width:560px){.product-dimensions{grid-template-columns:1fr 1fr}}
+
+/* Explicit desktop header order: logo, search, contact/account/actions */
+.header-top{display:flex;align-items:center;gap:0}
+.header-top>.brand{order:1}
+.header-top>.site-search{order:2}
+.header-top>.nav-actions,.header-top>.catalog-nav-actions{order:3;margin-left:auto}
+.header-top .nav-actions .site-search,.header-top .catalog-nav-actions .site-search{display:none}
+@media(max-width:800px){.header-top>.site-search{display:none}}
