@@ -35,3 +35,10 @@
 .config-embed-foot a{color:#8ed0e2;font-weight:800;white-space:nowrap}
 @media(max-width:850px){.config-embed iframe{height:480px;min-height:360px}}
 @media(max-width:520px){.config-embed{padding:9px}.config-embed iframe{height:430px;min-height:330px}.config-embed-foot{align-items:flex-start;flex-direction:column;gap:7px}}
+
+/* Always-visible configurator action beside consultation in desktop header */
+.nav-actions{display:flex;align-items:center;gap:18px}
+.nav-config-cta{display:inline-flex;align-items:center;gap:12px;padding:12px 15px;background:var(--blue);color:#14262c;font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}
+.nav-config-cta:hover{background:#a2e0f0;transform:translateY(-1px)}
+.nav-config-cta span{font-size:15px}
+@media(max-width:800px){.nav-actions{display:none}}
