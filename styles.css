@@ -417,3 +417,32 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   .designer-partner-visual{min-height:300px}
   .designer-partner-services>div{grid-template-columns:28px 1fr}
 }
+
+
+/* Unified customer, designer and B2B account */
+.account-role-switch{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin:0 0 22px;padding:22px 24px;background:#fff;border:1px solid var(--line);
+}
+.account-role-switch p{margin:7px 0 0;color:#718087;font-size:12px;line-height:1.6}
+.account-role-options{display:flex;flex-wrap:wrap;gap:7px}
+.account-role{
+  min-height:40px;padding:0 15px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);font:600 11px var(--font-body);cursor:pointer;
+}
+.account-role:hover,.account-role.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.account-role-workspace{
+  display:flex;justify-content:space-between;align-items:center;gap:28px;
+  margin:0 0 24px;padding:25px 27px;background:#e8f1f2;border-left:3px solid var(--blue);
+}
+.role-workspace-copy h3{margin:9px 0 6px;font-size:19px;letter-spacing:-.03em}
+.role-workspace-copy p{margin:0;max-width:500px;color:#66747a;font-size:12px;line-height:1.7}
+.role-workspace-links{display:grid;gap:9px;min-width:220px}
+.role-workspace-links a{font-size:11px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.role-workspace-links a:hover{color:#317e96}
+@media(max-width:760px){
+ .account-role-switch,.account-role-workspace{align-items:stretch;flex-direction:column}
+ .account-role-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .account-role{padding:0 8px;font-size:10px}
+ .role-workspace-links{min-width:0}
+}
