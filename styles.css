@@ -593,3 +593,10 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 /* Category model selection: two cards visible together on phones. */
 .model-card>a{display:flex;flex-direction:column;height:100%}.model-selection .model-card-body h2{font-family:var(--font-display);font-size:clamp(20px,2.4vw,28px);line-height:1.2;letter-spacing:-.04em;margin:0 0 10px}.model-card-body{flex:1}.model-card-body span{display:inline-block;border-bottom:1px solid var(--blue);padding-bottom:4px}.model-placeholder{text-align:center;padding:12px;line-height:1.4}.model-category-hero{padding-bottom:16px}.model-category-hero .catalog-breadcrumb{margin-top:0}
 @media(max-width:600px){.model-category-hero{padding:24px 0 14px}.model-category-hero h1{font-size:clamp(27px,7vw,39px);margin:16px 0 8px}.model-category-hero p{margin:0}.model-selection{padding:12px 0 48px}.model-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.model-card-body{padding:12px 10px}.model-selection .model-card-body h2{font-size:clamp(16px,4.4vw,21px);overflow-wrap:anywhere;letter-spacing:-.025em}.model-card-body p,.model-card-body span,.model-placeholder{font-size:11px}.model-card-body p{margin:8px 0 12px}.model-card img,.model-placeholder{aspect-ratio:4/3}}
+
+/* Equal catalog card heights and aligned actions */
+.catalog-results{align-items:stretch}
+.catalog-tile{display:flex;flex-direction:column;align-self:stretch;height:100%;box-sizing:border-box}
+.catalog-tile-image{flex:0 0 auto;width:100%;aspect-ratio:4/3}
+.catalog-tile>div.catalog-tile-body{display:flex;flex-direction:column;flex:1;box-sizing:border-box;min-height:196px}
+.catalog-tile-footer{margin-top:auto}
