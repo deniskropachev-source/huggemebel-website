@@ -59,7 +59,7 @@
       "id": "yandex-webmaster",
       "system": "Yandex Webmaster",
       "role": "Yandex indexing diagnostics",
-      "status": "pending-domain-verification",
+      "status": "domain-verified",
       "adapter": "IAnalyticsAdapter",
       "secretEnv": []
     },
@@ -67,7 +67,7 @@
       "id": "yandex-metrica",
       "system": "Yandex Metrica",
       "role": "web analytics",
-      "status": "pending-counter-and-consent",
+      "status": "pending-counter-and-service-access",
       "adapter": "IAnalyticsAdapter",
       "secretEnv": [
         "Analytics__YandexMetricaId"
@@ -77,7 +77,7 @@
       "id": "google-search-console",
       "system": "Google Search Console",
       "role": "Google indexing diagnostics",
-      "status": "pending-domain-verification",
+      "status": "domain-verified",
       "adapter": null,
       "secretEnv": []
     },
