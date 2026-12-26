@@ -28,7 +28,7 @@
 <form id="project-brief" class="brief-form">
 <div class="brief-step"><span>01</span><div><h2>О проекте</h2><p>Для какого пространства нужна мебель?</p></div></div>
 <div class="brief-fields">
-<label>Тип объекта<select name="object"><option value="">Выберите тип объекта</option><option>Отель / гостиница</option><option>Ресторан</option><option>Кафе / кофейня</option><option>Бар / лаунж</option><option>Офис / общественное пространство</option><option>Частный интерьер</option><option>Другое</option></select></label>
+<label>Тип объекта<select name="object"><option value="">Выберите тип объекта</option><option>Отель / гостиница</option><option>Ресторан</option><option>Кафе / кофейня</option><option>Бар / лаунж</option><option>Офис / общественное пространство</option><option>Частный интерьер</option><option>Дизайнер / архитектор</option><option>Другое</option></select></label>
 <label>Название проекта или объекта<input name="project" placeholder="Например, ресторан в центре города"></label>
 <label>Город / регион<input name="city" placeholder="Где находится объект?"></label>
 </div>
@@ -75,7 +75,7 @@
       <a href="index.html#contacts">Контакты</a>
       <h3>Партнёрам</h3>
       <a href="project-request.html">Для бизнеса и HoReCa</a>
-      <a href="project-request.html">Дизайнерам и архитекторам</a>
+      <a href="project-request.html?partner=designer">Дизайнерам и архитекторам</a>
     </section>
     <section class="footer-column">
       <h2>Покупателям</h2>
@@ -130,6 +130,12 @@
     <a class="footer-to-top" href="#top" aria-label="Наверх">↑</a>
   </div>
 </footer>
+<script>
+  if (new URLSearchParams(location.search).get('partner') === 'designer') {
+    const objectField = document.querySelector('#project-brief select[name="object"]');
+    if (objectField) objectField.value = 'Дизайнер / архитектор';
+  }
+</script>
 <script src="app.js"></script>
 <script>
 const brief=document.getElementById('project-brief');
