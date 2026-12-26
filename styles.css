@@ -678,3 +678,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .menu-level-three>a{padding:8px 12px;white-space:normal}
  .menu-all-link{padding:12px 0}
 }
+
+/* Home collection label */
+.home-model-label{display:inline-block;margin:0 0 9px;padding:5px 9px;border:1px solid rgba(69,155,180,.35);border-radius:20px;color:#367f96;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
