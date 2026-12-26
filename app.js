@@ -22,3 +22,10 @@ if (form) form.addEventListener('submit', event => {
   const body = encodeURIComponent('Имя: ' + data.get('name') + '\\nКонтакт: ' + data.get('contact') + '\\nПроект: ' + data.get('message'));
   window.location.href = 'mailto:info@huggemebel.ru?subject=' + subject + '&body=' + body;
 });
+const cartCount = document.querySelector('[data-cart-count]');
+if (cartCount) {
+  try {
+    const cart = JSON.parse(localStorage.getItem('huggemebel-cart-v1') || '[]');
+    cartCount.textContent = String(Array.isArray(cart) ? cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0) : 0);
+  } catch (_) { cartCount.textContent = '0'; }
+}
