@@ -131,3 +131,45 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  }));
  refresh();
 })();
+
+
+/* Local-only message centre prototype. Production transport must be implemented server-side via Bitrix24. */
+(() => {
+ const root=document.getElementById('message-center');
+ if(!root)return;
+ const storageKey='huggemebel-demo-messages-v1';
+ const threads={
+  'HM-DEMO-001':{title:'Оснащение ресторанной зоны',subtitle:'HM-DEMO-001 · Менеджер проекта',seed:[{author:'manager',name:'Менеджер проекта',time:'12:10',text:'Здравствуйте! Направили вам демонстрационную карточку заказа. Посмотрите, пожалуйста, комплектацию и материалы обивки.'},{author:'client',name:'Вы',time:'12:24',text:'Добрый день! Проверю размеры и вернусь с замечаниями.'}]},
+  'HM-DEMO-002':{title:'Банкетки по размерам',subtitle:'HM-DEMO-002 · Менеджер проекта',seed:[{author:'manager',name:'Менеджер проекта',time:'Вчера',text:'Для подготовки расчёта необходимо уточнить желаемые размеры и количество банкеток.'}]}
+ };
+ let active='HM-DEMO-001', messages={};
+ try{messages=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(_){messages={};}
+ Object.keys(threads).forEach(id=>{if(!Array.isArray(messages[id]))messages[id]=threads[id].seed.slice();});
+ const stream=document.getElementById('message-stream'),form=document.getElementById('message-composer'),input=document.getElementById('message-input');
+ const title=document.getElementById('message-thread-title'),subtitle=document.getElementById('message-thread-subtitle');
+ function save(){try{localStorage.setItem(storageKey,JSON.stringify(messages));}catch(_){/* storage may be unavailable */}}
+ function render(){
+  const data=threads[active];title.textContent=data.title;subtitle.textContent=data.subtitle;stream.replaceChildren();
+  messages[active].forEach(item=>{
+   const bubble=document.createElement('article');bubble.className='message-bubble '+(item.author==='client'?'message-own':'message-from');
+   const meta=document.createElement('div');meta.className='message-meta';
+   const name=document.createElement('b');name.textContent=item.name;
+   const time=document.createElement('time');time.textContent=item.time;
+   meta.append(name,time);
+   const body=document.createElement('p');body.textContent=item.text;
+   bubble.append(meta,body);stream.append(bubble);
+  });
+  stream.scrollTop=stream.scrollHeight;
+ }
+ root.querySelectorAll('[data-thread]').forEach(button=>button.addEventListener('click',()=>{
+  active=button.dataset.thread;
+  root.querySelectorAll('[data-thread]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
+  render();input.value='';
+ }));
+ form.addEventListener('submit',event=>{
+  event.preventDefault();const text=input.value.trim();if(!text)return;
+  messages[active].push({author:'client',name:'Вы',time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),text});
+  save();render();input.value='';input.focus();
+ });
+ render();
+})();
