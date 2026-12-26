@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-26",
+  "purpose": "Explicit mapping between public HuggeMebel catalogue SKUs and Soft Furniture AI configurator models. No commercial SKU is mapped until the exact physical model and production dimensions are approved.",
+  "rules": {
+    "defaultStatus": "pending",
+    "allowConfiguratorLaunchWhenPending": true,
+    "pendingLaunchMode": "demo_only",
+    "allowAddToCartAsConfiguredOrder": false,
+    "requireExactModelMatch": true,
+    "requireProductionDimensionRules": true,
+    "baseSofaFixedHeightMm": 900,
+    "dimensionUnit": "mm"
+  },
+  "configurator": {
+    "repository": "deniskropachev-source/soft-furniture-3d-configurator",
+    "url": "https://deniskropachev-source.github.io/soft-furniture-3d-configurator/",
+    "schemaVersion": 1,
+    "availableCategories": {
+      "sofas": [
+        "SF-01",
+        "SF-02",
+        "SF-03",
+        "SF-04",
+        "SF-05"
+      ],
+      "chairs": [
+        "CH-01",
+        "CH-02",
+        "CH-03",
+        "CH-04",
+        "CH-05"
+      ],
+      "poufs": [
+        "PF-01",
+        "PF-02",
+        "PF-03",
+        "PF-04",
+        "PF-05"
+      ]
+    },
+    "currentDemoRules": {
+      "sofas": {
+        "widthMm": {
+          "min": 1600,
+          "max": 2600,
+          "step": 100
+        },
+        "depthMm": {
+          "min": 800,
+          "max": 1100,
+          "step": 100
+        },
+        "fixedHeightMm": 900
+      },
+      "chairs": {
+        "widthMm": {
+          "min": 700,
+          "max": 1200,
+          "step": 100
+        },
+        "depthMm": {
+          "min": 700,
+          "max": 1200,
+          "step": 100
+        },
+        "fixedHeightMm": 850
+      },
+      "poufs": {
+        "widthMm": {
+          "min": 500,
+          "max": 1200,
+          "step": 100
+        },
+        "depthMm": {
+          "min": 500,
+          "max": 1200,
+          "step": 100
+        },
+        "fixedHeightMm": 450
+      }
+    }
+  },
+  "products": [
+    {
+      "siteProductId": "sofa-straight",
+      "sku": "HM-SF-001",
+      "siteCategory": "Прямые диваны",
+      "configuratorCategory": "sofas",
+      "status": "pending_exact_model",
+      "candidateModelIds": [
+        "SF-01",
+        "SF-02",
+        "SF-03",
+        "SF-04",
+        "SF-05"
+      ],
+      "approvedModelId": null,
+      "productionDimensionsApproved": false,
+      "notes": "В карточке сайта пока категория, а не конкретная конструктивная модель. Нельзя автоматически назначать SF-01."
+    },
+    {
+      "siteProductId": "sofa-corner",
+      "sku": "HM-SF-002",
+      "siteCategory": "Угловые диваны",
+      "configuratorCategory": null,
+      "status": "unsupported",
+      "candidateModelIds": [],
+      "approvedModelId": null,
+      "productionDimensionsApproved": false,
+      "notes": "В конфигураторе нет отдельной категории угловых диванов."
+    },
+    {
+      "siteProductId": "armchair",
+      "sku": "HM-AR-001",
+      "siteCategory": "Кресла",
+      "configuratorCategory": "chairs",
+      "status": "pending_exact_model",
+      "candidateModelIds": [
+        "CH-01",
+        "CH-02",
+        "CH-03",
+        "CH-04",
+        "CH-05"
+      ],
+      "approvedModelId": null,
+      "productionDimensionsApproved": false,
+      "notes": "Категории совместимы, но конкретная модель и производственные пределы не подтверждены."
+    },
+    {
+      "siteProductId": "pouf",
+      "sku": "HM-PF-001",
+      "siteCategory": "Пуфы",
+      "configuratorCategory": "poufs",
+      "status": "pending_exact_model",
+      "candidateModelIds": [
+        "PF-01",
+        "PF-02",
+        "PF-03",
+        "PF-04",
+        "PF-05"
+      ],
+      "approvedModelId": null,
+      "productionDimensionsApproved": false,
+      "notes": "Категории совместимы, но конкретная модель и производственные пределы не подтверждены."
+    },
+    {
+      "siteProductId": "modular",
+      "sku": "HM-MD-001",
+      "siteCategory": "Модульные диваны",
+      "configuratorCategory": null,
+      "status": "unsupported",
+      "candidateModelIds": [],
+      "approvedModelId": null,
+      "productionDimensionsApproved": false,
+      "notes": "Модульные интерфейсы и комбинации не представлены как отдельная подтверждённая модель в текущем конфигураторе."
+    },
+    {
+      "siteProductId": "banquette",
+      "sku": "HM-BQ-001",
+      "siteCategory": "Банкетки",
+      "configuratorCategory": null,
+      "status": "unsupported",
+      "candidateModelIds": [],
+      "approvedModelId": null,
+      "productionDimensionsApproved": false,
+      "notes": "В конфигураторе нет отдельной категории банкеток."
+    }
+  ]
+}
