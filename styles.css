@@ -626,3 +626,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Dimension controls */
 .dimension-control{display:grid;gap:8px;min-width:0}.dimension-stepper{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:4px}.dimension-stepper button{border:1px solid #d9dedb;background:#fff;color:#17252b;font-size:20px;cursor:pointer}.dimension-stepper input{width:100%;min-width:0;text-align:center}.dimension-fixed{grid-column:1/-1;display:grid;gap:5px;padding:12px;background:#f4f3ef;font-size:13px}.dimension-fixed span{color:#536168}
+
+/* Transparent preliminary price breakdown */
+.price-breakdown{margin:18px 0;padding:16px;border:1px solid #d9dedb;background:#fff;display:grid;gap:10px}.price-breakdown>div{display:flex;justify-content:space-between;gap:12px;font-size:13px}.price-breakdown b{text-align:right}.price-breakdown .configuration-total{border-top:1px solid #d9dedb;padding-top:12px;margin:0;font-size:18px}.price-breakdown small{color:#536168;font-size:11px}
