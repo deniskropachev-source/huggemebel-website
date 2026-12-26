@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "project": "HuggeMebel",
+  "architecture": {
+    "frontend": "static-web-transition",
+    "backend": "ASP.NET Core / C#",
+    "database": "PostgreSQL",
+    "identity": "OAuth2 / OpenID Connect",
+    "apiBaseUrl": "https://api.huggemebel.ru",
+    "productionDomain": "https://huggemebel.ru",
+    "configuratorUrl": "https://config.huggemebel.ru"
+  },
+  "integrations": [
+    {
+      "id": "soft-furniture-ai",
+      "system": "Soft Furniture AI",
+      "role": "3D configurator",
+      "status": "existing-project-domain-pending",
+      "adapter": "IConfiguratorAdapter",
+      "secretEnv": [
+        "Configurator__SigningKey"
+      ],
+      "notes": "SKU mapping and production limits must be approved per model."
+    },
+    {
+      "id": "bitrix24",
+      "system": "Bitrix24",
+      "role": "CRM, manager workspace, leads, deals, documents, customer communication",
+      "status": "approved-not-connected",
+      "adapter": "ICrmAdapter",
+      "secretEnv": [
+        "Bitrix24__BaseUrl",
+        "Bitrix24__WebhookSecret"
+      ],
+      "notes": "Use server-side REST/webhook or OAuth; never expose tokens in browser."
+    },
+    {
+      "id": "1c-erp",
+      "system": "1C:ERP",
+      "role": "central ERP for orders, procurement, inventory, costing and production",
+      "status": "approved-not-connected",
+      "adapter": "IErpAdapter",
+      "secretEnv": [
+        "Erp1C__BaseUrl",
+        "Erp1C__ClientId",
+        "Erp1C__ClientSecret"
+      ],
+      "notes": "Production release requires signed contract, order card and contractually required payment."
+    },
+    {
+      "id": "yandex-wordstat",
+      "system": "Yandex Wordstat",
+      "role": "semantic keyword research",
+      "status": "used-for-seo-planning",
+      "adapter": null,
+      "secretEnv": []
+    },
+    {
+      "id": "yandex-webmaster",
+      "system": "Yandex Webmaster",
+      "role": "Yandex indexing diagnostics",
+      "status": "pending-domain-verification",
+      "adapter": "IAnalyticsAdapter",
+      "secretEnv": []
+    },
+    {
+      "id": "yandex-metrica",
+      "system": "Yandex Metrica",
+      "role": "web analytics",
+      "status": "pending-counter-and-consent",
+      "adapter": "IAnalyticsAdapter",
+      "secretEnv": [
+        "Analytics__YandexMetricaId"
+      ]
+    },
+    {
+      "id": "google-search-console",
+      "system": "Google Search Console",
+      "role": "Google indexing diagnostics",
+      "status": "pending-domain-verification",
+      "adapter": null,
+      "secretEnv": []
+    },
+    {
+      "id": "payments",
+      "system": "Payment provider",
+      "role": "online checkout",
+      "status": "provider-not-selected",
+      "adapter": "IPaymentAdapter",
+      "secretEnv": [
+        "Payments__ApiBaseUrl",
+        "Payments__SecretKey"
+      ]
+    },
+    {
+      "id": "delivery",
+      "system": "Delivery provider",
+      "role": "shipping rates, labels and tracking",
+      "status": "provider-not-selected",
+      "adapter": "IDeliveryAdapter",
+      "secretEnv": [
+        "Delivery__ApiBaseUrl",
+        "Delivery__ApiKey"
+      ]
+    },
+    {
+      "id": "manager-chat",
+      "system": "Manager chat widget",
+      "role": "onsite customer communication",
+      "status": "provider-not-selected",
+      "adapter": "IChatWidgetAdapter",
+      "secretEnv": []
+    },
+    {
+      "id": "email",
+      "system": "Transactional email",
+      "role": "order and lead notifications",
+      "status": "provider-not-selected",
+      "adapter": "INotificationAdapter",
+      "secretEnv": [
+        "Notifications__SmtpHost",
+        "Notifications__SmtpUser",
+        "Notifications__SmtpPassword"
+      ]
+    }
+  ],
+  "releasePolicy": {
+    "stagingNoindex": true,
+    "productionIndexingRequiresApproval": true,
+    "secretsInFrontend": false,
+    "githubPagesIsFrontendPreviewOnly": true
+  }
+}
