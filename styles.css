@@ -334,3 +334,86 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   .catalog-tile-body{padding:19px 19px 21px;min-height:190px}
   .catalog-favorite{top:13px;right:13px;width:39px;height:39px}
 }
+
+/* Designer and architect partnership section */
+.designer-partner{background:#fff}
+.designer-partner-layout{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:clamp(38px,7vw,92px);
+  align-items:center;
+}
+.designer-partner-visual{
+  position:relative;
+  min-height:590px;
+  overflow:hidden;
+  background:#f4f3ef;
+}
+.designer-partner-visual img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.designer-visual-caption{
+  position:absolute;
+  left:22px;
+  bottom:22px;
+  padding:10px 13px;
+  background:rgba(255,255,255,.92);
+  color:#17252b;
+  font-size:9px;
+  letter-spacing:.14em;
+}
+.designer-partner-content h2{
+  margin:20px 0 20px;
+  font-size:clamp(38px,4.2vw,56px);
+  line-height:1.08;
+  letter-spacing:-.06em;
+}
+.designer-partner-content h2 em{
+  font-family:var(--font-display);
+  font-weight:400;
+}
+.designer-partner-content>p:not(.eyebrow){
+  max-width:540px;
+  color:#66747a;
+  font-size:13px;
+  line-height:1.9;
+}
+.designer-partner-services{
+  display:grid;
+  gap:0;
+  margin:27px 0 29px;
+  border-top:1px solid var(--line);
+}
+.designer-partner-services>div{
+  display:grid;
+  grid-template-columns:34px 1fr;
+  column-gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.designer-partner-services span{
+  grid-row:span 2;
+  color:#718087;
+  font-size:10px;
+  padding-top:2px;
+}
+.designer-partner-services b{font-size:12px}
+.designer-partner-services p{
+  margin:5px 0 0;
+  color:#718087;
+  font-size:10px;
+  line-height:1.7;
+}
+@media(max-width:800px){
+  .designer-partner-layout{grid-template-columns:1fr;gap:32px}
+  .designer-partner-visual{min-height:390px}
+  .designer-partner-content h2{font-size:clamp(36px,8vw,48px)}
+}
+@media(max-width:480px){
+  .designer-partner-visual{min-height:300px}
+  .designer-partner-services>div{grid-template-columns:28px 1fr}
+}
