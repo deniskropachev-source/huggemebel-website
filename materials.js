@@ -1,0 +1,12 @@
+const materialSearch=document.getElementById('material-search');
+const materialCards=[...document.querySelectorAll('.material-card')];
+const materialFilters=[...document.querySelectorAll('[data-material-filter]')];
+const emptyMaterials=document.getElementById('materials-empty');
+let materialType='all';
+const selected=new Map();
+function filterMaterials(){const q=(materialSearch?.value||'').trim().toLocaleLowerCase('ru');let count=0;materialCards.forEach(card=>{const show=(materialType==='all'||card.dataset.type===materialType)&&card.dataset.name.includes(q);card.hidden=!show;if(show)count++;});if(emptyMaterials)emptyMaterials.hidden=count!==0;}
+materialFilters.forEach(btn=>btn.addEventListener('click',()=>{materialType=btn.dataset.materialFilter;materialFilters.forEach(x=>x.classList.toggle('active',x===btn));filterMaterials();}));
+materialSearch?.addEventListener('input',filterMaterials);
+function renderSelection(){const host=document.getElementById('selected-materials');const send=document.getElementById('send-material-request');if(!host||!send)return;host.innerHTML='';if(!selected.size){host.innerHTML='<span class="selection-placeholder">Пока ничего не выбрано.</span>';send.disabled=true;return;}selected.forEach((title,id)=>{const row=document.createElement('div');row.className='selected-material';const label=document.createElement('span');label.textContent=title+' · '+id;const remove=document.createElement('button');remove.type='button';remove.textContent='Убрать';remove.addEventListener('click',()=>{selected.delete(id);document.querySelectorAll('.material-select').forEach(b=>{if(b.dataset.id===id)b.textContent='Добавить в подборку +';});renderSelection();});row.append(label,remove);host.append(row);});send.disabled=false;}
+document.querySelectorAll('.material-select').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.id;if(selected.has(id)){selected.delete(id);btn.textContent='Добавить в подборку +';}else{selected.set(id,btn.dataset.title);btn.textContent='Добавлено ✓';}renderSelection();}));
+document.getElementById('send-material-request')?.addEventListener('click',()=>{const subject=encodeURIComponent('Запрос образцов материалов HuggeMebel');const body=encodeURIComponent('Прошу связаться со мной по поводу следующих демонстрационных образцов:\\n'+[...selected.entries()].map(([id,title])=>title+' ('+id+')').join('\\n')+'\\n\\nКонтактные данные и проект готов(а) уточнить менеджеру.');location.href='mailto:info@huggemebel.ru?subject='+subject+'&body='+body;});
