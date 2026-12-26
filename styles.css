@@ -491,3 +491,50 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .order-detail-summary{grid-template-columns:1fr}
  .order-detail-content{padding:18px 15px}
 }
+
+/* Agreement workflow and document register; existing typography and palette. */
+.approval-box{border:1px solid var(--line);margin:0 0 22px;padding:20px;min-width:0;background:#fff}
+.workflow-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.approval-box .workflow-head h3{margin:7px 0 0;font-size:19px;line-height:1.35}
+.workflow-badge{display:inline-block;background:var(--hm-blue);color:var(--hm-graphite);padding:7px 10px;font-size:11px;font-weight:600;line-height:1.4;flex:none;max-width:45%;overflow-wrap:anywhere}
+.workflow-copy,.workflow-feedback{font-size:12px;line-height:1.7;color:#52636a;margin:8px 0 16px}
+.approval-items{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.approval-items label{display:flex;align-items:flex-start;gap:11px;padding:13px;background:var(--hm-ivory);cursor:pointer}
+.approval-items input{width:18px;height:18px;flex:none;accent-color:var(--hm-graphite);margin:2px 0 0}
+.approval-items b,.approval-items small{display:block;font-size:13px;line-height:1.45}
+.approval-items small{font-size:12px;color:#52636a;margin-top:4px}
+.workflow-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}
+.workflow-primary,.workflow-secondary{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 15px;border:1px solid var(--hm-graphite);background:var(--hm-graphite);color:var(--hm-ivory);font:600 12px/1.4 var(--font-body);cursor:pointer;text-decoration:none}
+.workflow-secondary{background:transparent;color:var(--hm-graphite)}
+.workflow-primary:not(:disabled):hover,.workflow-secondary:not(:disabled):hover{background:var(--hm-blue);color:var(--hm-graphite);border-color:var(--hm-blue)}
+.workflow-primary:disabled,.workflow-secondary:disabled{opacity:.45;cursor:not-allowed}
+.revision-form{background:var(--hm-ivory);padding:14px;margin:12px 0}
+.revision-form[hidden],.document-entry[hidden]{display:none}
+.revision-form label{display:block;font-size:12px;font-weight:600;margin-bottom:8px}
+.revision-form textarea{width:100%;display:block;min-height:90px;background:#fff;border:1px solid var(--line);padding:10px;color:var(--hm-graphite);font-size:13px;resize:vertical}
+.workflow-feedback{border-left:3px solid var(--hm-blue);padding:10px 12px;background:var(--hm-ivory)}
+.approval-box h4{font-size:14px;margin:18px 0 8px}
+.workflow-history,.release-checks{padding:0;margin:0;list-style:none}
+.workflow-history li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.workflow-history b,.workflow-history small{display:block;font-size:12px}
+.workflow-history small{margin-top:5px;color:#52636a;font-size:11px}
+.workflow-history p{font-size:12px;line-height:1.6;margin:8px 0 0;white-space:pre-wrap}
+.release-checks li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:12px}
+.release-checks b{font-size:11px;font-weight:600;color:#52636a;text-align:right}
+.document-filters{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.document-filters button{border:1px solid var(--line);background:var(--hm-ivory);color:var(--hm-graphite);padding:9px 13px;font:600 12px var(--font-body);cursor:pointer}
+.document-filters button[aria-pressed="true"]{background:var(--hm-graphite);color:var(--hm-ivory);border-color:var(--hm-graphite)}
+.document-register{display:grid;gap:10px}
+.document-entry{border:1px solid var(--line);padding:15px}
+.doc-entry-head{display:flex;gap:11px;align-items:center}
+.doc-symbol{flex:none;display:grid;place-items:center;width:36px;height:42px;background:var(--hm-ivory);font-size:23px}
+.doc-entry-head h3{font-size:15px;margin:0 0 4px;line-height:1.4}
+.doc-entry-head small,.doc-download,.doc-unavailable{font-size:11px;color:#52636a;line-height:1.5}
+.doc-download{display:block;margin-top:10px}
+.document-preview{margin:10px 0;font-size:12px;line-height:1.6}
+.document-preview summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.document-preview p{margin:8px 0;background:var(--hm-ivory);padding:10px}
+.document-preview small{color:#52636a}
+.doc-unavailable{margin:10px 0 0}
+#panel-orders .order-detail-content{overflow-wrap:anywhere}
+@media(max-width:600px){.approval-box{padding:14px}.workflow-head{flex-wrap:wrap}.workflow-badge{max-width:100%}.workflow-actions>*{width:100%}.release-checks li{align-items:flex-start;flex-direction:column;gap:5px}.release-checks b{text-align:left}.account-content{min-width:0}.account-layout{grid-template-columns:minmax(0,1fr)}}
