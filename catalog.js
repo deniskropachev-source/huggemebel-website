@@ -43,3 +43,12 @@ if(searchField)searchField.addEventListener('change',()=>{
  if(category){activeFilter=category;filterButtons.forEach(button=>button.classList.toggle('active',button.dataset.filter===category));}
  filterCatalog();
 });
+
+document.querySelectorAll('.catalog-favorite').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const active=button.getAttribute('aria-pressed')==='true';
+  button.setAttribute('aria-pressed',String(!active));
+  const title=button.closest('.catalog-tile')?.querySelector('h2')?.textContent?.trim()||'модель';
+  button.setAttribute('aria-label',(!active?'Убрать':'Добавить')+' «'+title+'» '+(!active?'из':'в')+' избранного');
+ });
+});
