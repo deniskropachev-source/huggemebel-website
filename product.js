@@ -63,7 +63,7 @@ if(root&&p){
   const summary=[dims||'Размеры: требуется согласование','Бюджет: '+pack,'Количество: '+quantity,'Обивка (демо): '+fabric.name+' — '+fabric.tone,configSummary].join(' · ');
   root.querySelector('#request-summary-text').textContent=summary;
   const subject=encodeURIComponent('Запрос расчёта — '+p.title+' ('+p.sku+')');
-  const body=encodeURIComponent('Прошу рассчитать изделие '+p.title+'; артикул '+p.sku+'.\n'+(dims||'Размеры: требуется консультация')+'\nПредпочтительный бюджет: '+pack+' (состав требует согласования).\nКоличество: '+quantity+'\nДемонстрационный цветовой ориентир: '+fabric.name+' — '+fabric.tone+' ('+fabric.id+').\n\nПрошу подтвердить возможность изготовления, предложить состав комплектации и сообщить стоимость.');
+  const body=encodeURIComponent('Прошу рассчитать изделие '+p.title+'; артикул '+p.sku+'.\n'+(dims||'Размеры: требуется консультация')+'\nПредпочтительный бюджет: '+pack+' (состав требует согласования).\nКоличество: '+quantity+'\nДемонстрационный цветовой ориентир: '+fabric.name+' — '+fabric.tone+' ('+fabric.id+').\n'+(returnedConfigurator?'\nПараметры 3D-конфигуратора (JSON):\n'+JSON.stringify(returnedConfigurator,null,2)+'\n':'\n3D-конфигурация не передана.\n')+'\nПрошу подтвердить возможность изготовления, предложить состав комплектации и сообщить стоимость.');
   root.querySelector('#product-request').href='mailto:info@huggemebel.ru?subject='+subject+'&body='+body;
  }
  formFields.forEach(key=>field(key)?.addEventListener('input',()=>{
@@ -87,7 +87,7 @@ if(root&&p){
   target.searchParams.set('returnUrl',returnUrl.href);
   target.searchParams.set('siteProductId',p.id);
   configuratorWindow=window.open(target.href,'_blank');
-  if(!configuratorWindow){window.location.href=target.href;}
+  if(!configuratorWindow){alert('Браузер заблокировал новое окно. Разрешите открытие вкладки для 3D-конфигуратора и повторите попытку.');}
  });
  window.addEventListener('message',event=>{
   if(event.origin!==configuratorOrigin||event.source!==configuratorWindow)return;
