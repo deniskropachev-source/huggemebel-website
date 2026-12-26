@@ -24,8 +24,11 @@ if (catalogueLink) {
       <button class="menu-sub-toggle" type="button" aria-label="Открыть категории каталога" aria-expanded="false">⌄</button>
     </div>
     <div class="menu-level menu-level-two">
-      <div class="menu-item has-sub"><a href="divany/">Диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории диванов" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="divany/">Прямые диваны</a><a href="uglovye-divany/">Угловые диваны</a><a href="divany/luna/">Диван Luna</a><a href="divany/nord/">Диван Nord</a></div>
+      <div class="menu-item has-sub"><a href="divany/">Прямые диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории прямых диванов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="divany/">Все прямые диваны</a><a href="divany/luna/">Диван Luna</a><a href="divany/nord/">Диван Nord</a></div>
+      </div>
+      <div class="menu-item has-sub"><a href="uglovye-divany/">Угловые диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории угловых диванов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="uglovye-divany/">Все угловые диваны</a><a href="uglovye-divany/01/">Модель 01</a><a href="uglovye-divany/02/">Модель 02</a></div>
       </div>
       <div class="menu-item has-sub"><a href="kresla/">Кресла</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории кресел" aria-expanded="false">›</button>
         <div class="menu-level menu-level-three"><a href="kresla/">Все кресла</a><a href="kresla/01/">Модель 01</a><a href="kresla/02/">Модель 02</a></div>
@@ -33,11 +36,11 @@ if (catalogueLink) {
       <div class="menu-item has-sub"><a href="modulnye-divany/">Модульные диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории модульных диванов" aria-expanded="false">›</button>
         <div class="menu-level menu-level-three"><a href="modulnye-divany/">Все модульные диваны</a><a href="modulnye-divany/01/">Модель 01</a><a href="modulnye-divany/02/">Модель 02</a></div>
       </div>
-      <div class="menu-item has-sub"><a href="banketki/">Банкетки</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории банкеток" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="banketki/">Все банкетки</a><a href="banketki/01/">Модель 01</a><a href="banketki/02/">Модель 02</a></div>
-      </div>
       <div class="menu-item has-sub"><a href="pufy/">Пуфы</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории пуфов" aria-expanded="false">›</button>
         <div class="menu-level menu-level-three"><a href="pufy/">Все пуфы</a><a href="pufy/01/">Модель 01</a><a href="pufy/02/">Модель 02</a></div>
+      </div>
+      <div class="menu-item has-sub"><a href="banketki/">Банкетки</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории банкеток" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a href="banketki/">Все банкетки</a><a href="banketki/01/">Модель 01</a><a href="banketki/02/">Модель 02</a></div>
       </div>
       <a class="menu-all-link" href="catalog.html">Весь каталог ↗</a>
     </div>`;
