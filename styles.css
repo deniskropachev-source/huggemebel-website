@@ -151,3 +151,16 @@ p,li{font-family:var(--font-body)}
 .header-top .nav-actions,.header-top .catalog-nav-actions{margin-left:auto}
 @media(max-width:1100px) and (min-width:801px){.header-top>.site-search{margin-left:20px;width:175px}}
 @media(max-width:800px){.header-top>.site-search{display:none}}
+
+/* B2C product configuration and mixed-price explanation */
+.product-customizer{margin:24px 0;padding:20px;background:#f0f2ef;border:1px solid #dfe5e1}
+.product-customizer h3{margin:0 0 8px}
+.product-customizer>p{font-size:12px;line-height:1.7;color:#758087;margin:0 0 16px}
+.product-dimensions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-dimensions label{display:grid;gap:6px;font-size:11px;font-weight:700}
+.product-dimensions input{width:100%;min-height:42px;padding:10px;border:1px solid #d9dedb;background:#fff;font:12px "Onest",Arial,sans-serif;color:#17252b}
+.product-dimensions input:focus{outline:1px solid #78c7df;border-color:#78c7df}
+.mixed-price-note{display:grid;gap:5px;margin-top:16px;padding-top:14px;border-top:1px solid #d9dedb}
+.mixed-price-note b{font-size:11px}
+.mixed-price-note span{font-size:10px;line-height:1.7;color:#758087}
+@media(max-width:560px){.product-dimensions{grid-template-columns:1fr 1fr}}
