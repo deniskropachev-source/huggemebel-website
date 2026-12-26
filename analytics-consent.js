@@ -40,7 +40,7 @@
     banner.className = 'hm-cookie-banner';
     banner.setAttribute('role','dialog');
     banner.setAttribute('aria-label','Настройки cookies');
-    banner.innerHTML = '<p><strong>Настройки конфиденциальности</strong></p><p>Мы используем необходимые технологии для работы сайта. С вашего согласия подключим Google Analytics для анализа посещаемости и улучшения магазина. Аналитика не запускается до выбора. Подробнее — в <a href="privacy.html">политике конфиденциальности</a>.</p><div class="hm-cookie-actions"><button type="button" class="hm-cookie-accept">Разрешить аналитику</button><button type="button" class="hm-cookie-reject">Только необходимые</button></div>';
+    banner.innerHTML = '<p><strong>Настройки конфиденциальности</strong></p><p>Мы используем необходимые технологии для работы сайта. С вашего согласия подключим Google Analytics для анализа посещаемости и улучшения магазина. Аналитика не запускается до выбора. Перед запуском аналитики посетитель должен иметь доступ к политике конфиденциальности и информации об обработке персональных данных.</p><div class="hm-cookie-actions"><button type="button" class="hm-cookie-accept">Разрешить аналитику</button><button type="button" class="hm-cookie-reject">Только необходимые</button></div>';
     const finish = (choice) => {
       try { localStorage.setItem(STORAGE_KEY, choice); } catch (_) {}
       banner.remove();
