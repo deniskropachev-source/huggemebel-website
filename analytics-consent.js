@@ -1,29 +1,27 @@
-/* HuggeMebel analytics consent + Google Analytics 4.
-   GA is not loaded until the visitor explicitly accepts analytics cookies. */
+/* HuggeMebel analytics consent + Google Tag Manager.
+   GTM is not loaded until the visitor explicitly accepts analytics cookies. */
 (() => {
-  const MEASUREMENT_ID = 'G-WR8FCDRE7B';
+  const GTM_ID = 'GTM-PBQS35VX';
   const STORAGE_KEY = 'hm-analytics-consent-v1';
   const readConsent = () => {
     try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
   };
-  const loadGA = () => {
-    if (window.__hmGaLoaded) return;
-    window.__hmGaLoaded = true;
+  const loadGTM = () => {
+    if (window.__hmGtmLoaded) return;
+    window.__hmGtmLoaded = true;
     window.dataLayer = window.dataLayer || [];
-    function gtag(){ window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', MEASUREMENT_ID, { send_page_view: true });
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const tag = document.createElement('script');
     tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
     document.head.appendChild(tag);
   };
   const track = (eventName, params = {}) => {
-    if (readConsent() !== 'granted' || !window.gtag) return;
-    window.gtag('event', eventName, params);
+    if (readConsent() !== 'granted' || !window.__hmGtmLoaded) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...params });
   };
-  window.hmAnalytics = { track, measurementId: MEASUREMENT_ID };
+  window.hmAnalytics = { track, containerId: GTM_ID };
   const style = document.createElement('style');
   style.textContent = `
     .hm-cookie-banner{position:fixed;z-index:99999;left:20px;right:20px;bottom:20px;max-width:760px;margin:auto;background:#17252b;color:#fff;padding:22px 24px;border-radius:14px;box-shadow:0 12px 40px #0003;font:14px/1.5 Arial,sans-serif}
@@ -44,7 +42,7 @@
     const finish = (choice) => {
       try { localStorage.setItem(STORAGE_KEY, choice); } catch (_) {}
       banner.remove();
-      if (choice === 'granted') loadGA();
+      if (choice === 'granted') loadGTM();
     };
     banner.querySelector('.hm-cookie-accept').addEventListener('click', () => finish('granted'));
     banner.querySelector('.hm-cookie-reject').addEventListener('click', () => finish('denied'));
@@ -58,7 +56,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(settings);
     const consent = readConsent();
-    if (consent === 'granted') loadGA();
+    if (consent === 'granted') loadGTM();
     else if (consent !== 'denied') showSettings();
   });
 })();
