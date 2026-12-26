@@ -191,3 +191,27 @@ p,li{font-family:var(--font-body)}
 .footer-to-top:hover{background:#17252b;color:#fff}
 @media(max-width:1100px){.footer-columns{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}.footer-legal{grid-template-columns:1fr 1fr}.footer-to-top{right:0}}
 @media(max-width:650px){.footer-rich{padding-top:36px}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;padding-bottom:36px}.footer-column h2{font-size:13px}.footer-column a,.footer-column p{font-size:12px}.footer-legal{grid-template-columns:1fr;gap:16px;padding-right:60px}.footer-social,.footer-policy{gap:10px 16px}.footer-to-top{right:0;bottom:24px;width:44px;height:44px}}
+
+
+/* Product detail v1: budget preference, request summary and product image notes */
+.product-gallery{min-width:0}
+.product-image-caption{font-size:10px;line-height:1.6;color:#78848a;margin:10px 0 0}
+.budget-picker{margin:24px 0;padding:20px;background:#f0f2ef;border:1px solid #dfe5e1}
+.budget-picker h3{margin:0 0 8px}
+.budget-picker>p{font-size:11px;line-height:1.7;color:#758087;margin:0 0 14px}
+.budget-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.budget-option{position:relative;display:block;cursor:pointer;min-width:0}
+.budget-option input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.budget-option span{height:100%;min-height:110px;padding:12px 10px;display:flex;flex-direction:column;gap:7px;background:#fff;border:1px solid #d9dedb;transition:border-color .15s,box-shadow .15s}
+.budget-option b{font-size:11px}
+.budget-option small{font-size:9px;line-height:1.5;color:#758087}
+.budget-option em{font-size:8px;font-style:normal;font-weight:800;color:#328aa7;margin-top:auto}
+.budget-option input:checked+span{border-color:#328aa7;box-shadow:inset 0 0 0 1px #328aa7}
+.budget-option input:focus-visible+span{outline:2px solid #328aa7;outline-offset:2px}
+.product-field-hint{font-size:9px;line-height:1.6;color:#78848a;margin:12px 0 0}
+.product-request-summary{display:grid;gap:7px;padding:16px;margin:20px 0;background:#e9e9e3}
+.product-request-summary>b{font-size:11px}
+.product-request-summary>span{font-size:10px;line-height:1.7;color:#536168}
+.product-request-summary>small{font-size:9px;color:#78848a}
+.product-request-button{display:inline-flex;justify-content:center;align-items:center}
+@media(max-width:560px){.budget-picker{padding:14px}.budget-options{grid-template-columns:1fr}.budget-option span{min-height:0}.product-request-button{width:100%}}
