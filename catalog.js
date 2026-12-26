@@ -9,3 +9,18 @@ searchField?.addEventListener('input',filterCatalog);
 const catalogParams=new URLSearchParams(window.location.search);
 const initialQuery=catalogParams.get("q");
 if(searchField && initialQuery){searchField.value=initialQuery;filterCatalog();}
+
+const catalogInput=document.getElementById('catalog-search');
+if(catalogInput){
+ const aliases={'диван':'sofa','диваны':'sofa','прямые диваны':'sofa','угловые диваны':'sofa','кресло':'armchair','кресла':'armchair','банкетка':'banquette','банкетки':'banquette','пуф':'pouf','пуфы':'pouf','модульные диваны':'modular','модульный':'modular'};
+ catalogInput.addEventListener('change',()=>{
+   const value=catalogInput.value.trim().toLocaleLowerCase('ru');
+   const category=aliases[value];
+   if(category){
+     activeFilter=category;
+     filterButtons.forEach(button=>button.classList.toggle('active',button.dataset.filter===category));
+     catalogInput.value='';
+     filterCatalog();
+   }
+ });
+}
