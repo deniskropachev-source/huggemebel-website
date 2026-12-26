@@ -1,2 +1,5 @@
 User-agent: *
 Disallow: /
+
+# Temporary staging protection: remove Disallow and page-level noindex only at production launch.
+Sitemap: https://deniskropachev-source.github.io/huggemebel-website/sitemap.xml
