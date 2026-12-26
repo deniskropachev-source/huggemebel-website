@@ -1,6 +1,8 @@
 const root=document.getElementById('product-root');
-const id=new URLSearchParams(location.search).get('id');
+const params=new URLSearchParams(location.search);
+const id=params.get('id');
 const p=window.HUGGE_PRODUCTS?.[id];
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const fabricOptions=[
 {id:'MAT-DEMO-01',name:'Nord Velvet',tone:'Светло-серый',hex:'#aab4bc',type:'Велюр'},
 {id:'MAT-DEMO-02',name:'Graphite Touch',tone:'Графит',hex:'#46515a',type:'Велюр'},
@@ -9,35 +11,84 @@ const fabricOptions=[
 {id:'MAT-DEMO-05',name:'Soft Sky',tone:'Голубой',hex:'#77afc9',type:'Букле'},
 {id:'MAT-DEMO-06',name:'Black Contract',tone:'Чёрный',hex:'#252b30',type:'Искусственная кожа'}
 ];
-if(root&&!p){root.innerHTML='<section class="catalog-hero"><div class="container"><p class="eyebrow dark"><span></span> Каталог HuggeMebel</p><h1>Изделие <em>не найдено.</em></h1><p>Вернитесь в каталог и выберите интересующую категорию.</p><a class="button button-dark" href="catalog.html">Вернуться в каталог ↗</a></div></section>';}
+if(root&&!p){
+ root.innerHTML='<section class="catalog-hero"><div class="container"><p class="eyebrow dark"><span></span> Каталог HuggeMebel</p><h1>Изделие <em>не найдено.</em></h1><p>Вернитесь в каталог и выберите интересующую категорию.</p><a class="button button-dark" href="catalog.html">Вернуться в каталог ↗</a></div></section>';
+}
 if(root&&p){
-document.title=p.title+' — HuggeMebel';
-root.innerHTML=`<section class="catalog-hero"><div class="container"><div class="catalog-breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><b>${p.category}</b></div><p class="eyebrow dark"><span></span> ${p.category} · ${p.sku}</p><h1>${p.title} <em>HuggeMebel.</em></h1><p>${p.subtitle}</p></div></section><section class="section product-detail"><div class="container product-layout"><div class="product-main-image"><img src="${p.image}" alt="${p.title}"></div><div class="product-info"><span class="product-sku">АРТИКУЛ-КАРКАС · ${p.sku}</span><h2>${p.title}</h2><p>${p.description}</p><div class="product-price-note"><b>Стоимость рассчитывается по запросу</b><small>Цена зависит от размеров, конструкции, материалов, количества и условий проекта. Подтверждённая цена будет указана в коммерческом предложении.</small></div><h3>Возможности исполнения</h3><ul>${p.features.map(x=>'<li>'+x+'</li>').join('')}</ul><section class="product-customizer" aria-labelledby="custom-size-title"><h3 id="custom-size-title">Размеры и количество</h3><p>Укажите желаемые габариты. Допустимость размеров и итоговая стоимость подтверждаются для выбранной модели.</p><div class="product-dimensions"><label>Ширина, мм<input type="number" id="custom-width" min="1" step="10" placeholder="Например, 2200"></label><label>Глубина, мм<input type="number" id="custom-depth" min="1" step="10" placeholder="Например, 950"></label><label>Высота, мм<input type="number" id="custom-height" min="1" step="10" placeholder="Например, 850"></label><label>Количество<input type="number" id="custom-quantity" min="1" step="1" value="1"></label></div><div class="mixed-price-note"><b>Цена формируется из базовой модели и выбранной комплектации</b><span>Материал, размеры и количество могут влиять на итоговую стоимость. Подтверждённый расчёт будет показан до оформления заказа.</span></div></section><div class="fabric-picker"><div class="fabric-picker-heading"><h3>Выберите направление обивки</h3><a href="materials.html">Все материалы ↗</a></div><p class="fabric-picker-help">Демонстрационные варианты для предварительного выбора. Фактический артикул и наличие подтверждаются менеджером.</p><div class="fabric-swatches" role="group" aria-label="Выбор демонстрационного материала">${fabricOptions.map((f,i)=>`<button type="button" class="fabric-swatch${i===0?' selected':''}" data-fabric-id="${f.id}" aria-pressed="${i===0}" title="${f.name} — ${f.tone}"><i style="--fabric-color:${f.hex}"></i><span>${f.name}</span></button>`).join('')}</div><div class="fabric-current" id="fabric-current">Выбрано: <b>Nord Velvet — светло-серый</b></div></div><a class="button button-primary" id="product-request" href="#">Запросить расчёт ↗</a><a class="product-config-link" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&step=4" target="_blank" rel="noopener">Открыть 3D-конфигуратор ↗</a><small class="product-disclaimer">Выбранный демонстрационный материал пока не передаётся в конфигуратор автоматически. Изображение и описание демонстрационные; точные параметры, наличие и характеристики подтверждаются производителем.</small></div></div></section><section class="section product-bottom"><div class="container"><p class="eyebrow dark"><span></span> Следующий шаг</p><h2>Подберём исполнение <em>под ваш проект.</em></h2><p>Передайте размеры, количество и требования к эксплуатации — команда HuggeMebel подготовит техническое решение и расчёт.</p><a class="button button-dark" href="index.html#contacts">Обсудить изделие ↗</a></div></section>`;
-// SEO: publish product-specific metadata and structured data after the product is resolved.
-const seoDescription=(p.description||p.subtitle||p.title).replace(/\\s+/g,' ').slice(0,300);
-let descriptionTag=document.querySelector('meta[name="description"]');
-if(!descriptionTag){descriptionTag=document.createElement('meta');descriptionTag.name='description';document.head.appendChild(descriptionTag);}
-descriptionTag.content=p.title+' — '+seoDescription+' Индивидуальные размеры, выбор обивки и изготовление под заказ в HuggeMebel.';
-const productStructuredData={
-  "@context":"https://schema.org",
-  "@graph":[
-    {"@type":"Product","name":p.title,"description":seoDescription,"sku":p.sku,"image":p.image,"category":p.category,"brand":{"@type":"Brand","name":"HuggeMebel"},"manufacturer":{"@type":"Organization","name":"HuggeMebel","url":"https://deniskropachev-source.github.io/huggemebel-website/"}},
-    {"@type":"BreadcrumbList","itemListElement":[
-      {"@type":"ListItem","position":1,"name":"Главная","item":"https://deniskropachev-source.github.io/huggemebel-website/"},
-      {"@type":"ListItem","position":2,"name":"Каталог","item":"https://deniskropachev-source.github.io/huggemebel-website/catalog.html"},
-      {"@type":"ListItem","position":3,"name":p.category},
-      {"@type":"ListItem","position":4,"name":p.title}
-    ]}
-  ]
-};
-let productLd=document.getElementById('product-jsonld');
-if(!productLd){productLd=document.createElement('script');productLd.type='application/ld+json';productLd.id='product-jsonld';document.head.appendChild(productLd);}
-productLd.textContent=JSON.stringify(productStructuredData);
-let selected=fabricOptions[0];
-const swatches=[...root.querySelectorAll('.fabric-swatch')];
-const current=root.querySelector('#fabric-current');
-const request=root.querySelector('#product-request');
-function updateRequest(){const dims=['width','depth','height'].map(k=>{const el=root.querySelector('#custom-'+k);return el&&el.value?({width:'Ширина',depth:'Глубина',height:'Высота'}[k]+': '+el.value+' мм'):'';}).filter(Boolean).join('\\n');const quantity=root.querySelector('#custom-quantity')?.value||'1';const subject=encodeURIComponent('Запрос расчёта — '+p.title+' ('+p.sku+')');const body=encodeURIComponent('Прошу связаться со мной по изделию: '+p.title+'; артикул: '+p.sku+'; выбранный материал: '+selected.name+' — '+selected.tone+' ('+selected.id+').\\n'+(dims||'Размеры: требуется консультация')+'\\nКоличество: '+quantity+'\\n\\nПрошу подтвердить возможность изготовления и рассчитать стоимость выбранной комплектации.');request.href='mailto:info@huggemebel.ru?subject='+subject+'&body='+body;}
-swatches.forEach(btn=>btn.addEventListener('click',()=>{selected=fabricOptions.find(f=>f.id===btn.dataset.fabricId)||fabricOptions[0];swatches.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});current.innerHTML='Выбрано: <b>'+selected.name+' — '+selected.tone+'</b>';updateRequest();}));
-updateRequest();
+ const title=escapeHtml(p.title),category=escapeHtml(p.category),sku=escapeHtml(p.sku);
+ document.title=p.title+' — HuggeMebel';
+ const packageNames={economy:'Эконом',standard:'Стандарт',comfort:'Комфорт'};
+ const packages=(p.budgetPackages||[]).map((item,index)=>`<label class="budget-option"><input type="radio" name="budget-package" value="${escapeHtml(item.id)}" ${index===1?'checked':''}><span><b>${escapeHtml(packageNames[item.id]||item.name)}</b><small>Предпочтение по бюджету. Состав и стоимость уточняются.</small><em>Состав согласуется</em></span></label>`).join('');
+ root.innerHTML=`
+ <section class="catalog-hero"><div class="container"><div class="catalog-breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><b>${category}</b></div><p class="eyebrow dark"><span></span> ${category} · ${sku}</p><h1>${title} <em>HuggeMebel.</em></h1><p>${escapeHtml(p.subtitle)}</p></div></section>
+ <section class="section product-detail"><div class="container product-layout">
+  <div class="product-gallery"><div class="product-main-image"><img src="${escapeHtml(p.image)}" alt="${title}" loading="eager"></div><p class="product-image-caption">Иллюстрация категории. Вариант конкретной модели будет добавлен после утверждения ассортимента.</p></div>
+  <div class="product-info">
+   <span class="product-sku">АРТИКУЛ · ${sku}</span><h2>${title}</h2><p>${escapeHtml(p.description)}</p>
+   <div class="product-price-note"><b>Стоимость рассчитывается по запросу</b><small>Цена зависит от габаритов, конструкции, выбранных материалов, комплектации и количества. Подтверждённая стоимость будет указана в коммерческом предложении.</small></div>
+   <h3>Особенности исполнения</h3><ul>${(p.features||[]).map(x=>'<li>'+escapeHtml(x)+'</li>').join('')}</ul>
+   <section class="product-customizer" aria-labelledby="custom-size-title"><h3 id="custom-size-title">1. Размеры и количество</h3><p>Укажите желаемые размеры в миллиметрах. Если ограничения конкретной модели ещё не утверждены, возможность изготовления проверит менеджер.</p>
+    <div class="product-dimensions">
+     <label>Ширина, мм<input type="number" id="custom-width" min="1" step="1" inputmode="numeric" placeholder="Например, 2200"></label>
+     <label>Глубина, мм<input type="number" id="custom-depth" min="1" step="1" inputmode="numeric" placeholder="Например, 950"></label>
+     <label>Высота, мм<input type="number" id="custom-height" min="1" step="1" inputmode="numeric" placeholder="Например, 850"></label>
+     <label>Количество<input type="number" id="custom-quantity" min="1" max="999" step="1" inputmode="numeric" value="1"></label>
+    </div><p class="product-field-hint" id="dimensions-hint">Размеры не проверяются автоматически по производственным пределам: диапазоны для этой модели ещё не опубликованы.</p>
+   </section>
+   <section class="budget-picker" aria-labelledby="budget-title"><h3 id="budget-title">2. Предпочтительный бюджет</h3><p>Выберите ориентир для подбора материалов и конструкции. Это не готовый тариф и не фиксированная цена.</p><div class="budget-options">${packages}</div></section>
+   <section class="fabric-picker"><div class="fabric-picker-heading"><h3>3. Направление обивки</h3><a href="materials.html">Все материалы ↗</a></div><p class="fabric-picker-help">Цветовые образцы ниже демонстрационные и не являются подтверждёнными артикулами или данными о наличии.</p><div class="fabric-swatches" role="group" aria-label="Демонстрационные варианты цвета обивки">${fabricOptions.map((f,i)=>`<button type="button" class="fabric-swatch${i===0?' selected':''}" data-fabric-id="${f.id}" aria-pressed="${i===0}" title="${f.name} — ${f.tone}"><i style="--fabric-color:${f.hex}"></i><span>${f.name}</span></button>`).join('')}</div><div class="fabric-current" id="fabric-current">Демонстрационный выбор: <b>Nord Velvet — светло-серый</b></div></section>
+   <div class="product-request-summary" aria-live="polite"><b>Ваш запрос</b><span id="request-summary-text">Размеры и комплектация будут добавлены в письмо менеджеру.</span><small>Это запрос на расчёт, не подтверждённый заказ.</small></div>
+   <a class="button button-primary product-request-button" id="product-request" href="mailto:info@huggemebel.ru">Запросить расчёт ↗</a>
+   <a class="product-config-link" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&step=4" target="_blank" rel="noopener">Открыть 3D-конфигуратор ↗</a>
+   <small class="product-disclaimer">Связь этой товарной позиции с конкретной 3D-моделью ещё настраивается. Демонстрационные материалы не передаются в конфигуратор автоматически. Точные параметры, наличие, состав комплектации и стоимость подтверждаются производителем.</small>
+  </div>
+ </div></section>
+ <section class="section product-bottom"><div class="container"><p class="eyebrow dark"><span></span> Следующий шаг</p><h2>Подберём исполнение <em>под ваш проект.</em></h2><p>Передайте размеры, количество и требования к эксплуатации — команда HuggeMebel подготовит техническое решение и расчёт.</p><a class="button button-dark" href="project-request.html">Обсудить индивидуальный проект ↗</a></div></section>`;
+ const selectedFabric=fabricOptions[0];
+ let fabric=selectedFabric;
+ const formFields=['width','depth','height','quantity'];
+ const fieldLabels={width:'Ширина',depth:'Глубина',height:'Высота',quantity:'Количество'};
+ const field=id=>root.querySelector('#custom-'+id);
+ const selectedPackage=()=>root.querySelector('input[name="budget-package"]:checked')?.value||'standard';
+ function updateRequest(){
+  const values={};
+  formFields.forEach(key=>{const el=field(key);values[key]=el?.value?.trim()||'';});
+  const dims=formFields.slice(0,3).filter(key=>values[key]).map(key=>fieldLabels[key]+': '+values[key]+' мм').join('; ');
+  const pack=packageNames[selectedPackage()]||'Стандарт';
+  const quantity=values.quantity||'1';
+  const summary=[dims||'Размеры: требуется согласование','Бюджет: '+pack,'Количество: '+quantity,'Обивка (демо): '+fabric.name+' — '+fabric.tone].join(' · ');
+  root.querySelector('#request-summary-text').textContent=summary;
+  const subject=encodeURIComponent('Запрос расчёта — '+p.title+' ('+p.sku+')');
+  const body=encodeURIComponent('Прошу рассчитать изделие '+p.title+'; артикул '+p.sku+'.\n'+(dims||'Размеры: требуется консультация')+'\nПредпочтительный бюджет: '+pack+' (состав требует согласования).\nКоличество: '+quantity+'\nДемонстрационный цветовой ориентир: '+fabric.name+' — '+fabric.tone+' ('+fabric.id+').\n\nПрошу подтвердить возможность изготовления, предложить состав комплектации и сообщить стоимость.');
+  root.querySelector('#product-request').href='mailto:info@huggemebel.ru?subject='+subject+'&body='+body;
+ }
+ formFields.forEach(key=>field(key)?.addEventListener('input',()=>{
+  const el=field(key);
+  if(el.value&&Number(el.value)<=0)el.setCustomValidity('Введите положительное значение.');
+  else if(key==='quantity'&&el.value&&(!Number.isInteger(Number(el.value))||Number(el.value)>999))el.setCustomValidity('Количество должно быть целым числом от 1 до 999.');
+  else el.setCustomValidity('');
+  updateRequest();
+ }));
+ root.querySelectorAll('input[name="budget-package"]').forEach(el=>el.addEventListener('change',updateRequest));
+ root.querySelectorAll('.fabric-swatch').forEach(btn=>btn.addEventListener('click',()=>{
+  fabric=fabricOptions.find(item=>item.id===btn.dataset.fabricId)||selectedFabric;
+  root.querySelectorAll('.fabric-swatch').forEach(item=>{const active=item===btn;item.classList.toggle('selected',active);item.setAttribute('aria-pressed',String(active));});
+  root.querySelector('#fabric-current').innerHTML='Демонстрационный выбор: <b>'+escapeHtml(fabric.name)+' — '+escapeHtml(fabric.tone)+'</b>';
+  updateRequest();
+ }));
+ updateRequest();
+ // SEO: product metadata is specific to the resolved catalogue item; no fictional Offer/price is emitted.
+ const seoDescription=(p.description||p.subtitle||p.title).replace(/\s+/g,' ').slice(0,280);
+ let descriptionTag=document.querySelector('meta[name="description"]');
+ if(!descriptionTag){descriptionTag=document.createElement('meta');descriptionTag.name='description';document.head.appendChild(descriptionTag);}
+ descriptionTag.content=p.title+' — '+seoDescription+' Индивидуальные размеры и изготовление под заказ в HuggeMebel.';
+ const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=p.title+' — HuggeMebel';
+ const ogDescription=document.querySelector('meta[property="og:description"]');if(ogDescription)ogDescription.content=descriptionTag.content;
+ const productStructuredData={"@context":"https://schema.org","@graph":[
+  {"@type":"Product","name":p.title,"description":seoDescription,"sku":p.sku,"image":p.image,"category":p.category,"brand":{"@type":"Brand","name":"HuggeMebel"},"manufacturer":{"@type":"Organization","name":"HuggeMebel","url":"https://deniskropachev-source.github.io/huggemebel-website/"}},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://deniskropachev-source.github.io/huggemebel-website/"},{"@type":"ListItem","position":2,"name":"Каталог","item":"https://deniskropachev-source.github.io/huggemebel-website/catalog.html"},{"@type":"ListItem","position":3,"name":p.category},{"@type":"ListItem","position":4,"name":p.title}]}
+ ]};
+ let productLd=document.getElementById('product-jsonld');
+ if(!productLd){productLd=document.createElement('script');productLd.type='application/ld+json';productLd.id='product-jsonld';document.head.appendChild(productLd);}
+ productLd.textContent=JSON.stringify(productStructuredData);
 }
