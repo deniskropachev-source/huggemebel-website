@@ -831,3 +831,9 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   .product-action-row .product-view-3d,
   .product-action-row .compare-toggle{min-height:46px;padding:0 12px;font-size:12px}
 }
+
+
+/* Reduce the vertical gap before the related-products section. */
+.related-products{padding-top:36px}
+.related-products h2{margin-top:0}
+@media(max-width:800px){.related-products{padding-top:28px}}
