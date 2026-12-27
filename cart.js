@@ -4,14 +4,14 @@
   const formatPrice = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
   const validPrice = price => typeof price === 'number' && Number.isFinite(price) && price >= 0 && price <= Number.MAX_SAFE_INTEGER;
   const validAmount = (price, quantity) => Number.isSafeInteger(quantity) && quantity > 0 && Number.isFinite(price * quantity) && price * quantity <= Number.MAX_SAFE_INTEGER;
-  const itemKey = item => JSON.stringify([item.sku,item.category,item.model,item.purpose,item.custom,item.width,item.depth,item.fabric,item.price]);
+  const itemKey = item => JSON.stringify([item.sku,item.category,item.model,item.purpose,item.custom,item.width,item.depth,item.height,item.fabric,item.price]);
   const normalizeItem = value => {
     if (!value || typeof value.title !== 'string' || !value.title.trim()) return null;
     const price = validPrice(value.price) ? value.price : BASE_PRICE;
     if (!validAmount(price, value.quantity)) return null;
     const custom = value.custom === true;
     const item = {...value, price, custom, model:String(value.model ?? ''), purpose:typeof value.purpose === 'string' && value.purpose.trim() ? value.purpose : 'Для дома',
-      width:custom ? value.width ?? null : null, depth:custom ? value.depth ?? null : null, fabric:typeof value.fabric === 'string' ? value.fabric : null};
+      width:Number.isFinite(value.width)&&value.width>0?value.width:null, depth:Number.isFinite(value.depth)&&value.depth>0?value.depth:null, height:Number.isFinite(value.height)&&value.height>0?value.height:null, fabric:typeof value.fabric === 'string' ? value.fabric : null};
     item.key = itemKey(item);
     return item;
   };
@@ -101,7 +101,7 @@
       const info = document.createElement('div'); info.className='cart-item-info';
       const photo=document.createElement('div');photo.className='cart-item-photo';if(typeof x.image==='string'){try{const u=new URL(x.image,location.origin);if(u.origin===location.origin){const img=document.createElement('img');img.src=u.href;img.alt=x.title;photo.append(img);}}catch{}}if(!photo.childNodes.length)photo.textContent='Фото модели';
       const title = document.createElement('h2'); title.textContent=x.title; info.append(title);
-      const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная: '+x.width+' × '+x.depth+' мм':'Стандартная комплектация')+(x.fabric?' · '+x.fabric:''); info.append(detail);
+      const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная комплектация':'Стандартная комплектация')+(x.fabric?' · '+x.fabric:''); info.append(detail);const dims=document.createElement('p');dims.textContent=[['Ширина',x.width],['Глубина',x.depth],['Высота',x.height]].map(([label,v])=>label+': '+(v?v+' мм':'уточняется')).join(' · ');info.append(dims);
       const price=document.createElement('p'); price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity); info.append(price);
       const purpose=document.createElement('p'); purpose.textContent='Назначение: '+x.purpose;info.append(purpose);
       const label=document.createElement('label');label.className='cart-quantity';label.textContent='Количество ';
