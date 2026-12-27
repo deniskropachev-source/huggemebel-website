@@ -2211,3 +2211,5 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .nord-3d-palette{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 0;border-bottom:1px solid #d9dedb}.nord-3d-palette .fabric-swatches{display:flex!important}.nord-3d-color-name{font-size:13px}.nord-3d-palette .fabric-swatch:focus-visible{outline:2px solid #459bb4}
 
 .nord-3d-exports{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid #d9dedb;font-size:13px}.nord-3d-exports button{border:1px solid #aab4bc;border-radius:4px;padding:7px 12px;background:transparent;color:inherit;cursor:pointer}.nord-3d-exports button:disabled{opacity:.5}.nord-3d-exports [role=status]{font-size:12px}.nord-3d-dialog{overflow:auto}
+
+.nord-3d-views{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 0;font-size:13px}.nord-3d-views button{border:1px solid #aab4bc;border-radius:4px;padding:6px 10px;background:transparent;color:inherit;cursor:pointer}.nord-3d-views button:hover,.nord-3d-views button:focus-visible{background:#dce4e1}
