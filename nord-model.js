@@ -6,8 +6,20 @@ export const NORD_MODULES=Object.freeze({
  arm:[{name:'Nord',width:.12,height:.48,profile:'round'},{name:'Узкие',width:.095,height:.46,profile:'round'},{name:'Широкие',width:.22,height:.48,profile:'round'},{name:'Скруглённые',width:.14,height:.48,profile:'round'},{name:'Наклонные',width:.14,height:.48,profile:'taper'}],
  seat:[{name:'Nord',count:1,stitched:false},{name:'Две подушки',count:2,stitched:false},{name:'Три подушки',count:3,stitched:false},{name:'Стёжка',count:2,stitched:true},{name:'Низкий профиль',count:2,stitched:false,low:true}]
 });
+export function validateNordConfig({width=2000,depth=800,back=0,arm=0,seat=0}={}) {
+ const errors=[];
+ if(!Number.isInteger(width)||width<1600||width>2600||width%100) errors.push("Ширина: допустимо 1600–2600 мм с шагом 100 мм.");
+ if(!Number.isInteger(depth)||depth<800||depth>1100||depth%100) errors.push("Глубина: допустимо 800–1100 мм с шагом 100 мм.");
+ if(!Number.isInteger(back)||!NORD_MODULES.back[back]) errors.push("Неизвестный модуль спинки.");
+ if(!Number.isInteger(arm)||!NORD_MODULES.arm[arm]) errors.push("Неизвестный модуль подлокотников.");
+ if(!Number.isInteger(seat)||!NORD_MODULES.seat[seat]) errors.push("Неизвестный модуль сиденья.");
+ const aw=NORD_MODULES.arm[arm]?.width??.12, count=NORD_MODULES.seat[seat]?.count??1;
+ if(width/1000-2*aw<.7) errors.push("Недостаточная внутренняя ширина для выбранных подлокотников.");
+ if((width/1000-2*aw-.04-(count-1)*.018)/count<.25) errors.push("Выбранное сиденье не помещается между подлокотниками.");
+ return {valid:errors.length===0,errors,height:NORD_BASE.height};
+}
 export function createNordModel({width=2000,depth=800,color='#164b3c',maxAnisotropy=8,back=0,arm=0,seat=0}={}){
-if(!Number.isFinite(width)||!Number.isFinite(depth)||width<=240||depth<=200)throw new RangeError('Invalid Nord dimensions');
+const validation=validateNordConfig({width,depth,back,arm,seat});if(!validation.valid)throw new RangeError(validation.errors.join(' '));
 const textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=128;const ctx=textureCanvas.getContext('2d');ctx.fillStyle='#888';ctx.fillRect(0,0,128,128);for(let y=0;y<128;y+=2)for(let x=0;x<128;x+=2){ctx.fillStyle=(x+y)%4?'#999':'#777';ctx.fillRect(x,y,1,2);}const weave=new THREE.CanvasTexture(textureCanvas);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(18,18);weave.anisotropy=Math.min(8,maxAnisotropy);const fabric=new THREE.MeshStandardMaterial({color,roughness:.88,bumpMap:weave,bumpScale:.0012});const seam=new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.72),roughness:1});const wood=new THREE.MeshStandardMaterial({color:0x9b6336,roughness:.55});
 const sofa=new THREE.Group();const W=width/1000,D=depth/1000,backSpec=NORD_MODULES.back[back]||NORD_MODULES.back[0],armSpec=NORD_MODULES.arm[arm]||NORD_MODULES.arm[0],seatSpec=NORD_MODULES.seat[seat]||NORD_MODULES.seat[0],inner=W-2*armSpec.width,deltaD=D-.8;
 function mesh(g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;sofa.add(o);return o;}
