@@ -1162,3 +1162,12 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .header-utility{justify-content:flex-start!important}
 .header-utility .nav-phone{order:10;margin-left:auto!important;margin-right:0!important}
 .header-utility>a:not(.nav-phone){order:1}
+
+
+/* Slightly widen the desktop site search field */
+@media(min-width:801px){
+ .header-top>.site-search{flex-basis:260px;width:260px;min-width:180px}
+}
+@media(max-width:1100px) and (min-width:801px){
+ .header-top>.site-search{flex-basis:205px;width:205px;min-width:150px}
+}
