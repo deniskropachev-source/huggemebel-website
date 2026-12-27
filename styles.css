@@ -746,6 +746,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Match the utility link styling and keep mobile toggle comfortably sized */
 .buyers-menu-toggle.nav-account{border:0;border-bottom:1px solid var(--blue);padding:9px 0}
-@media(min-width:801px){.header-top .buyers-menu-toggle.nav-account{font-size:12px}}
+@media(min-width:801px){.header-top .buyers-menu-toggle.nav-account{font-size:12px;font-weight:700}}
 @media(max-width:1100px) and (min-width:801px){.header-top .buyers-menu-toggle.nav-account{font-size:9px}}
 @media(max-width:800px){.buyers-menu-mobile .buyers-menu-toggle{border:0;padding:0}}
