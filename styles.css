@@ -2031,3 +2031,7 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
     aspect-ratio:4/3;scroll-snap-align:start
   }
 }
+
+/* Keep full furniture visible in product galleries. */
+#product-root .product-main-image img,
+#product-root .gallery-thumb img{object-fit:contain;background:#f4f3ef}
