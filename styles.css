@@ -2054,14 +2054,30 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   overflow:hidden;
   background:#f4f3ef
 }
+#product-root .product-main-image .gallery-open::before,
+#product-root .gallery-thumbs .gallery-thumb::before{
+  content:"";
+  position:absolute;
+  inset:-12px;
+  z-index:0;
+  background-image:var(--gallery-photo-backdrop);
+  background-position:center;
+  background-size:cover;
+  filter:blur(18px);
+  opacity:.48;
+  transform:scale(1.04)
+}
+#product-root .gallery-thumbs .gallery-thumb{position:relative}
 #product-root .product-main-image .gallery-open img{
+  position:relative;
+  z-index:1;
   display:block;
   width:100%;
   height:100%;
   min-height:0;
   max-height:none;
   object-fit:contain;
-  background:#f4f3ef
+  background:transparent
 }
 #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb{
   height:auto;
@@ -2069,9 +2085,11 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   overflow:hidden
 }
 #product-root .gallery-thumbs .gallery-thumb img{
+  position:relative;
+  z-index:1;
   display:block;
   width:100%;
   height:100%;
   object-fit:contain;
-  background:#f4f3ef
+  background:transparent
 }
