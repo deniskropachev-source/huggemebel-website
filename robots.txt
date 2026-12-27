@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Temporary search exclusion is controlled by page-level noindex tags.
+# Keep crawling allowed so search engines can read those directives.
+
 Sitemap: https://deniskropachev-source.github.io/huggemebel-website/sitemap.xml
