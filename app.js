@@ -53,6 +53,19 @@ if (isProductCardPage) {
 }
 
 
+/* Small-screen search for legacy page headers. Desktop layout is unchanged. */
+(() => {
+  const headerTop=document.querySelector('.header-top');
+  if(!headerTop||headerTop.querySelector('.site-search'))return;
+  const search=document.createElement('form');
+  search.className='site-search mobile-only-site-search';
+  search.action=siteHref('catalog.html');
+  search.method='get';
+  search.setAttribute('role','search');
+  search.innerHTML='<label class="sr-only" for="mobile-site-search-input">Поиск по сайту</label><input id="mobile-site-search-input" type="search" name="q" placeholder="Поиск мебели…" aria-label="Поиск по каталогу"><button type="submit" aria-label="Найти"><span aria-hidden="true">⌕</span></button>';
+  headerTop.insertBefore(search,desktopHeaderActions||null);
+})();
+
 /* Favorites shortcut in the main header, immediately after the account link and before the cart when present. */
 const addFavoritesShortcut = (container, mobile = false) => {
   if (!container || container.querySelector('.nav-favorites, .mobile-favorites-link')) return;
@@ -246,7 +259,7 @@ if (buyersLink) {
     return wrapper;
   };
   buyersLink.replaceWith(makeBuyersMenu(inUtilityRow ? 'buyers-menu-utility' : 'buyers-menu-desktop'));
-  if (menu && !inUtilityRow) {
+  if (menu) {
     const mobileMenu = makeBuyersMenu('buyers-menu-mobile');
     const insertBefore = menu.querySelector(':scope > .mobile-account-link') || menu.querySelector(':scope > .nav-config-mobile');
     menu.insertBefore(mobileMenu, insertBefore || null);
@@ -389,22 +402,41 @@ if (menu) {
   mobileContactsLink.addEventListener('click', closeNavigationMenu);
   const accountPosition = menu.querySelector(':scope > .mobile-account-link');
   menu.insertBefore(mobileContactsLink, accountPosition || null);
+  const mobilePhoneLink=document.createElement('a');
+  mobilePhoneLink.className='menu-mobile-phone';
+  mobilePhoneLink.href='tel:+79229446670';
+  mobilePhoneLink.textContent='8 922 944-66-70';
+  mobilePhoneLink.addEventListener('click',closeNavigationMenu);
+  menu.insertBefore(mobilePhoneLink,mobileContactsLink.nextSibling);
 }
-// Keyboard accessibility for the responsive navigation.
+// Keep the narrow-screen menu state consistent after dismissal or a viewport change.
 if (toggle && menu) {
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
+  const closeMobileMenu=(restoreFocus=false)=>{
     menu.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Открыть меню');
-    toggle.textContent = '☰';
-    menu.querySelectorAll('.submenu-open').forEach(item => item.classList.remove('submenu-open'));
-    menu.querySelectorAll('[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-    toggle.focus();
+    menu.querySelectorAll('.submenu-open,.is-open').forEach(item=>item.classList.remove('submenu-open','is-open'));
+    menu.querySelectorAll('[aria-expanded="true"]').forEach(button=>button.setAttribute('aria-expanded','false'));
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Открыть меню');
+    toggle.textContent='☰';
+    if(restoreFocus)toggle.focus();
+  };
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.classList.contains('open'))closeMobileMenu(true);
   });
-  toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-label', menu.classList.contains('open') ? 'Закрыть меню' : 'Открыть меню');
+  document.addEventListener('click',event=>{
+    if(menu.classList.contains('open')&&!menu.contains(event.target)&&!toggle.contains(event.target))closeMobileMenu();
   });
+  menu.addEventListener('click',event=>{
+    if(event.target.closest('a[href]'))closeMobileMenu();
+  });
+  toggle.addEventListener('click',()=>{
+    if(menu.classList.contains('open'))toggle.setAttribute('aria-label','Закрыть меню');
+    else closeMobileMenu();
+  });
+  const narrow=window.matchMedia('(max-width: 800px)');
+  const onViewportChange=()=>{if(!narrow.matches)closeMobileMenu();};
+  if(narrow.addEventListener)narrow.addEventListener('change',onViewportChange);
+  else if(narrow.addListener)narrow.addListener(onViewportChange);
 }
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();

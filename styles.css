@@ -1826,3 +1826,123 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .compare-page .compare-empty{padding:26px;border:1px solid #d9dedb;background:#f1f0eb}
 .compare-page .compare-empty h2{margin:0 0 10px;font-size:22px}
 @media(max-width:650px){.compare-page .compare-table .compare-label{width:138px;min-width:138px}.compare-page .compare-table th,.compare-page .compare-table td{padding:10px}.compare-page .compare-table{font-size:12px}.compare-page .compare-table .compare-model-link{font-size:13px}}
+
+/* Mobile navigation: preserve the desktop header and all shopping shortcuts. */
+.header-top>.mobile-only-site-search,.header-bottom .menu>.menu-mobile-phone{display:none!important}
+@media(max-width:800px){
+ html{scroll-padding-top:116px}
+ .header .header-inner{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;column-gap:8px;row-gap:6px;padding:8px 0 9px;
+ }
+ .header .header-utility{display:none!important}
+ .header .header-top,.header .header-bottom{display:contents!important}
+ .header .header-top>.brand{
+  grid-column:1;grid-row:1;order:0;margin:0;gap:6px;min-width:0;
+  font-size:clamp(15px,4.4vw,20px);letter-spacing:-.8px;white-space:nowrap;
+ }
+ .header .header-top>.brand .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:19px}
+ .header .header-top>.nav-actions,.header .header-top>.catalog-nav-actions{
+  grid-column:2;grid-row:1;order:0;display:flex!important;align-items:center;justify-content:flex-end;
+  flex-wrap:nowrap;gap:3px;margin:0!important;min-width:0;
+ }
+ .header .header-top>.nav-actions>:not(a[href*="account.html"]):not(a.nav-favorites):not(a.nav-cart),
+ .header .header-top>.catalog-nav-actions>:not(a[href*="account.html"]):not(a.nav-favorites):not(a.nav-cart){display:none!important}
+ .header .header-top>.nav-actions>a[href*="account.html"],
+ .header .header-top>.nav-actions>a.nav-favorites,
+ .header .header-top>.nav-actions>a.nav-cart,
+ .header .header-top>.catalog-nav-actions>a[href*="account.html"],
+ .header .header-top>.catalog-nav-actions>a.nav-favorites,
+ .header .header-top>.catalog-nav-actions>a.nav-cart{
+  min-width:46px!important;width:46px;height:auto!important;min-height:44px;
+  padding:2px 0!important;gap:3px!important;font-size:10px!important;white-space:nowrap;
+ }
+ .header .header-top .nav-actions .header-action-icon,
+ .header .header-top .catalog-nav-actions .header-action-icon{
+  width:22px!important;height:22px!important;flex-basis:22px!important
+ }
+ .header .header-top .nav-actions .header-action-icon svg,
+ .header .header-top .catalog-nav-actions .header-action-icon svg{width:22px!important;height:22px!important}
+ .header .header-top>.site-search{
+  grid-column:1;grid-row:2;order:0;display:flex!important;
+  margin:0!important;width:100%!important;min-width:0!important;height:44px;
+  padding:0 8px;background:#fff;border:1px solid #d9dedb;
+ }
+ .header .header-top>.site-search input{min-width:0;width:100%;font-size:16px!important}
+ .header .header-top>.site-search button{min-width:36px;min-height:42px;flex-shrink:0}
+ .header .header-bottom>.menu-toggle{
+  grid-column:2;grid-row:2;justify-self:end;display:inline-flex!important;align-items:center;justify-content:center;
+  margin:0;min-width:44px;width:44px;min-height:44px;height:44px;border:1px solid #d9dedb;padding:0;
+ }
+ .header .header-bottom>.menu{
+  position:absolute;top:100%;left:0;right:0;display:none!important;
+  width:100%;min-width:0;max-width:100%;margin:0;z-index:85;
+  background:var(--paper);border:1px solid #d9dedb;border-top:2px solid var(--blue);
+  padding:12px 16px;gap:0;align-items:stretch;justify-content:flex-start;
+  box-shadow:0 12px 25px #17252b20;overscroll-behavior:contain;
+ }
+ .header .header-bottom>.menu.open{
+  display:flex!important;flex-direction:column;overflow-y:auto;overflow-x:auto;
+  max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);
+ }
+ .header .header-bottom>.menu>a,.header .menu-dropdown-main,.header .menu-all-link,
+ .header .buyers-menu-mobile>.buyers-menu-toggle{
+  min-height:44px;display:flex;align-items:center;font-size:14px;white-space:normal;overflow-wrap:anywhere;
+ }
+ .header .header-bottom .menu>.menu-mobile-phone{display:flex!important;align-items:center;min-height:44px}
+ .header .header-bottom .menu>.nav-config-mobile{display:flex!important;justify-content:center;margin:8px 0 4px;min-height:46px}
+ .header .header-bottom .menu .menu-promo-link{margin-left:0;align-self:stretch}
+ .header .menu-sub-toggle{min-width:44px;min-height:44px;padding:6px;flex-shrink:0}
+ .header .menu-level-two,.header .menu-level-three{max-width:100%;min-width:0}
+ .header .menu-item>a,.header .menu-level-three>a,.header .buyers-menu-mobile .buyers-menu-panel>a{
+  min-height:44px;display:flex;align-items:center;white-space:normal;overflow-wrap:anywhere;
+ }
+ .header .buyers-menu-mobile .buyers-menu-panel>a{padding:8px 0}
+ .header .buyers-menu-mobile>.buyers-menu-toggle{justify-content:space-between;min-height:44px}
+ .header .menu a:focus-visible,.header button:focus-visible,.header .nav-actions a:focus-visible,.header .catalog-nav-actions a:focus-visible{
+  outline:2px solid #398da5;outline-offset:-2px;
+ }
+ .guide-breadcrumb,.reviews-breadcrumb,.news-breadcrumb{flex-wrap:wrap;overflow-wrap:anywhere}
+}
+@media(max-width:700px){
+ .product-layout,.product-info,.product-visual,.catalog-results,.catalog-custom,.brief-grid,.brief-form,
+ .reviews-layout,.review-form-panel,.custom-order-request,.guide-cta,.account-content,.account-panel,
+ .account-role-options,.local-checkout,.cart-page,.favorites-page,.compare-page{min-width:0;max-width:100%}
+ .custom-order-actions .button,.guide-cta-actions .button,.brief-form>.button,.review-form .review-submit{
+  max-width:100%;min-height:48px;white-space:normal;overflow-wrap:anywhere;text-align:center
+ }
+ .custom-order-actions .button{width:100%;justify-content:center}
+ .review-form input:not([type="checkbox"]):not([type="radio"]),.review-form textarea,
+ .custom-request-form input:not([type="checkbox"]),.custom-request-form select,.custom-request-form textarea,
+ .brief-fields input,.brief-fields select,.brief-fields textarea,.local-checkout select,
+ .cart-item input,.message-composer textarea,.fabric-filters select,#material-search{
+  font-size:16px;max-width:100%;min-height:44px
+ }
+ .review-score-options label{min-height:44px}
+ .review-score-options label span{white-space:nowrap}
+ .cart-item button,.favorite-card-actions button,.compare-clear,.compare-table .compare-remove,.account-tab,.document-filters button{
+  min-height:44px
+ }
+ .guide-cta-actions,.favorite-card-actions,.workflow-actions{min-width:0;max-width:100%}
+ .compare-scroll,.catalog-filters,.account-tabs,.document-filters,.fabric-swatches,.gallery-thumbs{
+  max-width:100%;overscroll-behavior-inline:contain
+ }
+ .compare-page .compare-table th,.compare-page .compare-table td{overflow-wrap:anywhere}
+ .footer-rich .footer-column a{max-width:100%;overflow-wrap:anywhere}
+ .footer-legal .footer-platform-icons{flex-wrap:nowrap;gap:7px;margin-right:0}
+ #hm-cookie-consent{left:12px!important;right:12px!important;bottom:12px!important;max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px!important}
+ #hm-cookie-consent .hm-consent-actions button{min-height:44px;flex:1 1 180px}
+}
+@media(max-width:360px){
+ .header .header-inner{column-gap:6px}
+ .header .header-top>.brand{font-size:15px;gap:4px}
+ .header .header-top>.brand .brand-mark{width:26px;height:26px;flex-basis:26px;font-size:18px}
+ .header .header-top>.nav-actions,.header .header-top>.catalog-nav-actions{gap:1px}
+ .header .header-top>.nav-actions>a[href*="account.html"],.header .header-top>.nav-actions>a.nav-favorites,.header .header-top>.nav-actions>a.nav-cart,
+ .header .header-top>.catalog-nav-actions>a[href*="account.html"],.header .header-top>.catalog-nav-actions>a.nav-favorites,.header .header-top>.catalog-nav-actions>a.nav-cart{width:44px;min-width:44px!important;font-size:9px!important}
+ .cart-item{grid-template-columns:1fr}
+ .cart-item>div{grid-column:auto}
+ .cart-item button{justify-self:start}
+ .review-score-options{gap:3px}
+ .review-score-options label{font-size:11px;gap:2px}
+}
