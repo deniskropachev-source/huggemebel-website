@@ -272,7 +272,9 @@ if (menu) {
   desktopContactsLink.className = 'nav-account';
   desktopContactsLink.href = siteHref('index.html#contacts');
   desktopContactsLink.textContent = 'Контакты';
-  if (headerActions) headerActions.insertBefore(desktopContactsLink, headerAccountLink || null);
+  const utilityNavigation = document.querySelector('.header-utility');
+  if (utilityNavigation) utilityNavigation.appendChild(desktopContactsLink);
+  else if (headerActions) headerActions.insertBefore(desktopContactsLink, headerAccountLink || null);
   const mobileContactsLink = document.createElement('a');
   mobileContactsLink.className = 'menu-contact-link';
   mobileContactsLink.href = siteHref('index.html#contacts');
