@@ -808,3 +808,5 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:800px){.product-card-page .header-top{min-height:0;flex-wrap:wrap;gap:8px 10px;padding:10px 0}.product-card-page .header-top .site-search{width:100%;flex:1 0 100%;margin:0}}
 
 .product-description-under-photos{padding:22px 0 0;margin-top:20px;border-top:1px solid #d9dedb}.product-description-under-photos h2{font-size:28px;margin:0 0 12px}.product-description-under-photos p,.product-description-under-photos li{font-size:14px;line-height:1.7;color:#536168}.product-description-under-photos ul{padding-left:20px;margin:0 0 24px}
+
+.product-info .product-documents-inline{padding:24px 0 0;margin-top:24px;border-top:1px solid #d9dedb}.product-documents-inline .container{width:100%;margin:0}.product-documents-inline .product-document-list{grid-template-columns:minmax(0,1fr)}.product-documents-inline h2{font-size:clamp(24px,2vw,30px)}.product-documents-inline .product-documents-note{margin-bottom:16px}
