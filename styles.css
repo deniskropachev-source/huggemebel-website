@@ -868,3 +868,14 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
    font-size:12px!important;
  }
 }
+
+
+/* Nord: make the main Add to cart label more readable */
+#product-root #add-to-cart{
+  font-size:16px!important;
+  font-weight:700!important;
+  letter-spacing:.01em;
+}
+@media(max-width:600px){
+  #product-root #add-to-cart{font-size:15px!important}
+}
