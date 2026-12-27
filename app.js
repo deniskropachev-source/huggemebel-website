@@ -14,6 +14,10 @@ if (toggle && menu) {
 }
 
 
+/* Three-level catalogue navigation: Каталог → группа → категория */
+const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
+const siteBase = new URL(siteBasePath, window.location.origin);
+const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
 /* Keep the 3D configurator at the right edge of the desktop header. */
 const desktopHeaderActions = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
 const isProductCardPage = Boolean(document.querySelector('#product-root'));
@@ -47,10 +51,7 @@ if (isProductCardPage) {
   desktopHeaderActions.appendChild(configuratorLink);
 }
 
-/* Three-level catalogue navigation: Каталог → группа → категория */
-const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
-const siteBase = new URL(siteBasePath, window.location.origin);
-const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
+
 /* Buyers menu: payment, delivery, and warranty links */
 const buyersLink = Array.from(document.querySelectorAll('.header-top .nav-actions a, .header-top .catalog-nav-actions a'))
   .find(link => link.textContent.trim() === 'Покупателям');
