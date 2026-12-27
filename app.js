@@ -183,9 +183,6 @@ if (menu) {
   }
 
   // Put contacts and the existing configurator action in the lower navigation row.
-  const topConfigurator = document.querySelector('.header-top .nav-actions > .nav-config-cta, .header-top .catalog-nav-actions > .nav-config-cta');
-  const oldMobileConfigurator = menu.querySelector(':scope > .nav-config-mobile');
-  if (oldMobileConfigurator) oldMobileConfigurator.remove();
   const closeNavigationMenu = () => {
     menu.classList.remove('open');
     if (toggle) {
@@ -208,11 +205,6 @@ if (menu) {
   mobileContactsLink.addEventListener('click', closeNavigationMenu);
   const accountPosition = menu.querySelector(':scope > .mobile-account-link');
   menu.insertBefore(mobileContactsLink, accountPosition || null);
-  if (topConfigurator) {
-    topConfigurator.classList.add('nav-config-mobile');
-    topConfigurator.addEventListener('click', closeNavigationMenu);
-    menu.insertBefore(topConfigurator, accountPosition || null);
-  }
 }
 // Keyboard accessibility for the responsive navigation.
 if (toggle && menu) {
