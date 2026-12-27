@@ -65,9 +65,17 @@ if(galleryOpen){
  root.appendChild(dialog);
  const mainImage=galleryOpen.querySelector("img"),dialogImage=dialog.querySelector("img");
  const thumbs=[...root.querySelectorAll(".gallery-thumb")];let activeIndex=0;
+ function setPhotoBackdrop(frame,src){
+  if(!frame||!src)return;
+  const safeSrc=new URL(src,document.baseURI).href.replace(/"/g,"%22");
+  frame.style.setProperty("--gallery-photo-backdrop",`url("${safeSrc}")`);
+ }
+ setPhotoBackdrop(galleryOpen,items[0]?.src||mainImage.src);
+ thumbs.forEach((button,i)=>setPhotoBackdrop(button,items[i]?.src||button.querySelector("img")?.src));
  function selectImage(index,open=false){
   activeIndex=Math.max(0,Math.min(index,items.length-1));const item=items[activeIndex];
   mainImage.src=item.src;mainImage.alt=item.alt;dialogImage.src=item.src;dialogImage.alt=item.alt;
+  setPhotoBackdrop(galleryOpen,item.src);
   thumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
   if(open&&!dialog.open)dialog.showModal();
  }
