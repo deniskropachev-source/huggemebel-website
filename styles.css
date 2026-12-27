@@ -2217,3 +2217,14 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .nord-3d-stage{position:relative}.nord-hotspots{position:absolute;inset:0;pointer-events:none}.nord-hotspots[hidden],.nord-hotspots [hidden]{display:none!important}.nord-hotspots button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #168cb0;background:white;color:#174b51;border-radius:50%;width:30px;height:30px;font-weight:700;cursor:pointer}.nord-hotspot-info{position:absolute;bottom:10px;left:10px;right:10px;padding:12px;background:#fffffff0;color:#17252b;border-radius:5px;font-size:13px;pointer-events:auto}
 
 .nord-3d-next{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #d9dedb}.nord-3d-next small{display:block;font-size:12px;margin-top:3px}.nord-3d-config{display:inline-flex;align-items:center;justify-content:center;background:#17252b;color:#fff!important;text-decoration:none;padding:12px 20px;border-radius:5px;font-weight:600;white-space:nowrap}.nord-3d-config:hover{background:#344c51}@media(max-width:600px){.nord-3d-next{flex-wrap:wrap}.nord-3d-config{width:100%}}
+
+/* Fit the complete Nord viewer into the available viewport. */
+.nord-3d-dialog[open]{display:flex;flex-direction:column;box-sizing:border-box;height:min(850px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);overflow:hidden;padding:14px;gap:0}
+.nord-3d-dialog .nord-3d-stage{flex:1 1 0;min-height:0;height:auto!important;width:100%;overflow:hidden}
+.nord-3d-dialog .nord-3d-stage canvas{max-width:100%;max-height:100%}
+.nord-3d-dialog .nord-3d-header,.nord-3d-dialog .nord-3d-views,.nord-3d-dialog .nord-3d-exports,.nord-3d-dialog .nord-3d-next,.nord-3d-dialog .nord-3d-footer{flex:0 0 auto}
+.nord-3d-dialog .nord-3d-header h2{margin:0;font-size:21px}
+.nord-3d-dialog .nord-3d-views,.nord-3d-dialog .nord-3d-exports,.nord-3d-dialog .nord-3d-next{padding:7px 0}
+.nord-3d-dialog .nord-3d-footer{padding-top:7px;flex-wrap:wrap}
+.nord-3d-dialog.nord-3d-expanded[open]{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
+@media(max-height:650px),(max-width:600px){.nord-3d-dialog[open]{padding:8px;max-height:calc(100dvh - 12px);height:calc(100dvh - 12px)}.nord-3d-dialog .nord-3d-header h2{font-size:17px}.nord-3d-dialog .nord-3d-close{padding:2px 8px;font-size:20px}.nord-3d-dialog .nord-3d-views,.nord-3d-dialog .nord-3d-exports,.nord-3d-dialog .nord-3d-next{padding:4px 0;gap:4px}.nord-3d-dialog .nord-3d-views button,.nord-3d-dialog .nord-3d-exports button,.nord-3d-dialog .nord-3d-controls button{padding:4px 7px;font-size:11px}.nord-3d-dialog .nord-3d-next small{display:none}.nord-3d-dialog .nord-3d-config{width:auto;padding:7px 10px;font-size:12px}.nord-3d-dialog .nord-3d-footer>span{display:none}.nord-3d-dialog .nord-3d-controls{width:auto;gap:4px}}
