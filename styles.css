@@ -1946,3 +1946,47 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .review-score-options{gap:3px}
  .review-score-options label{font-size:11px;gap:2px}
 }
+
+
+/* Product gallery: vertical thumbnail slider beside the main image */
+@media(min-width:701px){
+  #product-root .product-visual:has(.gallery-thumb){
+    display:grid;
+    grid-template-columns:104px minmax(0,1fr);
+    column-gap:12px;
+    row-gap:0;
+    align-items:start;
+  }
+  #product-root .product-visual:has(.gallery-thumb)>.product-main-image{grid-column:2;grid-row:1;min-width:0}
+  #product-root .product-visual:has(.gallery-thumb)>.gallery-thumbs{
+    grid-column:1;grid-row:1;
+    display:flex;flex-flow:column nowrap;align-items:stretch;gap:8px;
+    width:100%;height:auto;max-height:480px;min-width:0;
+    margin:0;padding:0 5px 0 0;
+    overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+    scroll-snap-type:y mandatory;scrollbar-width:thin;
+  }
+  #product-root .product-visual:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb{
+    display:block;flex:0 0 76px;width:100%;min-width:0;max-width:none;
+    height:76px;aspect-ratio:auto;scroll-snap-align:start;
+  }
+  #product-root .product-visual:has(.gallery-thumb)>.gallery-thumbs .gallery-pending{
+    flex:0 0 76px;width:100%;height:76px;min-width:0;
+  }
+  #product-root .product-visual:has(.gallery-thumb)>.product-photo-caption,
+  #product-root .product-visual:has(.gallery-thumb)>.product-description-under-photos{grid-column:1/-1}
+}
+@media(max-width:700px){
+  #product-root .product-visual:has(.gallery-thumb)>.gallery-thumbs{
+    display:flex;flex-flow:row nowrap;align-items:stretch;gap:9px;
+    width:auto;height:auto;max-height:none;
+    margin:10px -16px 0;padding:0 16px 8px;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  }
+  #product-root .product-visual:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb,
+  #product-root .product-visual:has(.gallery-thumb)>.gallery-thumbs .gallery-pending{
+    flex:0 0 34%;min-width:112px;max-width:180px;width:auto;height:auto;
+    aspect-ratio:4/3;scroll-snap-align:start;
+  }
+}
