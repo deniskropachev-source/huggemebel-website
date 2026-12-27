@@ -1078,3 +1078,29 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   width:24px!important;
   height:24px!important;
 }
+
+
+/* Favorites page product cards */
+.favorites-page{padding:42px 0 72px;min-height:65vh}
+.favorites-page>h1{font-family:var(--serif);font-size:clamp(32px,4vw,48px);margin:28px 0 8px}
+.favorites-page>p{color:#647178}
+.favorites-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:28px 0 36px}
+.favorite-card{padding:0!important;background:#fff;border:1px solid #d9dedb;display:flex;flex-direction:column;min-width:0}
+.favorite-card-image{display:block;aspect-ratio:4/3;overflow:hidden;background:#e8e8e4}
+.favorite-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.favorite-card-image:hover img{transform:scale(1.025)}
+.favorite-card-content{padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex:1}
+.favorite-card-category{margin:0;color:#738087;font-size:12px}
+.favorite-card-content h2{font-family:var(--serif);font-size:22px;margin:0}
+.favorite-card-price{font-size:18px;font-weight:700;margin:0 0 8px}
+.favorite-card-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:auto}
+.favorite-card-actions .button,.favorite-card-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 13px;font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.favorite-card-actions .button-dark{background:var(--ink);color:#fff}
+.favorite-card-actions .favorite-remove{border-color:#d9dedb}
+.favorite-status{min-height:18px;margin:0;color:#52717a;font-size:12px}
+.favorites-empty{grid-column:1/-1;padding:48px 24px;text-align:center;background:#fff;border:1px solid #d9dedb}
+.favorites-empty h2{font-family:var(--serif);font-size:26px;margin:0 0 10px}
+.favorites-empty p{color:#647178;margin:0 auto 20px;max-width:520px}
+.favorites-empty .button{display:inline-flex;padding:13px 20px;background:var(--ink);color:#fff}
+@media(max-width:900px){.favorites-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.favorites-grid{grid-template-columns:1fr;gap:16px}.favorites-page{padding:28px 0 48px}.favorite-card-actions>*{flex:1 1 auto}}
