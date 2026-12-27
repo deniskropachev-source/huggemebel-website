@@ -97,6 +97,12 @@ if(galleryOpen){
  dialog.querySelector(".gallery-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
 }
+if(nordGallery){
+const thumb=document.createElement("button");thumb.type="button";thumb.className="nord-3d-thumb";thumb.setAttribute("aria-label","Открыть 3D-модель Nord");thumb.innerHTML='<img src="'+nordGallery[2].src+'" alt=""><span>3D · 360°</span>';root.querySelector(".gallery-thumbs").prepend(thumb);
+const viewer=document.createElement("dialog");viewer.className="nord-3d-dialog";viewer.setAttribute("aria-label","3D-модель Nord");viewer.innerHTML='<div class="nord-3d-header"><h2>Nord — 3D-модель</h2><button type="button" class="nord-3d-close" aria-label="Закрыть">×</button></div><div class="nord-3d-stage"></div><div class="nord-3d-footer"><span>Перетаскивайте для вращения · колесо или два пальца для масштаба</span><button type="button" class="nord-3d-reset">Исходный вид</button></div>';root.append(viewer);
+let instance=null,session=0;const stage=viewer.querySelector(".nord-3d-stage");
+thumb.onclick=async()=>{viewer.showModal();const token=++session;stage.textContent="Загрузка 3D-модели…";try{const module=await import(new URL("nord-viewer.js?v=1",documentsBase).href);if(!viewer.open||token!==session)return;instance=module.mountNord(stage,selected.hex);}catch(e){if(viewer.open&&token===session)stage.textContent="Не удалось загрузить 3D-модель. Проверьте подключение к интернету и поддержку WebGL.";}};viewer.querySelector(".nord-3d-close").onclick=()=>viewer.close();viewer.querySelector(".nord-3d-reset").onclick=()=>instance?.reset();viewer.addEventListener("close",()=>{session++;instance?.dispose();instance=null;});
+}
 // SEO: publish product-specific metadata and structured data after the product is resolved.
 const seoDescription=(p.description||p.subtitle||p.title).replace(/\s+/g,' ').slice(0,300);
 let descriptionTag=document.querySelector('meta[name="description"]');
