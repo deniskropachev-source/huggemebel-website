@@ -110,7 +110,7 @@
     <section class="footer-column footer-last-column">
       <h2>Корпоративным клиентам</h2>
       <a href="hotel-furniture.html">Мебель для отелей</a>
-      <a href="project-request.html">Мебель для ресторанов</a>
+      <a href="restaurant-furniture.html">Мебель для ресторанов</a>
       <a href="project-request.html">Мебель для кафе</a>
       <h3>Способы оплаты</h3>
       <p>Условия оплаты согласовываются по договору. Онлайн-оплата пока не подключена.</p>
@@ -141,6 +141,7 @@
   const objectField = document.querySelector('#project-brief select[name="object"]');
   if (objectField && projectParams.get('partner') === 'designer') objectField.value = 'Дизайнер / архитектор';
   else if (objectField && projectParams.get('object') === 'hotel') objectField.value = 'Отель / гостиница';
+  else if (objectField && projectParams.get('object') === 'restaurant') objectField.value = 'Ресторан';
 </script>
 <script src="app.js?v=custom-furniture-20261227"></script>
 <script>
