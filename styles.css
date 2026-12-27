@@ -785,3 +785,19 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Stretch the desktop navigation row across the same header width. */
 @media(min-width:801px){.header-bottom .menu{width:100%;justify-content:space-between}}
+
+
+/* Downloadable PDF templates on product pages. */
+.product-documents{padding:48px 0}
+.product-documents h2{font-size:clamp(28px,3.8vw,42px);letter-spacing:-.05em;margin:10px 0}
+.product-documents-note{max-width:640px;margin:12px 0 24px;color:#66747a;font-size:12px;line-height:1.75}
+.product-document-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product-document-card{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;min-width:0;padding:17px 18px;border:1px solid #d9dedb;background:#fff;transition:border-color .2s,transform .2s}
+.product-document-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.product-document-card:focus-visible{outline:2px solid #459bb4;outline-offset:3px}
+.product-document-type{display:grid;place-items:center;width:42px;height:42px;background:#e6f4f7;color:#17252b;font-size:10px;font-weight:800;letter-spacing:.04em}
+.product-document-copy{display:grid;gap:4px;min-width:0}
+.product-document-copy b{font-size:12px}
+.product-document-copy small{font-size:10px;color:#77848a}
+.product-document-action{font-size:10px;font-weight:800;border-bottom:1px solid var(--blue);padding-bottom:4px;white-space:nowrap}
+@media(max-width:650px){.product-document-list{grid-template-columns:1fr}.product-document-card{grid-template-columns:38px minmax(0,1fr) auto;padding:14px}.product-document-type{width:38px;height:38px}}
