@@ -43,7 +43,7 @@ export function auditNordConnections({width=2000,depth=800,back=0,arm=0,seat=0}=
  const issues=checks.filter(c=>!c.passed).map(c=>"Ошибка расположения крепёжных интерфейсов: "+c.interface+".");
  return {valid:issues.length===0,checks,issues,units:"m"};
 }
-export function inspectNordGeometry(width=2000,depth=800,back=0,arm=0,seat=0}={}) {
+export function inspectNordGeometry({width=2000,depth=800,back=0,arm=0,seat=0}={}) {
  const config=validateNordConfig({width,depth,back,arm,seat});
  const issues=[...config.errors],W=width/1000,D=depth/1000;
  const a=NORD_MODULES.arm[arm],b=NORD_MODULES.back[back],c=NORD_MODULES.seat[seat];
