@@ -688,3 +688,18 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Keep the designer partnership link in the top utility row, not in the main menu. */
 #main-menu a[href*="partner=designer"]{display:none!important}
+
+/* Larger, clearer header typography */
+@media(min-width:801px){
+ .header-top .site-search input{font-size:12px}
+ .header-top .nav-phone{font-size:13px}
+ .header-top .nav-account{font-size:12px}
+ .header-top .nav-config-cta{font-size:12px}
+ .header-bottom .menu{font-size:14px}
+ .menu-dropdown{font-size:14px}
+}
+@media(max-width:800px){
+ .site-search input{font-size:14px}
+ .header-bottom .menu{font-size:15px}
+ .menu-dropdown{font-size:15px}
+}
