@@ -362,7 +362,7 @@ if (lowerNavigationMenu) {
   if (horecaLink && !lowerNavigationMenu.querySelector(':scope > .menu-custom-order-link')) {
     const orderLink = document.createElement('a');
     orderLink.className = 'menu-custom-order-link';
-    orderLink.href = siteHref('project-request.html');
+    orderLink.href = siteHref('custom-furniture.html');
     orderLink.textContent = 'Мебель на заказ';
     orderLink.addEventListener('click', closeLowerNavigationMenu);
     horecaLink.insertAdjacentElement('afterend', orderLink);

@@ -1767,3 +1767,40 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:950px){.guide-hero,.guide-detail,.guide-detail-reverse{gap:25px}.guide-types{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:650px){.furniture-guide{padding-top:28px;padding-bottom:50px}.guide-hero,.guide-detail,.guide-detail-reverse,.guide-info-grid{grid-template-columns:1fr;gap:20px}.guide-hero{margin-bottom:30px}.guide-detail-reverse img{order:2}.guide-section{padding:24px 0}.guide-types{gap:8px}.guide-types a{padding:16px 14px 25px}.guide-types h3{font-size:15px}.guide-types p{font-size:12px}.guide-check{display:block}.guide-check-actions{gap:5px}.guide-cta{padding:22px}.guide-cta-actions{width:100%;flex-direction:column}.guide-cta-actions .button{width:100%}}
 @media(max-width:370px){.guide-types{grid-template-columns:1fr}}
+
+/* Custom furniture landing page */
+.custom-order-hero h1{font-size:clamp(34px,4.3vw,52px)}
+.custom-order-actions{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.custom-order-actions .text-link{margin-top:0;font-size:12px}
+.custom-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.custom-option-grid>div{padding:20px 22px;border:1px solid #d9dedb;background:#f1f0eb}
+.custom-option-grid h3,.custom-example-grid h3,.custom-order-steps h3{font-size:17px;line-height:1.4;font-weight:650;margin:0 0 8px}
+.custom-option-grid p,.custom-order-steps p{margin:0}
+.custom-section-intro{max-width:720px;margin:0 0 24px}
+.custom-example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.custom-example-grid a{display:block;border:1px solid #d9dedb;background:#f1f0eb;overflow:hidden}
+.custom-example-grid a:hover{border-color:#78c7df}
+.custom-example-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.custom-example-grid a>div{padding:18px}
+.custom-example-grid a span{font-size:12px;line-height:1.6;color:#536269}
+.custom-order-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;padding:0!important;margin:0;counter-reset:custom-steps}
+.custom-order-steps li{margin:0;counter-increment:custom-steps;border-top:2px solid #78c7df;padding-top:16px}
+.custom-order-steps li:before{content:counter(custom-steps) ".";display:block;color:#52717b;font-weight:700;margin-bottom:10px}
+.custom-order-request{scroll-margin-top:190px;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:34px;padding:32px;background:#f1f0eb;border:1px solid #d9dedb}
+.custom-request-copy h2{font-size:clamp(25px,3vw,34px);line-height:1.25;letter-spacing:-.025em;font-weight:600;margin:0 0 14px}
+.custom-request-copy p{font-size:14px;line-height:1.8;color:#536269;margin:0 0 16px}
+.custom-request-copy .text-link{margin:0 0 16px;font-size:12px}
+.custom-request-copy p a{border-bottom:1px solid #78c7df;white-space:nowrap}
+.custom-request-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.custom-request-form>label:not(.custom-form-consent){display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}
+.custom-request-form input:not([type="checkbox"]),.custom-request-form select,.custom-request-form textarea{display:block;width:100%;min-width:0;padding:11px 12px;border:1px solid #d6dad6;background:#fff;color:var(--ink);font:400 14px/1.5 var(--font-body);border-radius:2px}
+.custom-request-form input:focus-visible,.custom-request-form select:focus-visible,.custom-request-form textarea:focus-visible{outline:2px solid #78c7df;outline-offset:2px}
+.custom-request-form textarea{resize:vertical;min-height:100px}
+.custom-form-wide{grid-column:1/-1}
+.custom-form-consent{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.55}
+.custom-form-consent input{accent-color:#398da5;flex:0 0 auto;margin-top:2px}
+.custom-request-form .button{justify-self:start}
+.custom-form-note{font-size:12px;line-height:1.65;color:#536269;margin:0}
+.custom-form-note[hidden]{display:none}
+@media(max-width:950px){.custom-order-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.custom-order-request{grid-template-columns:1fr;gap:24px}}
+@media(max-width:650px){.custom-option-grid,.custom-example-grid,.custom-order-steps,.custom-request-form{grid-template-columns:1fr}.custom-order-request{padding:20px}.custom-request-form .button{width:100%}.custom-example-grid img{aspect-ratio:3/2}}
