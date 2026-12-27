@@ -1626,3 +1626,7 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .footer-rich .footer-column a{font-size:13px}
  .footer-rich .footer-column .footer-phone{font-size:17px}
 }
+
+
+/* Social platform icons removed from the footer */
+.footer-platform-icons,.footer-platform-icon{display:none!important}
