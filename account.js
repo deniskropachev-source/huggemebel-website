@@ -175,3 +175,56 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
 })();
 
 (()=>{const root=document.getElementById('local-checkout');if(!root)return;const key='hm-order-draft-v1';const readCart=()=>{try{const a=JSON.parse(localStorage.getItem('hm-cart-v1')||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.title==='string'&&Number.isSafeInteger(x.quantity*10000)&&x.quantity>0):[]}catch{return []}};const items=readCart();const list=root.querySelector('#checkout-items');const form=root.querySelector('#checkout-form');const saved=root.querySelector('#checkout-saved');const feedback=root.querySelector('#checkout-feedback');function show(target,rows){target.replaceChildren();let total=0;for(const x of rows){const p=document.createElement('p');p.textContent=x.title+' · '+x.sku+' · '+x.quantity+' шт. · '+(x.custom?x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация');target.append(p);total+=x.quantity*10000;}const b=document.createElement('b');b.textContent=rows.length?'Базовая сумма: '+total.toLocaleString('ru-RU')+' ₽':'Корзина пуста';target.append(b);}show(list,items);form.hidden=!items.length;function renderSaved(){saved.replaceChildren();try{const d=JSON.parse(localStorage.getItem(key)||'null');if(!d||!Array.isArray(d.items))return;const h=document.createElement('h4');h.textContent='Сохранённый локальный черновик';saved.append(h);const p=document.createElement('p');p.textContent=d.id+' · '+d.delivery+' · Не отправлен';saved.append(p);const details=document.createElement('div');show(details,d.items);saved.append(details);const note=document.createElement('p');note.textContent='Далее: согласование карточки заказа, договор и предусмотренная договором оплата. Производство не запущено.';saved.append(note);const del=document.createElement('button');del.type='button';del.className='workflow-secondary';del.textContent='Удалить черновик';del.onclick=()=>{try{localStorage.removeItem(key);renderSaved();feedback.textContent='Черновик удалён.'}catch{feedback.textContent='Не удалось удалить черновик.'}};saved.append(del);}catch{}}form.addEventListener('submit',e=>{e.preventDefault();try{const current=readCart();if(!current.length){feedback.textContent='Корзина пуста.';return;}localStorage.setItem(key,JSON.stringify({id:'HM-DRAFT-'+Date.now(),items:current,delivery:root.querySelector('#checkout-delivery').value,status:'local-draft'}));renderSaved();feedback.textContent='Черновик сохранён в этом браузере. Ничего не отправлено.';}catch{feedback.textContent='Не удалось сохранить черновик.'}});renderSaved();if(new URLSearchParams(location.search).get('checkout')==='1'){openTab('orders');root.scrollIntoView({block:'start'});}})();
+
+
+/* Local favorites preview in the customer dashboard.
+   This is browser-local prototype data, not a signed-in cross-device account. */
+(() => {
+ const key='hm-favorites-models-v1';
+ const summary=document.getElementById('account-favorites-summary');
+ const preview=document.getElementById('account-favorites-preview');
+ if(!summary||!preview)return;
+ const names={
+  'sofa-straight':['Nord','Luna','для дома'],
+  'sofa-corner':['01','02','для дома'],
+  armchair:['01','02','для дома'],
+  pouf:['01','02','для дома'],
+  modular:['01','02','для дома'],
+  banquette:['01','02','для дома']
+ };
+ const routes={
+  'sofa-straight':'divany','sofa-corner':'uglovye-divany',
+  armchair:'kresla',pouf:'pufy',modular:'modulnye-divany',banquette:'banketki'
+ };
+ function read(){
+  try{
+   const items=JSON.parse(localStorage.getItem(key)||'[]');
+   return Array.isArray(items)?items.filter(x=>x&&window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]&&['1','2','3'].includes(String(x.model))):[];
+  }catch{return []}
+ }
+ function render(){
+  const items=read();
+  summary.textContent=items.length
+   ? 'Сохранено моделей: '+items.length+'. Список доступен в этом браузере.'
+   : 'Пока нет сохранённых моделей. Добавляйте понравившиеся товары в избранное.';
+  preview.replaceChildren();
+  items.slice(0,3).forEach(item=>{
+   const product=window.HUGGE_PRODUCTS[item.id];
+   const modelName=names[item.id][Number(item.model)-1]||String(item.model);
+   const link=document.createElement('a');
+   link.className='account-favorite-chip';
+   link.href=routes[item.id]+'/'+(item.id==='sofa-straight'?['nord','luna','home-01'][Number(item.model)-1]:String(item.model).padStart(2,'0'))+'/';
+   const image=document.createElement('img');
+   image.alt='';
+   image.loading='lazy';
+   image.src=item.id==='sofa-straight'&&String(item.model)==='1'?'images/nord/nord-interior.webp':product.image;
+   const label=document.createElement('span');
+   label.textContent=product.title+' '+modelName;
+   link.append(image,label);
+   preview.append(link);
+  });
+ }
+ window.addEventListener('storage',event=>{if(event.key===key)render()});
+ window.addEventListener('pageshow',render);
+ render();
+})();
