@@ -2032,6 +2032,11 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   }
 }
 
-/* Keep full furniture visible in product galleries. */
-#product-root .product-main-image img,
-#product-root .gallery-thumb img{object-fit:contain;background:#f4f3ef}
+
+/* Let product gallery frames follow each photo's aspect ratio. */
+#product-root .product-main-image,
+#product-root .product-main-image .gallery-open,
+#product-root .product-main-image .gallery-open img{aspect-ratio:auto;height:auto;min-height:0;max-height:none}
+#product-root .product-main-image img{display:block;width:100%;object-fit:contain;background:#f4f3ef}
+#product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb{flex:0 0 auto;height:auto;aspect-ratio:auto}
+#product-root .gallery-thumbs .gallery-thumb img{display:block;width:100%;height:auto;object-fit:contain;background:#f4f3ef}
