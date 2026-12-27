@@ -2175,3 +2175,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Keep useful file links grouped rather than spread across the page. */
 @media (min-width:651px){.product-documents-inline .product-document-list{grid-template-columns:repeat(2,max-content);justify-content:start;column-gap:40px}.product-documents-inline .product-document-card{width:auto}}
+
+/* Compact upholstery selection */
+.compact-color-picker .product-color-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0}.compact-color-picker .fabric-swatches{display:flex;gap:7px;flex:0 0 auto;padding:3px;overflow:visible}.compact-color-picker .fabric-swatch{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;min-width:0;padding:3px;border:1px solid transparent;border-radius:50%;background:transparent;box-shadow:none}.compact-color-picker .fabric-swatch i{display:block;width:26px;height:26px;border-radius:50%;background:var(--fabric-color);margin:0}.compact-color-picker .fabric-swatch.selected{border-color:var(--ink)}.product-info .compact-color-picker .product-action-row{flex:1 1 145px;width:auto;margin:0}.product-info .compact-color-picker .product-action-row>a.product-view-3d{min-height:44px;font-size:12px!important;border-radius:6px}.compact-color-picker .fabric-current{margin:5px 0;font-size:13px}
