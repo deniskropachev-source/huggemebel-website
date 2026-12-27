@@ -713,3 +713,14 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:800px){
  .menu-promo-link{align-self:flex-end;margin-left:auto}
 }
+
+
+/* Larger centered lower navigation row and clearer configurator button */
+@media(min-width:801px){
+ .header-top .nav-config-cta{font-size:14px}
+ .header-bottom .menu{font-size:16px;justify-content:center;gap:24px}
+ .menu-promo-link{margin-left:0;align-self:center}
+}
+@media(max-width:800px){
+ .header-bottom .menu{font-size:16px}
+}
