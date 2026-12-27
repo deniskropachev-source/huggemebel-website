@@ -59,7 +59,7 @@ const addFavoritesShortcut = (container, mobile = false) => {
   const link = document.createElement('a');
   link.className = mobile ? 'mobile-favorites-link' : 'nav-account nav-favorites';
   link.href = siteHref('favorites.html');
-  link.textContent = '♡ Избранное';
+  link.textContent = 'Избранное';
   const cartLink = Array.from(container.querySelectorAll('a')).find(a =>
     /корзин|cart/i.test((a.textContent || '') + ' ' + a.getAttribute('href'))
   );
