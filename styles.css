@@ -759,3 +759,8 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .header-bottom .menu{font-size:14px;gap:12px;flex-wrap:wrap;padding:6px 0}
  .header-bottom .menu>.nav-config-mobile{min-height:44px;padding:0 14px;gap:10px;font-size:13px}
 }
+
+
+/* Keep contacts in the header utility row on desktop and in the mobile menu */
+.menu-contact-link{display:none}
+@media(max-width:800px){.menu-contact-link{display:block}}

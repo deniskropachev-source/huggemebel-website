@@ -186,10 +186,6 @@ if (menu) {
   const topConfigurator = document.querySelector('.header-top .nav-actions > .nav-config-cta, .header-top .catalog-nav-actions > .nav-config-cta');
   const oldMobileConfigurator = menu.querySelector(':scope > .nav-config-mobile');
   if (oldMobileConfigurator) oldMobileConfigurator.remove();
-  const contactsLink = document.createElement('a');
-  contactsLink.className = 'menu-contact-link';
-  contactsLink.href = siteHref('index.html#contacts');
-  contactsLink.textContent = 'Контакты';
   const closeNavigationMenu = () => {
     menu.classList.remove('open');
     if (toggle) {
@@ -197,9 +193,21 @@ if (menu) {
       toggle.textContent = '☰';
     }
   };
-  contactsLink.addEventListener('click', closeNavigationMenu);
+  const headerActions = Array.from(document.querySelectorAll('.header-top .nav-actions, .header-top .catalog-nav-actions'))
+    .find(actions => actions.querySelector('a[href*="account.html"]'));
+  const headerAccountLink = headerActions?.querySelector('a[href*="account.html"]');
+  const desktopContactsLink = document.createElement('a');
+  desktopContactsLink.className = 'nav-account';
+  desktopContactsLink.href = siteHref('index.html#contacts');
+  desktopContactsLink.textContent = 'Контакты';
+  if (headerActions) headerActions.insertBefore(desktopContactsLink, headerAccountLink || null);
+  const mobileContactsLink = document.createElement('a');
+  mobileContactsLink.className = 'menu-contact-link';
+  mobileContactsLink.href = siteHref('index.html#contacts');
+  mobileContactsLink.textContent = 'Контакты';
+  mobileContactsLink.addEventListener('click', closeNavigationMenu);
   const accountPosition = menu.querySelector(':scope > .mobile-account-link');
-  menu.insertBefore(contactsLink, accountPosition || null);
+  menu.insertBefore(mobileContactsLink, accountPosition || null);
   if (topConfigurator) {
     topConfigurator.classList.add('nav-config-mobile');
     topConfigurator.addEventListener('click', closeNavigationMenu);
