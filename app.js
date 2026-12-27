@@ -148,6 +148,55 @@ decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
   update();
 })();
 
+/* Browser-local model comparison, shared across catalogue and product cards. */
+(() => {
+  const key='hm-compare-v1', limit=3;
+  const categories=new Set(['sofa-straight','sofa-corner','armchair','pouf','modular','banquette']);
+  const valid=(id,model)=>categories.has(id)&&['1','2','3'].includes(String(model));
+  const same=(item,id,model)=>item.id===id&&item.model===String(model);
+  const normalize=items=>{
+    if(!Array.isArray(items))return [];
+    const unique=new Map();
+    for(const x of items){
+      if(!x||!valid(x.id,x.model))continue;
+      const model=String(x.model),identity=x.id+':'+model;
+      if(!unique.has(identity))unique.set(identity,{id:x.id,model});
+      if(unique.size===limit)break;
+    }
+    return [...unique.values()];
+  };
+  const read=()=>{try{return normalize(JSON.parse(localStorage.getItem(key)||'[]'));}catch{return [];}};
+  const save=items=>{
+    localStorage.setItem(key,JSON.stringify(normalize(items)));
+    window.dispatchEvent(new Event('hm:compare-changed'));
+  };
+  const refreshLinks=()=>{
+    const count=read().length;
+    document.querySelectorAll('[data-compare-link]').forEach(link=>{
+      link.textContent='Сравнение ('+count+'/'+limit+') ↗';
+      link.setAttribute('aria-label','Сравнение: '+count+' из '+limit+' моделей');
+    });
+  };
+  window.HMCompare={
+    read,limit,refreshLinks,
+    has(id,model){return read().some(x=>same(x,id,model));},
+    toggle(id,model){
+      if(!valid(id,model))throw Error('Модель не найдена');
+      const items=read();
+      if(items.some(x=>same(x,id,model))){save(items.filter(x=>!same(x,id,model)));return 'removed';}
+      if(items.length>=limit)return 'limit';
+      save([...items,{id,model:String(model)}]);
+      return 'added';
+    },
+    remove(id,model){save(read().filter(x=>!same(x,id,model)));},
+    clear(){save([]);}
+  };
+  window.addEventListener('hm:compare-changed',refreshLinks);
+  window.addEventListener('storage',event=>{if(event.key===key||event.key===null)refreshLinks();});
+  window.addEventListener('pageshow',refreshLinks);
+  refreshLinks();
+})();
+
 /* Buyers menu: shared links on the utility row and other headers. */
 const buyersLink = Array.from(document.querySelectorAll('.header-utility > a, .header-top .nav-actions > a, .header-top .catalog-nav-actions > a'))
   .find(link => link.textContent.trim() === 'Покупателям');
