@@ -1,5 +1,4 @@
 (()=> {
- const key='hm-favorites-models-v1';
  const root=document.getElementById('favorites-root');
  const routes={
   "sofa-straight":"divany",
@@ -17,12 +16,7 @@
   "modular":["01","02","для дома"],
   "banquette":["01","02","для дома"]
  };
- const read=()=>{
-  try{
-   const a=JSON.parse(localStorage.getItem(key)||'[]');
-   return Array.isArray(a)?a.filter(x=>x&&window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]&&['1','2','3'].includes(String(x.model))):[];
-  }catch{return []}
- };
+ const read=()=>window.HMFavorites.read().filter(x=>window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]);
  const modelUrl=x=>routes[x.id]+'/'+(x.id==='sofa-straight'?['nord','luna','home-01'][Number(x.model)-1]:String(x.model).padStart(2,'0'))+'/';
  const modelImage=x=>{
   if(x.id==='sofa-straight'&&String(x.model)==='1')return 'images/nord/nord-interior.webp';
@@ -50,7 +44,7 @@
   items.forEach((x,index)=>{
    const p=window.HUGGE_PRODUCTS[x.id];
    const modelName=names[x.id][Number(x.model)-1]||String(x.model);
-   const title=p.title+' '+modelName;
+   const title=x.id==='sofa-straight'&&x.model==='1'?'Nord':p.title+' '+modelName;
    const sku=p.sku+'-'+x.model;
    const card=make('article','favorite-card');
    const imageLink=make('a','favorite-card-image');
@@ -69,10 +63,7 @@
    remove.type='button';
    remove.addEventListener('click',()=>{
     try{
-     const current=read().filter((item,i)=>!(item.id===x.id&&String(item.model)===String(x.model)));
-     localStorage.setItem(key,JSON.stringify(current));
-     window.dispatchEvent(new Event('hm:favorites-changed'));
-     render();
+     window.HMFavorites.remove(x.id,x.model);
     }catch{card.querySelector('[role=status]').textContent='Не удалось обновить список.'}
    });
    const add=make('button','favorite-add','В корзину');
@@ -81,7 +72,7 @@
    status.setAttribute('role','status');
    add.addEventListener('click',()=>{
     try{
-     window.HMCart.add({title,sku,category:x.id,model:String(x.model),custom:false,quantity:1,width:null,depth:null,fabric:null});
+     window.HMCart.add({title,sku,price:p.price,category:x.id,model:String(x.model),purpose:'Для дома',custom:false,quantity:1,width:null,depth:null,fabric:null});
      status.textContent='Добавлено в корзину.';
     }catch{status.textContent='Не удалось добавить товар в корзину.'}
    });
@@ -91,5 +82,8 @@
    root.append(card);
   });
  }
+ window.addEventListener('hm:favorites-changed',render);
+ window.addEventListener('storage',event=>{if(event.key==='hm-favorites-models-v1'||event.key===null)render();});
+ window.addEventListener('pageshow',render);
  render();
 })();

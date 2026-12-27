@@ -1,1 +1,132 @@
-(()=>{const key='hm-cart-v1',MODEL_PRICE=10000,formatPrice=value=>new Intl.NumberFormat('ru-RU').format(value)+' ₽';const read=()=>{try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.title==='string'&&Number.isSafeInteger(x.quantity)&&x.quantity>0).map(x=>({...x,price:Number.isFinite(x.price)?x.price:MODEL_PRICE})):[]}catch{return []}};const updateCartCount=()=>{const count=read().reduce((sum,item)=>sum+item.quantity,0);document.querySelectorAll('.nav-cart').forEach(link=>{const badge=link.querySelector('.cart-count');if(!badge)return;badge.textContent=String(count);badge.hidden=count===0;link.setAttribute('aria-label',count?'Корзина, товаров: '+count:'Корзина');});};const save=a=>{localStorage.setItem(key,JSON.stringify(a));updateCartCount();};window.HMCart={read,add(item){const a=read();const k=JSON.stringify([item.sku,item.category,item.model,item.purpose,item.custom,item.width,item.depth,item.fabric]);const old=a.find(x=>x.key===k);if(old){old.price=Number.isFinite(old.price)?old.price:MODEL_PRICE;if(!Number.isSafeInteger(old.quantity+item.quantity))throw Error('Слишком большое количество');old.quantity+=item.quantity;}else a.push({...item,price:Number.isFinite(item.price)?item.price:MODEL_PRICE,key:k});save(a);}};document.querySelectorAll('.nav-actions, .catalog-nav-actions').forEach(n=>{if(n.querySelector('.nav-cart'))return;const a=document.createElement('a');a.className='nav-account';a.href='cart.html';a.classList.add('nav-cart');a.innerHTML='<span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" hidden aria-hidden="true"></span></span><span>Корзина</span>';const config=n.querySelector('.nav-config-cta');if(config)n.insertBefore(a,config);else n.append(a)});const root=document.getElementById('cart-root');function render(){if(!root)return;const a=read();root.replaceChildren();let custom=false;a.forEach((x,i)=>{const row=document.createElement('article');row.className='cart-item';const info=document.createElement('div');const h=document.createElement('h2');h.textContent=x.title;info.append(h);const p=document.createElement('p');p.textContent=x.sku+' · '+(x.custom?'Индивидуальная: '+x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация');info.append(p);const price=document.createElement('p');price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity);info.append(price);const purpose=document.createElement('p');purpose.textContent='Назначение: '+(x.purpose||'Не указано');info.append(purpose);const label=document.createElement('label');label.textContent='Количество ';const input=document.createElement('input');input.type='number';input.min='1';input.step='1';input.value=x.quantity;input.onchange=()=>{const q=Number(input.value);if(!input.checkValidity()||!Number.isSafeInteger(q)||q<1){input.value=x.quantity;return;}a[i].quantity=q;save(a);render()};label.append(input);const del=document.createElement('button');del.type='button';del.textContent='Удалить';del.onclick=()=>{a.splice(i,1);save(a);render()};row.append(info,label,del);root.append(row);custom ||= x.custom;});const summary=document.createElement('p');summary.className='cart-summary';const orderTotal=a.reduce((sum,x)=>sum+x.price*x.quantity,0);summary.textContent=a.length?'Итого: '+formatPrice(orderTotal):'Корзина пока пуста';root.append(summary);if(a.length){const link=document.createElement('a');link.className='button button-dark';link.textContent='Оформить черновик заказа';link.href='account.html?checkout=1';root.append(link)}}updateCartCount();render();window.addEventListener('storage',event=>{if(event.key===key||event.key===null){updateCartCount();render();}});window.addEventListener('pageshow',()=>{updateCartCount();render();});})();
+(() => {
+  const storageKey = 'hm-cart-v1';
+  const BASE_PRICE = 10000;
+  const formatPrice = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
+  const validPrice = price => typeof price === 'number' && Number.isFinite(price) && price >= 0 && price <= Number.MAX_SAFE_INTEGER;
+  const validAmount = (price, quantity) => Number.isSafeInteger(quantity) && quantity > 0 && Number.isFinite(price * quantity) && price * quantity <= Number.MAX_SAFE_INTEGER;
+  const itemKey = item => JSON.stringify([item.sku,item.category,item.model,item.purpose,item.custom,item.width,item.depth,item.fabric,item.price]);
+  const normalizeItem = value => {
+    if (!value || typeof value.title !== 'string' || !value.title.trim()) return null;
+    const price = validPrice(value.price) ? value.price : BASE_PRICE;
+    if (!validAmount(price, value.quantity)) return null;
+    const custom = value.custom === true;
+    const item = {...value, price, custom, model:String(value.model ?? ''), purpose:typeof value.purpose === 'string' && value.purpose.trim() ? value.purpose : 'Для дома',
+      width:custom ? value.width ?? null : null, depth:custom ? value.depth ?? null : null, fabric:custom ? value.fabric ?? null : null};
+    item.key = itemKey(item);
+    return item;
+  };
+  const normalize = values => {
+    if (!Array.isArray(values)) return [];
+    const items = new Map();
+    let total = 0, count = 0;
+    for (const value of values) {
+      const item = normalizeItem(value);
+      if (!item || !Number.isSafeInteger(count+item.quantity) || total+item.price*item.quantity > Number.MAX_SAFE_INTEGER) continue;
+      const existing = items.get(item.key);
+      if (existing && !validAmount(item.price,existing.quantity+item.quantity)) continue;
+      if (existing) existing.quantity += item.quantity;
+      else items.set(item.key,item);
+      total += item.price*item.quantity; count += item.quantity;
+    }
+    return [...items.values()];
+  };
+  const read = () => {
+    try { return normalize(JSON.parse(localStorage.getItem(storageKey) || '[]')); }
+    catch { return []; }
+  };
+  const total = items => items.reduce((sum,item) => sum + item.price*item.quantity,0);
+  const count = items => items.reduce((sum,item) => sum + item.quantity,0);
+  const updateCartCount = () => {
+    const quantity = count(read());
+    document.querySelectorAll('.nav-cart').forEach(link => {
+      const badge = link.querySelector('.cart-count');
+      if (!badge) return;
+      badge.textContent = String(quantity);
+      badge.hidden = quantity === 0;
+      link.setAttribute('aria-label',quantity ? 'Корзина, товаров: ' + quantity : 'Корзина');
+    });
+  };
+  const save = items => {
+    localStorage.setItem(storageKey,JSON.stringify(items));
+    window.dispatchEvent(new Event('hm:cart-changed'));
+  };
+  const checkTotals = items => {
+    if (!Number.isSafeInteger(count(items)) || !Number.isFinite(total(items)) || total(items)>Number.MAX_SAFE_INTEGER) throw Error('Слишком большое количество');
+  };
+  window.HMCart = {
+    read,normalize,total,formatPrice,
+    add(value) {
+      const item = normalizeItem(value);
+      if (!item) throw Error('Недопустимые данные товара');
+      const items = read();
+      const old = items.find(x => x.key === item.key);
+      if (old) {
+        if (!validAmount(old.price,old.quantity+item.quantity)) throw Error('Слишком большое количество');
+        old.quantity += item.quantity;
+        old.title = item.title;
+      } else items.push(item);
+      checkTotals(items);
+      save(items);
+    },
+    setQuantity(key,quantity) {
+      const items = read();
+      const item = items.find(x => x.key === key);
+      if (!item || !validAmount(item.price,quantity)) throw Error('Недопустимое количество');
+      item.quantity = quantity;
+      checkTotals(items);
+      save(items);
+    },
+    remove(key) { save(read().filter(item => item.key !== key)); }
+  };
+  const siteRoot = location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
+  const href = path => new URL(path,new URL(siteRoot,location.origin)).href;
+  document.querySelectorAll('.nav-actions, .catalog-nav-actions').forEach(n => {
+    if (n.querySelector('.nav-cart')) return;
+    const a = document.createElement('a');
+    a.className = 'nav-account nav-cart';
+    a.href = href('cart.html');
+    a.innerHTML = '<span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" hidden aria-hidden="true"></span></span><span>Корзина</span>';
+    const config = n.querySelector('.nav-config-cta');
+    if (config) n.insertBefore(a,config); else n.append(a);
+  });
+  const root = document.getElementById('cart-root');
+  const status = document.getElementById('cart-status');
+  const message = text => {if(status)status.textContent=text;};
+  function render() {
+    if (!root) return;
+    const items = read();
+    root.replaceChildren();
+    items.forEach(x => {
+      const row = document.createElement('article'); row.className='cart-item';
+      const info = document.createElement('div');
+      const title = document.createElement('h2'); title.textContent=x.title; info.append(title);
+      const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная: '+x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация'); info.append(detail);
+      const price=document.createElement('p'); price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity); info.append(price);
+      const purpose=document.createElement('p'); purpose.textContent='Назначение: '+x.purpose;info.append(purpose);
+      const label=document.createElement('label');label.textContent='Количество ';
+      const input=document.createElement('input');input.type='number';input.min='1';input.step='1';input.value=x.quantity;
+      input.setAttribute('aria-label','Количество: '+x.title);
+      input.onchange=()=>{
+        try {
+          if(!input.checkValidity())throw Error('Количество должно быть целым положительным числом.');
+          window.HMCart.setQuantity(x.key,Number(input.value));
+          message('Количество обновлено.');
+        } catch {input.value=x.quantity;message('Не удалось изменить количество. Проверьте значение или настройки браузера.');}
+      };
+      label.append(input);
+      const del=document.createElement('button');del.type='button';del.textContent='Удалить';
+      del.onclick=()=>{try{window.HMCart.remove(x.key);message('Товар удалён.');}catch{message('Не удалось удалить товар.');}};
+      row.append(info,label,del);root.append(row);
+    });
+    const summary=document.createElement('p');summary.className='cart-summary';
+    summary.textContent=items.length?'Итого: '+formatPrice(total(items)):'Корзина пока пуста';root.append(summary);
+    if(items.length){
+      const link=document.createElement('a');link.className='button button-dark';link.textContent='Оформить черновик заказа';link.href=href('account.html?checkout=1');root.append(link);
+    }
+  }
+  const refresh=()=>{updateCartCount();render();};
+  window.addEventListener('hm:cart-changed',refresh);
+  window.addEventListener('storage',event=>{if(event.key===storageKey||event.key===null)refresh();});
+  window.addEventListener('pageshow',refresh);
+  refresh();
+})();

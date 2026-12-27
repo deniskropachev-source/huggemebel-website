@@ -8,17 +8,17 @@ const roleContent={
  buyer:{
   title:'Покупки и персональные подборки',
   description:'Сохраняйте понравившиеся модели, конфигурации и следите за заказами в одном месте.',
-  links:[['Избранное','favorites.html'],['Подбор обивки','materials.html'],['Сохранённые конфигурации','catalog.html']]
+  links:[['Избранное','favorites.html'],['Подбор обивки','materials.html'],['Каталог мебели','catalog.html']]
  },
  designer:{
   title:'Проекты и инструменты дизайнера',
   description:'Собирайте мебельные решения для объектов, запрашивайте расчёты и используйте материалы для подготовки проекта.',
-  links:[['Мои дизайн-проекты','project-request.html'],['Техническая информация и материалы','materials.html'],['Запросить расчёт проекта','project-request.html']]
+  links:[['Сотрудничество с дизайнерами','designers-architects.html'],['Техническая информация и материалы','materials.html'],['Запросить расчёт проекта','commercial-offer.html']]
  },
  business:{
   title:'Корпоративные заказы и снабжение',
   description:'Работайте с заказами организации, коммерческими предложениями, документами и несколькими контактными лицами.',
-  links:[['Заказы организации','#panel-orders'],['Коммерческие предложения','#panel-quotes'],['Запросить условия для компании','project-request.html']]
+  links:[['Заказы организации','#panel-orders'],['Коммерческие предложения','#panel-quotes'],['Запросить условия для компании','commercial-offer.html']]
  }
 };
 function setAccountRole(role){
@@ -174,8 +174,69 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  render();
 })();
 
-(()=>{const root=document.getElementById('local-checkout');if(!root)return;const key='hm-order-draft-v1';const readCart=()=>{try{const a=JSON.parse(localStorage.getItem('hm-cart-v1')||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.title==='string'&&Number.isSafeInteger(x.quantity*10000)&&x.quantity>0):[]}catch{return []}};const items=readCart();const list=root.querySelector('#checkout-items');const form=root.querySelector('#checkout-form');const saved=root.querySelector('#checkout-saved');const feedback=root.querySelector('#checkout-feedback');function show(target,rows){target.replaceChildren();let total=0;for(const x of rows){const p=document.createElement('p');p.textContent=x.title+' · '+x.sku+' · '+x.quantity+' шт. · '+(x.custom?x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация');target.append(p);total+=x.quantity*10000;}const b=document.createElement('b');b.textContent=rows.length?'Базовая сумма: '+total.toLocaleString('ru-RU')+' ₽':'Корзина пуста';target.append(b);}show(list,items);form.hidden=!items.length;function renderSaved(){saved.replaceChildren();try{const d=JSON.parse(localStorage.getItem(key)||'null');if(!d||!Array.isArray(d.items))return;const h=document.createElement('h4');h.textContent='Сохранённый локальный черновик';saved.append(h);const p=document.createElement('p');p.textContent=d.id+' · '+d.delivery+' · Не отправлен';saved.append(p);const details=document.createElement('div');show(details,d.items);saved.append(details);const note=document.createElement('p');note.textContent='Далее: согласование карточки заказа, договор и предусмотренная договором оплата. Производство не запущено.';saved.append(note);const del=document.createElement('button');del.type='button';del.className='workflow-secondary';del.textContent='Удалить черновик';del.onclick=()=>{try{localStorage.removeItem(key);renderSaved();feedback.textContent='Черновик удалён.'}catch{feedback.textContent='Не удалось удалить черновик.'}};saved.append(del);}catch{}}form.addEventListener('submit',e=>{e.preventDefault();try{const current=readCart();if(!current.length){feedback.textContent='Корзина пуста.';return;}localStorage.setItem(key,JSON.stringify({id:'HM-DRAFT-'+Date.now(),items:current,delivery:root.querySelector('#checkout-delivery').value,status:'local-draft'}));renderSaved();feedback.textContent='Черновик сохранён в этом браузере. Ничего не отправлено.';}catch{feedback.textContent='Не удалось сохранить черновик.'}});renderSaved();if(new URLSearchParams(location.search).get('checkout')==='1'){openTab('orders');root.scrollIntoView({block:'start'});}})();
-
+/* Browser-local order draft. The cart stays intact and nothing is submitted. */
+(() => {
+ const root=document.getElementById('local-checkout');
+ if(!root)return;
+ const key='hm-order-draft-v1', cart=window.HMCart;
+ const list=root.querySelector('#checkout-items'), form=root.querySelector('#checkout-form');
+ const saved=root.querySelector('#checkout-saved'), feedback=root.querySelector('#checkout-feedback');
+ const delivery=root.querySelector('#checkout-delivery');
+ function show(target,rows){
+  target.replaceChildren();
+  for(const x of rows){
+   const p=document.createElement('p');
+   p.textContent=x.title+' · '+x.sku+' · '+x.quantity+' шт. · '+(x.custom?x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация')+' · '+cart.formatPrice(x.price)+' за шт. · '+cart.formatPrice(x.price*x.quantity);
+   target.append(p);
+  }
+  const b=document.createElement('b');
+  b.textContent=rows.length?'Базовая сумма: '+cart.formatPrice(cart.total(rows)):'Корзина пуста';
+  target.append(b);
+ }
+ function refreshCart(){
+  const items=cart.read();
+  show(list,items);
+  form.hidden=items.length===0;
+ }
+ function renderSaved(){
+  saved.replaceChildren();
+  try{
+   const d=JSON.parse(localStorage.getItem(key)||'null');
+   if(!d||!Array.isArray(d.items))return;
+   const items=cart.normalize(d.items);
+   if(!items.length)return;
+   const h=document.createElement('h4');h.textContent='Сохранённый локальный черновик';saved.append(h);
+   const p=document.createElement('p');p.textContent=d.id+' · '+d.delivery+' · Не отправлен';saved.append(p);
+   const details=document.createElement('div');show(details,items);saved.append(details);
+   const note=document.createElement('p');note.textContent='Далее: согласование карточки заказа, договор и предусмотренная договором оплата. Производство не запущено.';saved.append(note);
+   const del=document.createElement('button');del.type='button';del.className='workflow-secondary';del.textContent='Удалить черновик';
+   del.onclick=()=>{try{localStorage.removeItem(key);renderSaved();feedback.textContent='Черновик удалён.';}catch{feedback.textContent='Не удалось удалить черновик.';}};
+   saved.append(del);
+  }catch{}
+ }
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!delivery.checkValidity()){delivery.reportValidity();return;}
+  try{
+   const current=cart.read();
+   if(!current.length){refreshCart();feedback.textContent='Корзина пуста.';return;}
+   localStorage.setItem(key,JSON.stringify({id:'HM-DRAFT-'+Date.now(),items:current,delivery:delivery.value,status:'local-draft'}));
+   renderSaved();
+   feedback.textContent='Черновик сохранён в этом браузере. Корзина не очищена, ничего не отправлено.';
+  }catch{feedback.textContent='Не удалось сохранить черновик.';}
+ });
+ window.addEventListener('hm:cart-changed',refreshCart);
+ window.addEventListener('storage',event=>{
+  if(event.key==='hm-cart-v1'||event.key===null)refreshCart();
+  if(event.key===key||event.key===null)renderSaved();
+ });
+ window.addEventListener('pageshow',()=>{refreshCart();renderSaved();});
+ refreshCart();
+ renderSaved();
+ if(new URLSearchParams(location.search).get('checkout')==='1'){
+  openTab('orders');root.scrollIntoView({block:'start'});
+ }
+})();
 
 /* Local favorites preview in the customer dashboard.
    This is browser-local prototype data, not a signed-in cross-device account. */
@@ -196,12 +257,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   'sofa-straight':'divany','sofa-corner':'uglovye-divany',
   armchair:'kresla',pouf:'pufy',modular:'modulnye-divany',banquette:'banketki'
  };
- function read(){
-  try{
-   const items=JSON.parse(localStorage.getItem(key)||'[]');
-   return Array.isArray(items)?items.filter(x=>x&&window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]&&['1','2','3'].includes(String(x.model))):[];
-  }catch{return []}
- }
+ function read(){return window.HMFavorites.read().filter(x=>window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]);}
  function render(){
   const items=read();
   summary.textContent=items.length
@@ -219,12 +275,13 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    image.loading='lazy';
    image.src=item.id==='sofa-straight'&&String(item.model)==='1'?'images/nord/nord-interior.webp':product.image;
    const label=document.createElement('span');
-   label.textContent=product.title+' '+modelName;
+   label.textContent=item.id==='sofa-straight'&&item.model==='1'?'Nord':product.title+' '+modelName;
    link.append(image,label);
    preview.append(link);
   });
  }
- window.addEventListener('storage',event=>{if(event.key===key)render()});
+ window.addEventListener('hm:favorites-changed',render);
+ window.addEventListener('storage',event=>{if(event.key===key||event.key===null)render()});
  window.addEventListener('pageshow',render);
  render();
 })();

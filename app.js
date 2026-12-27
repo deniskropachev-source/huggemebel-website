@@ -91,19 +91,42 @@ const headerNav = document.querySelector('.header-top .nav-actions, .header-top 
 decorateHeaderIcon(headerNav?.querySelector('a[href*="account.html"]'), 'account');
 decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
 
-/* Live count of distinct saved furniture models on the favorites icon. */
+/* Browser-local favorites: one model identity shared by header, products and dashboard. */
 (() => {
   const key = 'hm-favorites-models-v1';
   const categories = new Set(['sofa-straight','sofa-corner','armchair','pouf','modular','banquette']);
-  const readCount = () => {
-    try {
-      const items = JSON.parse(localStorage.getItem(key) || '[]');
-      if (!Array.isArray(items)) return 0;
-      return new Set(items.filter(item => item && categories.has(item.id) && ['1','2','3'].includes(String(item.model))).map(item => item.id + ':' + String(item.model))).size;
-    } catch { return 0; }
+  const normalize = items => {
+    if (!Array.isArray(items)) return [];
+    const unique = new Map();
+    for (const item of items) {
+      if (!item || !categories.has(item.id) || !['1','2','3'].includes(String(item.model))) continue;
+      const model = String(item.model);
+      unique.set(item.id + ':' + model, {id:item.id, model});
+    }
+    return [...unique.values()];
+  };
+  const read = () => {
+    try { return normalize(JSON.parse(localStorage.getItem(key) || '[]')); }
+    catch { return []; }
+  };
+  const same = (item,id,model) => item.id === id && item.model === String(model);
+  const save = items => {
+    localStorage.setItem(key, JSON.stringify(normalize(items)));
+    window.dispatchEvent(new Event('hm:favorites-changed'));
+  };
+  window.HMFavorites = {
+    read,
+    has(id,model) { return read().some(item => same(item,id,model)); },
+    toggle(id,model) {
+      const items = read();
+      const active = items.some(item => same(item,id,model));
+      if (!active && (!categories.has(id) || !['1','2','3'].includes(String(model)))) throw Error('Модель не найдена');
+      save(active ? items.filter(item => !same(item,id,model)) : [...items,{id,model:String(model)}]);
+    },
+    remove(id,model) { save(read().filter(item => !same(item,id,model))); }
   };
   const update = () => {
-    const count = readCount();
+    const count = read().length;
     document.querySelectorAll('.nav-favorites').forEach(link => {
       const icon = link.querySelector('.header-action-icon');
       if (!icon) return;
@@ -124,8 +147,6 @@ decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
   window.addEventListener('pageshow', update);
   update();
 })();
-
-
 
 /* Buyers menu: shared links on the utility row and other headers. */
 const buyersLink = Array.from(document.querySelectorAll('.header-utility > a, .header-top .nav-actions > a, .header-top .catalog-nav-actions > a'))

@@ -113,4 +113,16 @@ updateRequest();
 }
 if(root&&p){const b=document.getElementById('compare-toggle'),f=document.getElementById('compare-feedback');const key='hm-compare-v1';const read=()=>{try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}catch{return []}};const refresh=()=>{const a=read();const active=a.some(x=>x.id===id&&x.model===model);b.textContent=active?'Убрать из сравнения':'Добавить к сравнению';b.setAttribute('aria-pressed',String(active));};b.addEventListener('click',()=>{try{let a=read();if(a.some(x=>x.id===id&&x.model===model))a=a.filter(x=>!(x.id===id&&x.model===model));else{if(a.length>=3){f.textContent='Можно сравнить до трёх моделей.';return;}a.push({id,model});}localStorage.setItem(key,JSON.stringify(a));f.textContent='';refresh();}catch{f.textContent='Не удалось сохранить выбор.'}});refresh();}
 
-if(root&&p){const b=document.getElementById('favorite-model'),f=document.getElementById('favorite-feedback'),key='hm-favorites-models-v1';function readFavorites(){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?a:[]}catch{return []}}function refreshFavorite(){const active=readFavorites().some(x=>x.id===id&&x.model===model);b.textContent=active?'♥ В избранном':'♡ В избранное';b.setAttribute('aria-pressed',String(active));}b.onclick=()=>{try{let a=readFavorites();a=a.some(x=>x.id===id&&x.model===model)?a.filter(x=>!(x.id===id&&x.model===model)):[...a,{id,model}];localStorage.setItem(key,JSON.stringify(a));window.dispatchEvent(new Event('hm:favorites-changed'));refreshFavorite();f.textContent='';}catch{f.textContent='Не удалось сохранить выбор.'}};refreshFavorite();}
+if(root&&p){
+ const b=document.getElementById('favorite-model'),f=document.getElementById('favorite-feedback');
+ function refreshFavorite(){
+  const active=window.HMFavorites.has(id,model);
+  b.textContent=active?'♥ В избранном':'♡ В избранное';
+  b.setAttribute('aria-pressed',String(active));
+ }
+ b.onclick=()=>{try{window.HMFavorites.toggle(id,model);refreshFavorite();f.textContent='';}catch{f.textContent='Не удалось сохранить выбор.';}};
+ window.addEventListener('hm:favorites-changed',refreshFavorite);
+ window.addEventListener('storage',event=>{if(event.key==='hm-favorites-models-v1'||event.key===null)refreshFavorite();});
+ window.addEventListener('pageshow',refreshFavorite);
+ refreshFavorite();
+}
