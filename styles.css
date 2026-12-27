@@ -1483,3 +1483,15 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .footer-newsletter-form input,.footer-newsletter-form button{width:100%;min-height:48px}
  .footer-newsletter-note{grid-column:auto}
 }
+
+
+/* Legal information pages */
+.legal-page{max-width:900px;padding-top:54px;padding-bottom:76px}
+.legal-page h1{font-size:clamp(34px,5vw,48px);line-height:1.12;margin-bottom:22px}
+.legal-page h2{font-size:21px;line-height:1.3;margin:32px 0 12px}
+.legal-page p,.legal-page li{font-size:14px;line-height:1.8;color:#47545a}
+.legal-page ul,.legal-page ol{padding-left:22px}
+.legal-page .legal-status{padding:16px 18px;background:#f1f0eb;border-left:3px solid #78c7df;font-size:13px}
+.legal-operator{margin-top:36px;padding:22px;background:#f7f7f4;border:1px solid #e0e3df}
+.legal-operator h2{margin-top:0}
+@media(max-width:700px){.legal-page{padding-top:32px;padding-bottom:48px}.legal-page h2{font-size:18px;margin-top:25px}.legal-page p,.legal-page li{font-size:13px}.legal-operator{padding:16px}}
