@@ -1132,3 +1132,15 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .header-utility{gap:9px}
  .header-utility a{font-size:9px}
 }
+
+
+/* Remove the decorative underline below account, favorites and cart actions */
+.header-top .nav-actions > a.nav-account[href*="account.html"],
+.header-top .nav-actions > a.nav-favorites,
+.header-top .nav-actions > a.nav-cart,
+.header-top .catalog-nav-actions > a.nav-account[href*="account.html"],
+.header-top .catalog-nav-actions > a.nav-favorites,
+.header-top .catalog-nav-actions > a.nav-cart{
+  border-bottom:0!important;
+  text-decoration:none!important;
+}
