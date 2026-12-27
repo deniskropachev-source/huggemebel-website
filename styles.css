@@ -1630,3 +1630,9 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Social platform icons removed from the footer */
 .footer-platform-icons,.footer-platform-icon{display:none!important}
+
+
+/* Footer now has five top-level columns, including About */
+.footer-rich .footer-columns{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.footer-rich .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.footer-rich .footer-columns{grid-template-columns:1fr}}
