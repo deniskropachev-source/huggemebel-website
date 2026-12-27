@@ -879,3 +879,12 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:600px){
   #product-root #add-to-cart{font-size:15px!important}
 }
+
+
+/* Nord gallery: generated views and upholstery details */
+.gallery-thumbs:has(.gallery-thumb[data-gallery-index]){grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gallery-thumbs .gallery-thumb[data-gallery-index]{position:relative;display:block;width:100%;min-height:0;aspect-ratio:4/3;padding:0;overflow:hidden;border:1px solid #d9dedb;background:#f4f3ef;cursor:pointer}
+.gallery-thumbs .gallery-thumb[data-gallery-index].active{border:2px solid #78c7df}
+.gallery-thumbs .gallery-thumb[data-gallery-index] img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.gallery-thumb-label{position:absolute;left:0;right:0;bottom:0;padding:5px 4px;background:rgba(23,37,43,.76);color:#fff;font-size:11px;line-height:1.2;text-align:center}
+@media(max-width:600px){.gallery-thumbs:has(.gallery-thumb[data-gallery-index]){grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gallery-thumb-label{font-size:10px}}
