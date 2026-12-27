@@ -73,7 +73,8 @@ const addFavoritesShortcut = (container, mobile = false) => {
   else container.appendChild(link);
 };
 addFavoritesShortcut(document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions'));
-addFavoritesShortcut(document.querySelector('.header-bottom .menu'), true);
+// Keep account and favorites only in the utility header, not in the category navigation.
+document.querySelectorAll('.header-bottom .menu > .mobile-account-link, .header-bottom .menu > .mobile-favorites-link').forEach(link => link.remove());
 
 const headerIconSvg = {
   account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg>',
@@ -89,8 +90,6 @@ const decorateHeaderIcon = (link, type) => {
 const headerNav = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
 decorateHeaderIcon(headerNav?.querySelector('a[href*="account.html"]'), 'account');
 decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
-decorateHeaderIcon(document.querySelector('.header-bottom .mobile-account-link'), 'account');
-decorateHeaderIcon(document.querySelector('.header-bottom .mobile-favorites-link'), 'favorites');
 
 
 /* Buyers menu: payment, delivery, and warranty links */
