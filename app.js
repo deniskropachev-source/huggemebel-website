@@ -22,7 +22,7 @@ const catalogueLink = menu && Array.from(menu.querySelectorAll(':scope > a')).fi
 if (catalogueLink) {
   const dropdown = document.createElement('div');
   dropdown.className = 'menu-dropdown';
-  dropdown.innerHTML = \`
+  dropdown.innerHTML = `
     <div class="menu-dropdown-head">
       <a class="menu-dropdown-main" data-menu-href="catalog.html">Каталог</a>
       <button class="menu-sub-toggle" type="button" aria-label="Открыть категории каталога" aria-expanded="false">⌄</button>
@@ -41,7 +41,7 @@ if (catalogueLink) {
         <div class="menu-level menu-level-three"><a data-menu-href="banketki/">Все банкетки</a><a data-menu-href="banketki/01/">Модель 01</a><a data-menu-href="banketki/02/">Модель 02</a><a data-menu-href="banketki/03/">Банкетка для дома</a></div>
       </div>
       <a class="menu-all-link" data-menu-href="catalog.html">Весь каталог ↗</a>
-    </div>\`;
+    </div>`;
   catalogueLink.replaceWith(dropdown);
   dropdown.querySelectorAll('[data-menu-href]').forEach(link => {
     link.setAttribute('href', siteHref(link.dataset.menuHref));
