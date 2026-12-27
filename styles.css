@@ -2130,3 +2130,17 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .product-info .product-purchase-row #favorite-model{width:54px;height:54px;min-height:54px;flex-basis:54px;font-size:28px}
  .product-info .product-action-row>a.product-view-3d{min-height:50px}
 }
+
+
+/* Useful product files follow the specifications and lead into the 3D action. */
+.product-documents.product-documents-inline{padding:26px 0 34px;margin:0;border-top:1px solid #d9dedb}
+.product-documents-inline .container{width:min(calc(100% - 48px),1200px);margin:0 auto}
+.product-documents-inline h2{margin:0 0 14px}
+.product-documents-inline .product-document-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-documents-inline .product-action-row{display:flex;align-items:stretch;width:100%;margin:16px 0 0}
+.product-documents-inline .product-action-row>a.product-view-3d{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:#fff;box-shadow:none}
+@media(max-width:650px){
+ .product-documents.product-documents-inline{padding:20px 0 28px}
+ .product-documents-inline .container{width:min(calc(100% - 32px),1200px)}
+ .product-documents-inline .product-document-list{grid-template-columns:1fr}
+}
