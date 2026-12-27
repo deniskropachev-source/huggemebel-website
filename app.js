@@ -344,7 +344,7 @@ if (form) form.addEventListener('submit', event => {
   const data = new FormData(form);
   const subject = encodeURIComponent('Запрос с сайта HuggeMebel');
   const body = encodeURIComponent('Имя: ' + data.get('name') + '\nКонтакт: ' + data.get('contact') + '\nПроект: ' + data.get('message'));
-  window.location.href = 'mailto:info@huggemebel.ru?subject=' + subject + '&body=' + body;
+  window.location.href = 'mailto:info@huggemebel.com?subject=' + subject + '&body=' + body;
 });
 
 /* Place custom-order navigation and site-styled social icons in the lower menu. */
@@ -358,7 +358,7 @@ const closeLowerNavigationMenu = () => {
   }
 };
 if (lowerNavigationMenu) {
-  const horecaLink = Array.from(lowerNavigationMenu.querySelectorAll(':scope > a')).find(link => link.textContent.trim() === 'HoReCa');
+  const horecaLink = Array.from(lowerNavigationMenu.querySelectorAll(':scope > a')).find(link => /^(?:HoReCa|Для HoReCa)$/.test(link.textContent.trim()));
   if (horecaLink && !lowerNavigationMenu.querySelector(':scope > .menu-custom-order-link')) {
     const orderLink = document.createElement('a');
     orderLink.className = 'menu-custom-order-link';
