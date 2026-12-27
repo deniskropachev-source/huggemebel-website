@@ -61,6 +61,20 @@ export function inspectNordGeometry({width=2000,depth=800,back=0,arm=0,seat=0}={
  if(!checks.supportFootprint)issues.push("Опоры выходят за допустимый контур основания.");
  const interfaces=getNordAttachmentPoints({width,depth,back,arm,seat});const audit=auditNordConnections({width,depth,back,arm,seat});const interfaceCheck=interfaces.valid&&interfaces.points.length===10&&new Set(interfaces.points.map(p=>p.id)).size===10;checks.attachmentInterfaces=interfaceCheck;checks.connectionBounds=audit.valid;if(!interfaceCheck)issues.push("Не удалось сформировать уникальные точки крепления модулей.");issues.push(...audit.issues);return {valid:issues.length===0,issues,checks,interfaces,audit,clearances:{innerWidthMm:Math.round(inner*1000),seatModuleWidthMm:Math.round(seatW*1000),armWidthMm:Math.round(a.width*1000),backHeightMm:Math.round(b.height*1000),fixedProductHeightMm:NORD_BASE.height}};
 }
+export function analyzeNordMeshBounds(root,{minClearanceMm=2}={}) {
+ const meshes=[];root.updateMatrixWorld(true);
+ root.traverse(o=>{if(o.isMesh&&o.geometry){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const box=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);meshes.push({name:o.name||o.userData?.component||"mesh",box});}});
+ const invalid=meshes.filter(m=>![m.box.min.x,m.box.min.y,m.box.min.z,m.box.max.x,m.box.max.y,m.box.max.z].every(Number.isFinite));
+ const overlaps=[];
+ for(let i=0;i<meshes.length;i++)for(let j=i+1;j<meshes.length;j++){
+  const a=meshes[i].box,b=meshes[j].box;
+  const dx=Math.min(a.max.x,b.max.x)-Math.max(a.min.x,b.min.x);
+  const dy=Math.min(a.max.y,b.max.y)-Math.max(a.min.y,b.min.y);
+  const dz=Math.min(a.max.z,b.max.z)-Math.max(a.min.z,b.min.z);
+  if(dx>minClearanceMm/1000&&dy>minClearanceMm/1000&&dz>minClearanceMm/1000)overlaps.push({first:meshes[i].name,second:meshes[j].name,overlapMm:{x:Math.round(dx*1000),y:Math.round(dy*1000),z:Math.round(dz*1000)}});
+ }
+ return {meshCount:meshes.length,finiteBounds:invalid.length===0,invalidBounds:invalid.length,potentialOverlaps:overlaps.length,overlaps:overlaps.slice(0,40),method:"axis-aligned bounding boxes; conservative screening, not exact solid intersection"};
+}
 export function createNordModel({width=2000,depth=800,color='#164b3c',maxAnisotropy=8,back=0,arm=0,seat=0}={}){
 const validation=inspectNordGeometry({width,depth,back,arm,seat});if(!validation.valid)throw new RangeError(validation.issues.join(' '));
 const textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=128;const ctx=textureCanvas.getContext('2d');ctx.fillStyle='#888';ctx.fillRect(0,0,128,128);for(let y=0;y<128;y+=2)for(let x=0;x<128;x+=2){ctx.fillStyle=(x+y)%4?'#999':'#777';ctx.fillRect(x,y,1,2);}const weave=new THREE.CanvasTexture(textureCanvas);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(18,18);weave.anisotropy=Math.min(8,maxAnisotropy);const fabric=new THREE.MeshStandardMaterial({color,roughness:.88,bumpMap:weave,bumpScale:.0012});const seam=new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.72),roughness:1});const wood=new THREE.MeshStandardMaterial({color:0x9b6336,roughness:.55});const metal=new THREE.MeshStandardMaterial({color:0x87939b,metalness:.82,roughness:.3});const darkMetal=new THREE.MeshStandardMaterial({color:0x39434a,metalness:.65,roughness:.4});
@@ -98,7 +112,7 @@ function piping(x,y,z,w,h,r){const shape=new THREE.Shape();shape.moveTo(-w/2+r,-
 piping(0,seatSpec.low?.325:.355,D/2-.007,inner-.04,.11,.025);for(let i=0;i<cushionCount;i++){const x=(i-(cushionCount-1)/2)*(cushionW+.018);piping(x,.603,-.107-deltaD/2,cushionW-.048,.32,.035);}if(backSpec.seams){for(let i=1;i<=backSpec.seams;i++){const x=-inner/2+inner*i/(backSpec.seams+1);mesh(new THREE.BoxGeometry(.003,backSpec.height*.72,.004),seam,x,.14+backSpec.height/2,-D/2+.115);}}
 
 
-return {sofa,fabric,seam,weave,grain,hardware,modules:{back:backSpec.name,arm:armSpec.name,seat:seatSpec.name}};
+const geometryAudit=analyzeNordMeshBounds(sofa);return {sofa,fabric,seam,weave,grain,hardware,geometryAudit,modules:{back:backSpec.name,arm:armSpec.name,seat:seatSpec.name}};
 }
 {width=2000,depth=800,back=0,arm=0,seat=0}={}) {
  const config=validateNordConfig({width,depth,back,arm,seat});
