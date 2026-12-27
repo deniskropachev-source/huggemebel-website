@@ -84,7 +84,7 @@ descriptionTag.content=seoDescription.slice(0,160).replace(/\s+\S*$/,'')+'.';
 const productStructuredData={
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"Product","name":p.title,"description":seoDescription,"sku":p.sku,"image":p.image,"category":p.category,"brand":{"@type":"Brand","name":"HuggeMebel"},"manufacturer":{"@type":"Organization","name":"HuggeMebel","url":"https://deniskropachev-source.github.io/huggemebel-website/"},"offers":{"@type":"Offer","priceCurrency":"RUB","price":p.price}},
+    {"@type":"Product","name":p.title,"description":seoDescription,"sku":p.sku,"image":p.image,"category":p.category,"brand":{"@type":"Brand","name":"HuggeMebel"},"manufacturer":{"@type":"Organization","name":"HuggeMebel","url":"https://deniskropachev-source.github.io/huggemebel-website/"}},
     {"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Главная","item":"https://deniskropachev-source.github.io/huggemebel-website/"},
       {"@type":"ListItem","position":2,"name":p.category,"item":"https://deniskropachev-source.github.io/huggemebel-website/"+routePath(id,null)},
