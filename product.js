@@ -126,7 +126,7 @@ function updateRequest(){syncConfiguratorLink();const drawing=root.querySelector
 swatches.forEach(btn=>btn.addEventListener('click',()=>{selected=fabricOptions.find(f=>f.id===btn.dataset.fabricId)||fabricOptions[0];swatches.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});renderFabric();updateRequest();}));
 function renderFabric(){current.textContent='Выбран цвет: '+selected.tone;}
 renderFabric();
-function syncConfiguration(){const custom=isCustom();root.querySelector(".product-customizer").hidden=!custom;root.querySelector(".fabric-picker").hidden=!custom;updateRequest();}
+function syncConfiguration(){const custom=isCustom();root.querySelector(".product-customizer").hidden=!custom;root.querySelector(".fabric-picker").hidden=false;updateRequest();}
 root.querySelectorAll("[name=configuration]").forEach(el=>el.addEventListener("change",syncConfiguration));
 root.querySelectorAll(".product-dimensions input").forEach(el=>el.addEventListener("input",updateRequest));
 root.querySelectorAll("[data-dimension]").forEach(b=>b.addEventListener("click",()=>{const el=root.querySelector("#custom-"+b.dataset.dimension);if(!el.value){el.focus();return;}el.value=String(Math.max(100,Math.round(Number(el.value)/100)*100+Number(b.dataset.delta)));updateRequest();}));
