@@ -1732,3 +1732,38 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .news-item p{font-size:14px;line-height:1.8;color:#536269;margin:0;max-width:660px}
 .news-item .text-link{font-size:12px;margin-top:17px}
 @media(max-width:650px){.news-page{padding-top:28px;padding-bottom:60px}.news-heading{margin-bottom:30px}.news-item{grid-template-columns:1fr;gap:8px;padding:24px 0}.news-item time{padding-top:0}}
+
+/* Furniture buying guide */
+.furniture-guide{padding-top:40px;padding-bottom:78px}
+.guide-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:#66747a;margin-bottom:30px}
+.guide-breadcrumb a:hover{color:#398da5}
+.guide-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:58px}
+.guide-hero h1{font-size:clamp(35px,5vw,57px);font-weight:600;letter-spacing:-.045em;line-height:1.1;margin:0 0 18px}
+.guide-hero p,.guide-section p,.guide-section li{font-size:14px;color:#536269;line-height:1.8}
+.guide-hero p{max-width:500px;margin:0 0 24px}
+.guide-hero img,.guide-detail img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#e7e7e1}
+.guide-section{padding:32px 0;border-top:1px solid #d9dedb}
+.guide-section h2,.guide-cta h2{font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.025em;font-weight:600;margin:0 0 20px}
+.guide-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide-types a{position:relative;padding:22px 24px 28px;background:#f1f0eb;border:1px solid #d9dedb;transition:background .2s,border-color .2s}
+.guide-types a:hover{border-color:#78c7df;background:#edf2f1}
+.guide-types h3,.guide-info-grid h3{font-size:17px;line-height:1.4;font-weight:650;margin:0 0 8px}
+.guide-types p,.guide-info-grid p{margin:0}
+.guide-types a>span{position:absolute;right:13px;bottom:9px;font-size:18px;color:#398da5}
+.guide-detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+.guide-detail-reverse{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.guide-detail p{margin:0 0 12px}
+.guide-section ul{padding-left:20px;margin:0 0 10px}
+.guide-section li{margin-bottom:7px}
+.guide-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.guide-info-grid>div{border-left:2px solid #78c7df;padding-left:16px}
+.guide-check{display:flex;gap:28px;justify-content:space-between;align-items:flex-start}
+.guide-check-actions{display:grid;gap:12px}
+.guide-section .text-link{font-size:12px;margin-top:12px}
+.guide-cta{background:#17252b;color:#fff;padding:30px 34px;display:flex;gap:28px;justify-content:space-between;align-items:center}
+.guide-cta h2{margin:0 0 10px}
+.guide-cta p{font-size:14px;line-height:1.7;color:#c5d0d2;margin:0;max-width:530px}
+.guide-cta-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+@media(max-width:950px){.guide-hero,.guide-detail,.guide-detail-reverse{gap:25px}.guide-types{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:650px){.furniture-guide{padding-top:28px;padding-bottom:50px}.guide-hero,.guide-detail,.guide-detail-reverse,.guide-info-grid{grid-template-columns:1fr;gap:20px}.guide-hero{margin-bottom:30px}.guide-detail-reverse img{order:2}.guide-section{padding:24px 0}.guide-types{gap:8px}.guide-types a{padding:16px 14px 25px}.guide-types h3{font-size:15px}.guide-types p{font-size:12px}.guide-check{display:block}.guide-check-actions{gap:5px}.guide-cta{padding:22px}.guide-cta-actions{width:100%;flex-direction:column}.guide-cta-actions .button{width:100%}}
+@media(max-width:370px){.guide-types{grid-template-columns:1fr}}
