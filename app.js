@@ -91,6 +91,41 @@ const headerNav = document.querySelector('.header-top .nav-actions, .header-top 
 decorateHeaderIcon(headerNav?.querySelector('a[href*="account.html"]'), 'account');
 decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
 
+/* Live count of distinct saved furniture models on the favorites icon. */
+(() => {
+  const key = 'hm-favorites-models-v1';
+  const categories = new Set(['sofa-straight','sofa-corner','armchair','pouf','modular','banquette']);
+  const readCount = () => {
+    try {
+      const items = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!Array.isArray(items)) return 0;
+      return new Set(items.filter(item => item && categories.has(item.id) && ['1','2','3'].includes(String(item.model))).map(item => item.id + ':' + String(item.model))).size;
+    } catch { return 0; }
+  };
+  const update = () => {
+    const count = readCount();
+    document.querySelectorAll('.nav-favorites').forEach(link => {
+      const icon = link.querySelector('.header-action-icon');
+      if (!icon) return;
+      let badge = icon.querySelector('.favorites-count');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'favorites-count';
+        badge.setAttribute('aria-hidden','true');
+        icon.append(badge);
+      }
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+      link.setAttribute('aria-label', count ? 'Избранное, сохранено моделей: ' + count : 'Избранное');
+    });
+  };
+  window.addEventListener('hm:favorites-changed', update);
+  window.addEventListener('storage', event => { if (event.key === key || event.key === null) update(); });
+  window.addEventListener('pageshow', update);
+  update();
+})();
+
+
 
 /* Buyers menu: shared links on the utility row and other headers. */
 const buyersLink = Array.from(document.querySelectorAll('.header-utility > a, .header-top .nav-actions > a, .header-top .catalog-nav-actions > a'))

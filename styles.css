@@ -1675,6 +1675,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:650px){.footer-legal .footer-platform-icons{margin-right:0;max-width:100%}}
 
 /* Live basket quantity on the existing cart icon. */
-.nav-cart .header-action-icon{position:relative}
-.nav-cart .cart-count{position:absolute;top:-5px;right:-9px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:999px;background:var(--blue);color:var(--ink);display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:10px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;pointer-events:none;border:1px solid var(--paper)}
-.nav-cart .cart-count[hidden]{display:none}
+.nav-cart .header-action-icon,.nav-favorites .header-action-icon{position:relative}
+.nav-cart .cart-count,.nav-favorites .favorites-count{position:absolute;top:-5px;right:-9px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:999px;background:var(--blue);color:var(--ink);display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:10px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;pointer-events:none;border:1px solid var(--paper)}
+.nav-cart .cart-count[hidden],.nav-favorites .favorites-count[hidden]{display:none}

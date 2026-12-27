@@ -71,6 +71,7 @@
     try{
      const current=read().filter((item,i)=>!(item.id===x.id&&String(item.model)===String(x.model)));
      localStorage.setItem(key,JSON.stringify(current));
+     window.dispatchEvent(new Event('hm:favorites-changed'));
      render();
     }catch{card.querySelector('[role=status]').textContent='Не удалось обновить список.'}
    });
