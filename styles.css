@@ -781,3 +781,7 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 /* Desktop configurator stays in the utility row; mobile keeps its menu copy. */
 @media(min-width:801px){.header-bottom .menu>.nav-config-mobile{display:none!important}}
+
+
+/* Stretch the desktop navigation row across the same header width. */
+@media(min-width:801px){.header-bottom .menu{width:100%;justify-content:space-between}}
