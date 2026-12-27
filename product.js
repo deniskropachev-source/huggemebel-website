@@ -61,13 +61,13 @@ const galleryOpen=root.querySelector(".gallery-open");
 if(galleryOpen){
  const items=nordGallery||[{src:p.image,label:"Основное фото",alt:p.title}];
  const dialog=document.createElement("dialog");dialog.className="product-lightbox";
- dialog.innerHTML=`<button type="button" class="gallery-close" aria-label="Закрыть">×</button><img alt=""><p></p>`;
+ dialog.innerHTML=`<button type="button" class="gallery-close" aria-label="Закрыть">×</button><img alt="">`;
  root.appendChild(dialog);
- const mainImage=galleryOpen.querySelector("img"),dialogImage=dialog.querySelector("img"),dialogCaption=dialog.querySelector("p");
+ const mainImage=galleryOpen.querySelector("img"),dialogImage=dialog.querySelector("img");
  const thumbs=[...root.querySelectorAll(".gallery-thumb")];let activeIndex=0;
  function selectImage(index,open=false){
   activeIndex=Math.max(0,Math.min(index,items.length-1));const item=items[activeIndex];
-  mainImage.src=item.src;mainImage.alt=item.alt;dialogImage.src=item.src;dialogImage.alt=item.alt;dialogCaption.textContent=item.label;
+  mainImage.src=item.src;mainImage.alt=item.alt;dialogImage.src=item.src;dialogImage.alt=item.alt;
   thumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
   if(open&&!dialog.open)dialog.showModal();
  }
