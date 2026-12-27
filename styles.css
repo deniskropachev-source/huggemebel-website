@@ -2144,3 +2144,31 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .product-documents-inline .container{width:min(calc(100% - 32px),1200px)}
  .product-documents-inline .product-document-list{grid-template-columns:1fr}
 }
+
+
+/* Header favorites shortcut: a standalone brand-blue heart beside the cart. */
+.header .header-top .nav-actions>a.nav-favorites,
+.header .header-top .catalog-nav-actions>a.nav-favorites{
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+ gap:0!important;margin:0;padding:0!important;border:0!important;text-decoration:none!important;
+ color:var(--blue)!important;font-size:0!important;line-height:0!important;white-space:nowrap
+}
+.header .header-top .nav-actions>a.nav-favorites .header-action-icon,
+.header .header-top .catalog-nav-actions>a.nav-favorites .header-action-icon{
+ display:inline-flex!important;flex:0 0 28px!important;width:28px!important;height:28px!important;margin:0!important
+}
+.header .header-top .nav-actions>a.nav-favorites .header-action-icon svg,
+.header .header-top .catalog-nav-actions>a.nav-favorites .header-action-icon svg{
+ width:28px!important;height:28px!important;fill:none!important;stroke:var(--blue)!important;stroke-width:1.7
+}
+.header .header-top .nav-actions>a.nav-favorites:focus-visible,
+.header .header-top .catalog-nav-actions>a.nav-favorites:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* Product slider: show each complete photograph inside a true 4:3 thumbnail. */
+#product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb[data-gallery-index]{
+ height:auto;aspect-ratio:4/3;flex:0 0 auto;background:#f4f3ef
+}
+#product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb[data-gallery-index] img{
+ display:block;width:100%;height:100%;object-fit:contain!important;background:#f4f3ef
+}
