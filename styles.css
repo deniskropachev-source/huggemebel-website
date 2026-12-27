@@ -1628,8 +1628,7 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 }
 
 
-/* Social platform icons removed from the footer */
-.footer-platform-icons,.footer-platform-icon{display:none!important}
+/* Social platform icons are visible in the bottom footer row. */
 
 
 /* Footer: six top-level columns, with Partners on the right */
@@ -1652,3 +1651,8 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 }
 .footer-contact-link .footer-contact-icon{flex:0 0 15px;width:15px;height:15px;margin-top:3px}
 .footer-contact-link span{min-width:0;overflow-wrap:anywhere}
+
+/* Standalone social icon row below legal links, without the former navigation strip. */
+.footer-rich .footer-platform-bottom{display:flex;justify-content:flex-end;padding-bottom:24px}
+.footer-platform-bottom .footer-platform-icons{flex-wrap:wrap;max-width:100%}
+@media(max-width:650px){.footer-rich .footer-platform-bottom{justify-content:flex-start;padding-bottom:22px}}
