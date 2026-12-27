@@ -13,6 +13,19 @@ if (toggle && menu) {
   }));
 }
 
+
+/* Keep the 3D configurator at the right edge of the desktop header. */
+const desktopHeaderActions = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
+if (desktopHeaderActions && !Array.from(desktopHeaderActions.children).some(child => child.classList.contains('nav-config-cta'))) {
+  const configuratorLink = document.createElement('a');
+  configuratorLink.className = 'nav-config-cta';
+  configuratorLink.href = 'https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&step=4';
+  configuratorLink.target = '_blank';
+  configuratorLink.rel = 'noopener';
+  configuratorLink.textContent = '3D-конфигуратор';
+  desktopHeaderActions.appendChild(configuratorLink);
+}
+
 /* Three-level catalogue navigation: Каталог → группа → категория */
 const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
 const siteBase = new URL(siteBasePath, window.location.origin);
