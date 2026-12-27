@@ -16,7 +16,28 @@ if (toggle && menu) {
 
 /* Keep the 3D configurator at the right edge of the desktop header. */
 const desktopHeaderActions = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
-if (desktopHeaderActions && !Array.from(desktopHeaderActions.children).some(child => child.classList.contains('nav-config-cta'))) {
+const isProductCardPage = Boolean(document.querySelector('#product-root'));
+if (isProductCardPage) {
+  desktopHeaderActions?.querySelectorAll(':scope > .nav-config-cta').forEach(link => link.remove());
+  const headerTop = document.querySelector('.header-top');
+  if (headerTop && !headerTop.querySelector('.site-search')) {
+    const searchForm = document.createElement('form');
+    searchForm.className = 'site-search';
+    searchForm.action = siteHref('catalog.html');
+    searchForm.method = 'get';
+    searchForm.setAttribute('role', 'search');
+    searchForm.innerHTML = '<label class="sr-only" for="product-site-search-input">Поиск по сайту</label><input id="product-site-search-input" type="search" list="product-furniture-search-suggestions" name="q" placeholder="Поиск мебели…" aria-label="Поиск по каталогу"><button type="submit" aria-label="Найти"><span aria-hidden="true">⌕</span></button>';
+    const suggestions = document.createElement('datalist');
+    suggestions.id = 'product-furniture-search-suggestions';
+    ['Диваны', 'Прямые диваны', 'Угловые диваны', 'Модульные диваны', 'Кресла', 'Банкетки', 'Пуфы', 'Мебель на заказ', 'Мебель для отелей', 'Мебель для ресторанов'].forEach(value => {
+      const option = document.createElement('option');
+      option.value = value;
+      suggestions.appendChild(option);
+    });
+    headerTop.insertBefore(searchForm, desktopHeaderActions || null);
+    headerTop.appendChild(suggestions);
+  }
+} else if (desktopHeaderActions && !Array.from(desktopHeaderActions.children).some(child => child.classList.contains('nav-config-cta'))) {
   const configuratorLink = document.createElement('a');
   configuratorLink.className = 'nav-config-cta';
   configuratorLink.href = 'https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&step=4';
