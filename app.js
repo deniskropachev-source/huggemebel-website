@@ -177,7 +177,7 @@ if (menu) {
     icon.className = 'menu-promo-icon';
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = '%';
-    saleMenuLink.replaceChildren(icon, document.createTextNode('Акции'));
+    saleMenuLink.replaceChildren(document.createTextNode('Акции'), icon);
     const mobileAccount = menu.querySelector(':scope > .mobile-account-link');
     menu.insertBefore(saleMenuLink, mobileAccount || null);
   }
