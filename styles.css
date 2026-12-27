@@ -837,3 +837,14 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .related-products{padding-top:36px}
 .related-products h2{margin-top:0}
 @media(max-width:800px){.related-products{padding-top:28px}}
+
+
+/* Force the three product actions to share one desktop row in the narrow info column. */
+.product-info .product-action-row{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;gap:8px;width:100%}
+.product-info .product-action-row>a.product-view-3d,
+.product-info .product-action-row>button.compare-toggle{display:inline-flex!important;flex:1 1 0!important;width:auto!important;min-width:0;padding:0 8px;margin:0;font-size:10px;line-height:1.2;white-space:nowrap;justify-content:center;text-align:center}
+@media(max-width:600px){
+  .product-info .product-action-row{flex-wrap:wrap!important}
+  .product-info .product-action-row>a.product-view-3d,
+  .product-info .product-action-row>button.compare-toggle{flex:1 1 auto!important}
+}
