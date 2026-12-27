@@ -142,7 +142,7 @@ if (buyersLink) {
     trigger.innerHTML = 'Покупателям <span aria-hidden="true">⌄</span>';
     const panel = document.createElement('div');
     panel.className = 'buyers-menu-panel';
-    panel.innerHTML = '<a href="' + siteHref('delivery.html') + '">Доставка и оплата</a><span class="buyers-menu-placeholder" aria-disabled="true">Отзывы</span><a href="' + siteHref('materials.html') + '">Материалы и обивки</a><a href="' + siteHref('service.html#warranty') + '">Гарантия</a>';
+    panel.innerHTML = '<a href="' + siteHref('delivery.html') + '">Доставка и оплата</a><a href="' + siteHref('reviews.html') + '">Отзывы</a><a href="' + siteHref('materials.html') + '">Материалы и обивки</a><a href="' + siteHref('service.html#warranty') + '">Гарантия</a>';
     panel.id = 'buyers-panel-' + className;
     trigger.setAttribute('aria-controls', panel.id);
     wrapper.append(trigger, panel);
