@@ -31,7 +31,7 @@
     root.replaceChildren();
     if(!models.length){
       const empty=make('div','compare-empty');
-      empty.append(make('h2','','Нет моделей для сравнения'),make('p','','Откройте карточку товара и нажмите «Добавить к сравнению». Можно выбрать до трёх моделей.'));
+      empty.append(make('h2','','Нет моделей для сравнения'),make('p','','В списке пока нет товаров.'));
       const link=make('a','button button-dark','Перейти в каталог');link.href='catalog.html';
       empty.append(link);root.append(empty);
       return;
