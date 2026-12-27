@@ -1192,3 +1192,40 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .header-top>.site-search input{font-size:14px!important}
  .header-top>.nav-actions,.header-top>.catalog-nav-actions{display:none!important}
 }
+
+
+/* Catalog mobile layout: readable category cards and touch-friendly filters */
+@media(max-width:700px){
+ .catalog-hero{padding:48px 0 28px}
+ .catalog-hero h1{font-size:clamp(36px,10vw,48px);margin:18px 0 14px}
+ .catalog-hero>div>p:not(.eyebrow){font-size:13px;line-height:1.75}
+ .catalog-breadcrumb{margin-top:22px}
+ .catalog-page.section{padding:38px 0 64px}
+ .catalog-tools{display:block;margin-bottom:18px}
+ .catalog-filters{
+  display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;
+  padding:2px 2px 12px;margin:0 -2px 8px;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin
+ }
+ .catalog-filters .filter-chip{flex:0 0 auto;white-space:nowrap;min-height:42px;padding:10px 14px;scroll-snap-align:start;font-size:12px}
+ .catalog-result-count{font-size:12px;margin:10px 0 16px}
+ .catalog-results{grid-template-columns:1fr;gap:16px}
+ .catalog-tile{display:flex;flex-direction:column;min-height:0;position:relative}
+ .catalog-tile-image{display:block;width:100%;height:auto;aspect-ratio:16/10;overflow:hidden}
+ .catalog-tile-image img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+ .catalog-tile-body{padding:20px 18px 18px!important}
+ .catalog-tile-kicker{font-size:9px!important}
+ .catalog-tile h2{font-size:22px;margin:12px 0 8px}
+ .catalog-tile p{font-size:13px;line-height:1.7;margin-bottom:18px}
+ .catalog-tile-footer{width:100%;margin-top:auto}
+ .catalog-tile-footer a,.catalog-model-link{font-size:12px}
+ .catalog-favorite{top:12px;right:12px}
+ .catalog-custom{margin-top:42px;padding:28px 22px;gap:18px}
+ .catalog-custom h2{font-size:30px}
+}
+@media(max-width:380px){
+ .catalog-tile-image{aspect-ratio:4/3}
+ .catalog-tile-body{padding:17px 15px!important}
+ .catalog-tile h2{font-size:20px}
+ .catalog-custom{padding:24px 18px}
+}
