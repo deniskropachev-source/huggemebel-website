@@ -1355,3 +1355,42 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .order-row{grid-template-columns:34px minmax(0,1fr)}
  .workflow-head{align-items:flex-start;gap:10px;flex-direction:column}
 }
+
+
+/* Footer refinement: dedicated lower navigation and platform row */
+.footer-rich{padding-top:50px}
+.footer-columns{grid-template-columns:1.05fr 1.2fr .9fr 1.25fr;gap:clamp(24px,4vw,70px);padding-bottom:42px}
+.footer-column{gap:12px}
+.footer-column h2{font-size:15px}
+.footer-column h3{margin-top:12px}
+.footer-column a{font-size:13px}
+.footer-bottom-menu{border-top:1px solid #17252b20;border-bottom:1px solid #17252b20}
+.footer-bottom-menu-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:68px}
+.footer-section-links{display:flex;align-items:center;gap:clamp(22px,4vw,54px);flex-wrap:wrap}
+.footer-section-links a{font-size:13px;font-weight:700;color:#17252b;white-space:nowrap;transition:color .2s}
+.footer-section-links a:hover{color:#398da5}
+.footer-platform-icons{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.footer-platform-icon{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:#17252b;border:1px solid #78c7df70}
+.footer-platform-icon svg{width:20px;height:20px}
+.footer-legal{grid-template-columns:1fr 2.2fr auto;gap:24px;padding:22px 0 26px;border-top:0}
+.footer-policy{justify-content:center;gap:10px 22px}
+.footer-copyright{white-space:nowrap}
+@media(max-width:900px){
+ .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+ .footer-legal{grid-template-columns:1fr 1fr}
+ .footer-policy{justify-content:flex-start}
+}
+@media(max-width:650px){
+ .footer-rich{padding-top:34px}
+ .footer-columns{grid-template-columns:1fr 1fr;gap:26px 18px;padding-bottom:30px}
+ .footer-column h2{font-size:13px}
+ .footer-column a,.footer-column p{font-size:12px}
+ .footer-bottom-menu-inner{align-items:flex-start;flex-direction:column;gap:18px;padding-top:18px;padding-bottom:18px}
+ .footer-section-links{width:100%;gap:14px 22px}
+ .footer-section-links a{font-size:12px}
+ .footer-platform-icons{justify-content:flex-start}
+ .footer-legal{grid-template-columns:1fr;gap:14px;padding:18px 58px 24px 0}
+ .footer-policy{gap:9px 15px}
+ .footer-policy a{font-size:11px}
+ .footer-to-top{right:0;bottom:20px;width:42px;height:42px}
+}
