@@ -1229,3 +1229,66 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .catalog-tile h2{font-size:20px}
  .catalog-custom{padding:24px 18px}
 }
+
+
+/* Nord product page: mobile-first gallery, dimensions and purchase controls */
+@media(max-width:700px){
+ .product-compact-hero{padding:12px 0 4px}
+ .product-compact-hero .catalog-breadcrumb{font-size:11px;gap:8px}
+ .product-detail{padding:8px 0 36px}
+ .product-layout{display:flex;flex-direction:column;gap:22px}
+ .product-visual,.product-info{width:100%;min-width:0}
+ .product-main-image{width:100%;background:#fff;overflow:hidden}
+ .product-main-image img,.product-main-image .gallery-open{width:100%;aspect-ratio:4/3;object-fit:cover}
+ .gallery-zoom{right:10px;bottom:10px;width:38px;height:38px}
+ .gallery-thumbs{
+  display:flex;flex-flow:row nowrap;gap:9px;overflow-x:auto;overflow-y:hidden;
+  margin:10px -16px 0;padding:0 16px 8px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin
+ }
+ .gallery-thumb{display:block;flex:0 0 34%;min-width:112px;max-width:180px;aspect-ratio:4/3;scroll-snap-align:start}
+ .gallery-pending{flex:0 0 34%;min-width:112px;max-width:180px}
+ .product-description-under-photos{margin-top:14px;padding-top:16px}
+ .product-description-under-photos h2{font-size:23px}
+ .product-description-under-photos p,.product-description-under-photos li{font-size:13px;line-height:1.65}
+ .product-info{padding:0}
+ .product-info h1{font-size:clamp(27px,7vw,34px);line-height:1.12;margin:10px 0 14px}
+ .product-category-subtitle{font-size:.52em}
+ .product-price-note{margin:14px 0;padding:16px}
+ .product-price-note b.standard-model-price{font-size:28px}
+ .product-size-summary{gap:7px;margin:12px 0 18px}
+ .product-size-summary span{font-size:14px}
+ .product-size-summary b{font-size:15px}
+ .product-customizer{padding:16px 14px;margin:18px 0;background:#fff;border:1px solid #d9dedb}
+ .product-customizer h3{font-size:17px;margin:0 0 8px}
+ .product-customizer>p,.fabric-picker-help{font-size:12px;line-height:1.6}
+ .product-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .dimension-stepper{grid-template-columns:42px minmax(0,1fr) 42px;gap:5px}
+ .dimension-stepper button{min-height:44px;font-size:22px}
+ .dimension-stepper input{min-height:44px;font-size:16px}
+ .dimension-fixed{grid-column:1/-1}
+ .fabric-picker{margin-top:20px}
+ .fabric-picker-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .fabric-picker-heading h3{font-size:17px}
+ .fabric-filters{grid-template-columns:1fr 1fr;gap:8px}
+ .fabric-filters select{min-height:42px;font-size:14px}
+ .fabric-swatches{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;padding:4px 0 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ .fabric-swatch{flex:0 0 112px;scroll-snap-align:start}
+ .product-info .product-action-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex-flow:initial!important}
+ .product-info .product-action-row>a.product-view-3d,
+ .product-info .product-action-row>button.compare-toggle{width:100%;min-width:0;min-height:48px;padding:8px 7px;font-size:12px!important;white-space:normal;text-align:center;line-height:1.25}
+ #product-root #add-to-cart{width:100%;min-height:54px;font-size:16px!important;margin-top:12px}
+ .product-documents-inline{margin-top:20px;padding-top:18px}
+ .product-documents-inline h2{font-size:25px}
+ .product-specs{padding:24px 0}
+ .product-specs h2{font-size:24px}
+ .model-spec-grid{grid-template-columns:minmax(0,1fr)}
+ .product-bottom{padding:36px 0}
+}
+@media(max-width:380px){
+ .gallery-thumb{flex-basis:42%;min-width:104px}
+ .product-info .product-action-row{grid-template-columns:1fr}
+ .product-dimensions{grid-template-columns:1fr}
+ .product-info h1{font-size:27px}
+ .fabric-picker-heading{align-items:flex-start;flex-direction:column;gap:5px}
+}
