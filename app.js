@@ -53,6 +53,28 @@ if (isProductCardPage) {
 }
 
 
+/* Favorites shortcut in the main header, immediately after the account link and before the cart when present. */
+const addFavoritesShortcut = (container, mobile = false) => {
+  if (!container || container.querySelector('.nav-favorites, .mobile-favorites-link')) return;
+  const link = document.createElement('a');
+  link.className = mobile ? 'mobile-favorites-link' : 'nav-account nav-favorites';
+  link.href = siteHref('favorites.html');
+  link.textContent = '♡ Избранное';
+  const cartLink = Array.from(container.querySelectorAll('a')).find(a =>
+    /корзин|cart/i.test((a.textContent || '') + ' ' + a.getAttribute('href'))
+  );
+  const accountLink = Array.from(container.querySelectorAll('a')).find(a =>
+    a.getAttribute('href')?.includes('account.html') || a.textContent.trim() === 'Кабинет'
+  );
+  const configurator = container.querySelector('.nav-config-cta');
+  if (cartLink) container.insertBefore(link, cartLink);
+  else if (accountLink?.parentElement === container) accountLink.after(link);
+  else if (configurator) container.insertBefore(link, configurator);
+  else container.appendChild(link);
+};
+addFavoritesShortcut(document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions'));
+addFavoritesShortcut(document.querySelector('.header-bottom .menu'), true);
+
 /* Buyers menu: payment, delivery, and warranty links */
 const buyersLink = Array.from(document.querySelectorAll('.header-top .nav-actions a, .header-top .catalog-nav-actions a'))
   .find(link => link.textContent.trim() === 'Покупателям');
