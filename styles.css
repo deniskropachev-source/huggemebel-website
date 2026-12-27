@@ -729,7 +729,7 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 /* Buyers dropdown */
 .buyers-menu{position:relative;display:inline-flex;align-items:center}
 .buyers-menu-toggle{appearance:none;background:transparent;color:inherit;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font:inherit;white-space:nowrap}
-.buyers-menu-toggle>span{font-size:12px;line-height:1}
+.buyers-menu-toggle>span{font-size:9px;line-height:1;transform:translateY(-1px)}
 .buyers-menu-panel{display:none;position:absolute;top:100%;left:0;min-width:160px;padding:7px 0;background:var(--paper);color:var(--ink);box-shadow:0 14px 30px #17252b24;z-index:70}
 .buyers-menu.is-open>.buyers-menu-panel{display:block}
 .buyers-menu-panel a{display:block;padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap}
