@@ -1156,3 +1156,9 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   border-bottom:0!important;
   text-decoration:none!important;
 }
+
+
+/* Utility row: audience links on the left, phone number on the right */
+.header-utility{justify-content:flex-start!important}
+.header-utility .nav-phone{order:10;margin-left:auto!important;margin-right:0!important}
+.header-utility>a:not(.nav-phone){order:1}
