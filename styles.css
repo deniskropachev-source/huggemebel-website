@@ -764,3 +764,8 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 /* Keep contacts in the header utility row on desktop and in the mobile menu */
 .menu-contact-link{display:none}
 @media(max-width:800px){.menu-contact-link{display:block}}
+
+
+/* Match the top Contacts link to the lower menu's Divany size. */
+@media(min-width:1101px){.header-top .nav-actions > .nav-account[href$="#contacts"],.header-top .catalog-nav-actions > .nav-account[href$="#contacts"]{font-size:16px}}
+@media(min-width:801px) and (max-width:1100px){.header-top .nav-actions > .nav-account[href$="#contacts"],.header-top .catalog-nav-actions > .nav-account[href$="#contacts"]{font-size:14px}}
