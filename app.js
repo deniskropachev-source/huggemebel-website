@@ -261,18 +261,19 @@ if (lowerNavigationMenu) {
     orderLink.addEventListener('click', closeLowerNavigationMenu);
     horecaLink.insertAdjacentElement('afterend', orderLink);
   }
-  if (!lowerNavigationMenu.querySelector('.menu-social-icons')) {
-    const socialIcons = document.createElement('div');
-    socialIcons.className = 'menu-social-icons';
-    socialIcons.setAttribute('role', 'group');
-    socialIcons.setAttribute('aria-label', 'Мессенджеры и видеоканалы');
-    socialIcons.innerHTML = `
-      <span class="menu-social-icon" role="img" aria-label="MAX" title="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M4 18V7h2.5l5.5 6.2L17.5 7H20v11h-2.8v-6.3L12 17.2l-5.2-5.5V18z"/></svg></span>
-      <span class="menu-social-icon" role="img" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="m2.8 11.2 17.1-6.6c.9-.3 1.6.2 1.3 1.3l-2.9 13.5c-.2 1-.8 1.1-1.6.7l-4.5-3.3-2.2 2.2c-.2.2-.4.4-.8.4l.3-4.7 8.5-7.7c.4-.4-.1-.6-.6-.3L6.6 14.6l-4.5-1.4c-1-.3-1-1 .7-1.7Z"/></svg></span>
-      <span class="menu-social-icon" role="img" aria-label="RuTube" title="RuTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M4 19V5h8.2c4.1 0 6.3 1.8 6.3 5 0 2.2-1.1 3.7-3.2 4.4l4 4.6h-4.2l-3.6-4.2H7.5V19Zm3.5-7.2h4.4c2 0 3-.6 3-1.8s-1-1.8-3-1.8H7.5Z"/><path fill="#78c7df" d="m19 7 4 3.5-4 3.5z"/></svg></span>
-      <span class="menu-social-icon" role="img" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M21.4 7.1a2.7 2.7 0 0 0-1.9-1.9C17.8 4.8 12 4.8 12 4.8s-5.8 0-7.5.4a2.7 2.7 0 0 0-1.9 1.9C2.2 8.8 2.2 12 2.2 12s0 3.2.4 4.9a2.7 2.7 0 0 0 1.9 1.9c1.7.4 7.5.4 7.5.4s5.8 0 7.5-.4a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.9.4-4.9s0-3.2-.4-4.9ZM10 15.6V8.4l6.2 3.6z"/></svg></span>
-      <span class="menu-social-icon" role="img" aria-label="VK" title="VK"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M3.3 7h3.3c.2 3.5 1.5 5.2 2.7 5.5V7h3.1v3.1c1.2-.1 2.3-1.6 2.7-3.1h3.2c-.3 1.9-1.6 3.5-2.7 4.3 1.1.6 2.6 2 3.3 4.7h-3.5c-.5-1.6-1.7-2.8-3-2.9V16h-.4C8 16 5 13 3.3 7Z"/></svg></span>
+}
+const footerLegal = document.querySelector('#site-footer .footer-legal');
+if (footerLegal && !footerLegal.querySelector('.footer-platform-icons')) {
+  const socialIcons = document.createElement('div');
+  socialIcons.className = 'footer-platform-icons';
+  socialIcons.setAttribute('role', 'group');
+  socialIcons.setAttribute('aria-label', 'Мессенджеры и видеоканалы');
+  socialIcons.innerHTML = `
+      <span class="footer-platform-icon" role="img" aria-label="MAX" title="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M4 18V7h2.5l5.5 6.2L17.5 7H20v11h-2.8v-6.3L12 17.2l-5.2-5.5V18z"/></svg></span>
+      <span class="footer-platform-icon" role="img" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="m2.8 11.2 17.1-6.6c.9-.3 1.6.2 1.3 1.3l-2.9 13.5c-.2 1-.8 1.1-1.6.7l-4.5-3.3-2.2 2.2c-.2.2-.4.4-.8.4l.3-4.7 8.5-7.7c.4-.4-.1-.6-.6-.3L6.6 14.6l-4.5-1.4c-1-.3-1-1 .7-1.7Z"/></svg></span>
+      <span class="footer-platform-icon" role="img" aria-label="RuTube" title="RuTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M4 19V5h8.2c4.1 0 6.3 1.8 6.3 5 0 2.2-1.1 3.7-3.2 4.4l4 4.6h-4.2l-3.6-4.2H7.5V19Zm3.5-7.2h4.4c2 0 3-.6 3-1.8s-1-1.8-3-1.8H7.5Z"/><path fill="#78c7df" d="m19 7 4 3.5-4 3.5z"/></svg></span>
+      <span class="footer-platform-icon" role="img" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M21.4 7.1a2.7 2.7 0 0 0-1.9-1.9C17.8 4.8 12 4.8 12 4.8s-5.8 0-7.5.4a2.7 2.7 0 0 0-1.9 1.9C2.2 8.8 2.2 12 2.2 12s0 3.2.4 4.9a2.7 2.7 0 0 0 1.9 1.9c1.7.4 7.5.4 7.5.4s5.8 0 7.5-.4a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.9.4-4.9s0-3.2-.4-4.9ZM10 15.6V8.4l6.2 3.6z"/></svg></span>
+      <span class="footer-platform-icon" role="img" aria-label="VK" title="VK"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M3.3 7h3.3c.2 3.5 1.5 5.2 2.7 5.5V7h3.1v3.1c1.2-.1 2.3-1.6 2.7-3.1h3.2c-.3 1.9-1.6 3.5-2.7 4.3 1.1.6 2.6 2 3.3 4.7h-3.5c-.5-1.6-1.7-2.8-3-2.9V16h-.4C8 16 5 13 3.3 7Z"/></svg></span>
     `;
-    lowerNavigationMenu.appendChild(socialIcons);
-  }
+  footerLegal.appendChild(socialIcons);
 }

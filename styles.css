@@ -772,10 +772,8 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(max-width:800px){.header-bottom .menu-dropdown-main{font-size:16px}}
 
 
-/* Social and video icons in the lower navigation, using HuggeMebel colors. */
-.menu-social-icons{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex:none}
-.menu-social-icon{display:inline-grid;place-items:center;width:24px;height:24px;flex:0 0 24px;background:var(--ink);border:1px solid #78c7df66;border-radius:6px;line-height:0;cursor:default}
-.menu-social-icon svg{display:block;width:17px;height:17px}
-.menu-custom-order-link{white-space:nowrap}
-@media(min-width:801px) and (max-width:1100px){.menu-social-icons{gap:7px}}
-@media(max-width:800px){.menu-social-icons{align-self:flex-end;justify-content:flex-end;width:100%;gap:10px;margin:5px 0 0}.menu-social-icon{width:28px;height:28px;flex-basis:28px}.menu-social-icon svg{width:19px;height:19px}}
+/* Social and video icons in the site footer, using HuggeMebel colors. */
+.footer-platform-icons{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;grid-column:1/-1;justify-self:end}
+.footer-platform-icon{display:inline-grid;place-items:center;width:24px;height:24px;flex:0 0 24px;background:var(--ink);border:1px solid #78c7df66;border-radius:6px;line-height:0;cursor:default}
+.footer-platform-icon svg{display:block;width:17px;height:17px}
+@media(max-width:650px){.footer-platform-icons{justify-self:start;justify-content:flex-start;gap:10px}.footer-platform-icon{width:28px;height:28px;flex-basis:28px}.footer-platform-icon svg{width:19px;height:19px}}
