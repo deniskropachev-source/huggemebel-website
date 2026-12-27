@@ -91,6 +91,43 @@ if (menu) menu.querySelectorAll('a').forEach(link => {
   const label = link.textContent.trim().replace(/\s+/g, ' ');
   if (label === 'Для дома' || label === 'HoReCa' || label === 'Для HoReCa') link.setAttribute('href', siteHref('catalog.html'));
 });
+
+/* Main menu shortcuts and right-aligned promotions link */
+if (menu) {
+  const saleMenuLink = Array.from(menu.querySelectorAll(':scope > a')).find(link => link.textContent.trim() === 'Акции');
+  const audienceStart = Array.from(menu.querySelectorAll(':scope > a')).find(link => /^(?:Для дома|HoReCa|Для HoReCa)$/.test(link.textContent.trim()));
+  const categoryShortcuts = [
+    { label: 'Диваны', href: 'catalog.html?q=диваны' },
+    { label: 'Кресла', href: 'kresla/' },
+    { label: 'Пуфы', href: 'pufy/' },
+    { label: 'Банкетки', href: 'banketki/' }
+  ];
+  categoryShortcuts.forEach(item => {
+    const link = document.createElement('a');
+    link.className = 'menu-category-link';
+    link.href = siteHref(item.href);
+    link.textContent = item.label;
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+      }
+    });
+    menu.insertBefore(link, audienceStart || saleMenuLink || null);
+  });
+  if (saleMenuLink) {
+    saleMenuLink.classList.add('menu-promo-link');
+    saleMenuLink.href = siteHref('catalog.html');
+    const icon = document.createElement('span');
+    icon.className = 'menu-promo-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '%';
+    saleMenuLink.replaceChildren(icon, document.createTextNode('Акции'));
+    const mobileAccount = menu.querySelector(':scope > .mobile-account-link');
+    menu.insertBefore(saleMenuLink, mobileAccount || null);
+  }
+}
 // Keyboard accessibility for the responsive navigation.
 if (toggle && menu) {
   document.addEventListener('keydown', event => {
