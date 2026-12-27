@@ -181,6 +181,30 @@ if (menu) {
     const mobileAccount = menu.querySelector(':scope > .mobile-account-link');
     menu.insertBefore(saleMenuLink, mobileAccount || null);
   }
+
+  // Put contacts and the existing configurator action in the lower navigation row.
+  const topConfigurator = document.querySelector('.header-top .nav-actions > .nav-config-cta, .header-top .catalog-nav-actions > .nav-config-cta');
+  const oldMobileConfigurator = menu.querySelector(':scope > .nav-config-mobile');
+  if (oldMobileConfigurator) oldMobileConfigurator.remove();
+  const contactsLink = document.createElement('a');
+  contactsLink.className = 'menu-contact-link';
+  contactsLink.href = siteHref('index.html#contacts');
+  contactsLink.textContent = 'Контакты';
+  const closeNavigationMenu = () => {
+    menu.classList.remove('open');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }
+  };
+  contactsLink.addEventListener('click', closeNavigationMenu);
+  const accountPosition = menu.querySelector(':scope > .mobile-account-link');
+  menu.insertBefore(contactsLink, accountPosition || null);
+  if (topConfigurator) {
+    topConfigurator.classList.add('nav-config-mobile');
+    topConfigurator.addEventListener('click', closeNavigationMenu);
+    menu.insertBefore(topConfigurator, accountPosition || null);
+  }
 }
 // Keyboard accessibility for the responsive navigation.
 if (toggle && menu) {
