@@ -40,7 +40,8 @@ if (buyersLink) {
     trigger.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
-      setOpen(!wrapper.classList.contains('is-open'));
+      const desktop = window.matchMedia('(min-width: 801px)').matches;
+      setOpen(desktop || !wrapper.classList.contains('is-open'));
     });
     wrapper.addEventListener('pointerenter', () => {
       if (window.matchMedia('(min-width: 801px)').matches) setOpen(true);
