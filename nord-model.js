@@ -63,7 +63,7 @@ export function inspectNordGeometry(width=2000,depth=800,back=0,arm=0,seat=0}={}
 }
 export function createNordModel({width=2000,depth=800,color='#164b3c',maxAnisotropy=8,back=0,arm=0,seat=0}={}){
 const validation=inspectNordGeometry({width,depth,back,arm,seat});if(!validation.valid)throw new RangeError(validation.issues.join(' '));
-const textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=128;const ctx=textureCanvas.getContext('2d');ctx.fillStyle='#888';ctx.fillRect(0,0,128,128);for(let y=0;y<128;y+=2)for(let x=0;x<128;x+=2){ctx.fillStyle=(x+y)%4?'#999':'#777';ctx.fillRect(x,y,1,2);}const weave=new THREE.CanvasTexture(textureCanvas);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(18,18);weave.anisotropy=Math.min(8,maxAnisotropy);const fabric=new THREE.MeshStandardMaterial({color,roughness:.88,bumpMap:weave,bumpScale:.0012});const seam=new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.72),roughness:1});const wood=new THREE.MeshStandardMaterial({color:0x9b6336,roughness:.55});
+const textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=128;const ctx=textureCanvas.getContext('2d');ctx.fillStyle='#888';ctx.fillRect(0,0,128,128);for(let y=0;y<128;y+=2)for(let x=0;x<128;x+=2){ctx.fillStyle=(x+y)%4?'#999':'#777';ctx.fillRect(x,y,1,2);}const weave=new THREE.CanvasTexture(textureCanvas);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(18,18);weave.anisotropy=Math.min(8,maxAnisotropy);const fabric=new THREE.MeshStandardMaterial({color,roughness:.88,bumpMap:weave,bumpScale:.0012});const seam=new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.72),roughness:1});const wood=new THREE.MeshStandardMaterial({color:0x9b6336,roughness:.55});const metal=new THREE.MeshStandardMaterial({color:0x87939b,metalness:.82,roughness:.3});const darkMetal=new THREE.MeshStandardMaterial({color:0x39434a,metalness:.65,roughness:.4});
 const sofa=new THREE.Group();const W=width/1000,D=depth/1000,backSpec=NORD_MODULES.back[back]||NORD_MODULES.back[0],armSpec=NORD_MODULES.arm[arm]||NORD_MODULES.arm[0],seatSpec=NORD_MODULES.seat[seat]||NORD_MODULES.seat[0],inner=W-2*armSpec.width,deltaD=D-.8;
 function mesh(g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;sofa.add(o);return o;}
 function box(w,h,d,r,x,y,z,m=fabric){return mesh(new RoundedBoxGeometry(w,h,d,5,r),m,x,y,z);}
@@ -74,11 +74,31 @@ for(let i=0;i<cushionCount;i++){const x=(i-(cushionCount-1)/2)*(cushionW+.018);c
 for(const x of [-W/2+.21,W/2-.21]){const roll=mesh(new THREE.CylinderGeometry(.07,.07,.24,64),fabric,x,.495,.12);roll.rotation.x=Math.PI/2;const ring=mesh(new THREE.TorusGeometry(.065,.0024,8,64),seam,x,.495,.241);}
 const grainCanvas=document.createElement('canvas');grainCanvas.width=128;grainCanvas.height=256;const gc=grainCanvas.getContext('2d');gc.fillStyle='#bd9368';gc.fillRect(0,0,128,256);for(let i=0;i<85;i++){gc.strokeStyle=i%3?'#a77b51':'#d5af83';gc.lineWidth=1+(i%3)*.4;gc.beginPath();const x=i*1.53;gc.moveTo(x,0);gc.bezierCurveTo(x+3,80,x-3,170,x+1,256);gc.stroke();}const grain=new THREE.CanvasTexture(grainCanvas);grain.colorSpace=THREE.SRGBColorSpace;wood.map=grain;wood.color.set(0xffffff);
 for(const x of [-W/2+.17,W/2-.17])for(const z of [-D/2+.11,D/2-.11])mesh(new THREE.CylinderGeometry(.028,.017,.14,32),wood,x,.07,z);
+const hardware=new THREE.Group();sofa.add(hardware);
+function plate(x,y,z,w,h,d){const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,.006),metal);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;hardware.add(o);return o;}
+function bolt(x,y,z,axis="z"){const o=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,.008,16),darkMetal);o.position.set(x,y,z);if(axis==="z")o.rotation.x=Math.PI/2;else o.rotation.z=Math.PI/2;hardware.add(o);}
+for(const side of [-1,1]){
+ const x=side*(W/2-armSpec.width-.012);
+ plate(x,.255,-D/2+.13,.035,.075,.012);
+ plate(x,.255,D/2-.13,.035,.075,.012);
+ bolt(x,.255,-D/2+.12);bolt(x,.255,D/2-.12);
+ const bx=side*(W/2-armSpec.width/2);
+ plate(bx,.27,-D/2+.12,armSpec.width*.55,.018,.065);
+ plate(bx,.27,D/2-.12,armSpec.width*.55,.018,.065);
+ bolt(bx,.27,-D/2+.12,"y");bolt(bx,.27,D/2-.12,"y");
+}
+for(const side of [-1,1]){
+ const x=side*(W/2-armSpec.width-.055);
+ plate(x,.30,-D/2+.115,.055,.012,.07);
+ plate(x,.30,D/2-.115,.055,.012,.07);
+ bolt(x,.31,-D/2+.115,"y");bolt(x,.31,D/2-.115,"y");
+}
+
 function piping(x,y,z,w,h,r){const shape=new THREE.Shape();shape.moveTo(-w/2+r,-h/2);shape.lineTo(w/2-r,-h/2);shape.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);shape.lineTo(w/2,h/2-r);shape.quadraticCurveTo(w/2,h/2,w/2-r,h/2);shape.lineTo(-w/2+r,h/2);shape.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);shape.lineTo(-w/2,-h/2+r);shape.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);const pts=shape.getPoints(12).map(p=>new THREE.Vector3(p.x,p.y,0));const curve=new THREE.CatmullRomCurve3(pts.slice(0,-1),true,'centripetal');mesh(new THREE.TubeGeometry(curve,128,.0025,8,true),seam,x,y,z);}
 piping(0,seatSpec.low?.325:.355,D/2-.007,inner-.04,.11,.025);for(let i=0;i<cushionCount;i++){const x=(i-(cushionCount-1)/2)*(cushionW+.018);piping(x,.603,-.107-deltaD/2,cushionW-.048,.32,.035);}if(backSpec.seams){for(let i=1;i<=backSpec.seams;i++){const x=-inner/2+inner*i/(backSpec.seams+1);mesh(new THREE.BoxGeometry(.003,backSpec.height*.72,.004),seam,x,.14+backSpec.height/2,-D/2+.115);}}
 
 
-return {sofa,fabric,seam,weave,grain,modules:{back:backSpec.name,arm:armSpec.name,seat:seatSpec.name}};
+return {sofa,fabric,seam,weave,grain,hardware,modules:{back:backSpec.name,arm:armSpec.name,seat:seatSpec.name}};
 }
 {width=2000,depth=800,back=0,arm=0,seat=0}={}) {
  const config=validateNordConfig({width,depth,back,arm,seat});
