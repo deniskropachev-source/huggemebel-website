@@ -11,7 +11,7 @@
     if (!validAmount(price, value.quantity)) return null;
     const custom = value.custom === true;
     const item = {...value, price, custom, model:String(value.model ?? ''), purpose:typeof value.purpose === 'string' && value.purpose.trim() ? value.purpose : 'Для дома',
-      width:custom ? value.width ?? null : null, depth:custom ? value.depth ?? null : null, fabric:custom ? value.fabric ?? null : null};
+      width:custom ? value.width ?? null : null, depth:custom ? value.depth ?? null : null, fabric:typeof value.fabric === 'string' ? value.fabric : null};
     item.key = itemKey(item);
     return item;
   };
@@ -98,12 +98,13 @@
     root.replaceChildren();
     items.forEach(x => {
       const row = document.createElement('article'); row.className='cart-item';
-      const info = document.createElement('div');
+      const info = document.createElement('div'); info.className='cart-item-info';
+      const photo=document.createElement('div');photo.className='cart-item-photo';if(typeof x.image==='string'){try{const u=new URL(x.image,location.origin);if(u.origin===location.origin){const img=document.createElement('img');img.src=u.href;img.alt=x.title;photo.append(img);}}catch{}}if(!photo.childNodes.length)photo.textContent='Фото модели';
       const title = document.createElement('h2'); title.textContent=x.title; info.append(title);
-      const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная: '+x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация'); info.append(detail);
+      const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная: '+x.width+' × '+x.depth+' мм':'Стандартная комплектация')+(x.fabric?' · '+x.fabric:''); info.append(detail);
       const price=document.createElement('p'); price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity); info.append(price);
       const purpose=document.createElement('p'); purpose.textContent='Назначение: '+x.purpose;info.append(purpose);
-      const label=document.createElement('label');label.textContent='Количество ';
+      const label=document.createElement('label');label.className='cart-quantity';label.textContent='Количество ';
       const input=document.createElement('input');input.type='number';input.min='1';input.step='1';input.value=x.quantity;
       input.setAttribute('aria-label','Количество: '+x.title);
       input.onchange=()=>{
@@ -116,12 +117,12 @@
       label.append(input);
       const del=document.createElement('button');del.type='button';del.textContent='Удалить';
       del.onclick=()=>{try{window.HMCart.remove(x.key);message('Товар удалён.');}catch{message('Не удалось удалить товар.');}};
-      row.append(info,label,del);root.append(row);
+      row.append(photo,info,label,del);root.append(row);
     });
-    const summary=document.createElement('p');summary.className='cart-summary';
-    summary.textContent=items.length?'Итого: '+formatPrice(total(items)):'Корзина пока пуста';root.append(summary);
+    const panel=document.createElement('div');panel.className='cart-summary-panel';root.append(panel);const summary=document.createElement('p');summary.className='cart-summary';
+    summary.textContent=items.length?'Итого: '+formatPrice(total(items)):'Корзина пока пуста';panel.append(summary);
     if(items.length){
-      const link=document.createElement('a');link.className='button button-dark';link.textContent='Оформить черновик заказа';link.href=href('account.html?checkout=1');root.append(link);
+      const link=document.createElement('a');link.className='button button-dark';link.textContent='Оформить черновик заказа';link.href=href('account.html?checkout=1');panel.append(link);
     }
   }
   const refresh=()=>{updateCartCount();render();};
