@@ -241,18 +241,38 @@ if (form) form.addEventListener('submit', event => {
   window.location.href = 'mailto:info@huggemebel.ru?subject=' + subject + '&body=' + body;
 });
 
-/* Decorative social and video service icons in the main navigation. */
-if (menu && !menu.querySelector('.menu-social-icons')) {
-  const socialIcons = document.createElement('div');
-  socialIcons.className = 'menu-social-icons';
-  socialIcons.setAttribute('role', 'group');
-  socialIcons.setAttribute('aria-label', 'Мессенджеры и видеоканалы');
-  socialIcons.innerHTML = `
-    <span class="menu-social-icon menu-social-max" role="img" aria-label="MAX" title="MAX"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#526dfe"/><path d="M8 22V10h3l5 6 5-6h3v12h-3v-7.1l-5 5.8-5-5.8V22z" fill="#fff"/></svg></span>
-    <span class="menu-social-icon menu-social-telegram" role="img" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#2aabee"/><path d="M7.2 15.3 23.8 8.9c.8-.3 1.5.2 1.2 1.2l-2.8 13c-.2.9-.8 1.1-1.6.6l-4.3-3.2-2.1 2.1c-.2.2-.4.4-.8.4l.3-4.5 8.2-7.4c.4-.4-.1-.6-.6-.3L10.9 17l-4.3-1.3c-.9-.3-.9-.9.6-1.4Z" fill="#fff"/></svg></span>
-    <span class="menu-social-icon menu-social-rutube" role="img" aria-label="RuTube" title="RuTube"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#211c3b"/><path d="M8 23V9h8.2c4.3 0 6.5 1.8 6.5 5.1 0 2.3-1.2 3.8-3.4 4.5l4.1 4.4h-5l-3.5-4h-2.8v4Zm4.1-7.5h3.8c1.7 0 2.6-.5 2.6-1.5s-.9-1.5-2.6-1.5h-3.8Z" fill="#fff"/><path d="m24 8 5 4-5 4" fill="#ff4d80"/></svg></span>
-    <span class="menu-social-icon menu-social-youtube" role="img" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="7" fill="#f00"/><path d="m13 10.5 9 5.5-9 5.5z" fill="#fff"/></svg></span>
-    <span class="menu-social-icon menu-social-vk" role="img" aria-label="VK" title="VK"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0077ff"/><path d="M7.2 10.5h3.4c.2 3.7 1.7 5.3 2.9 5.6v-5.6h3.2v3.2c1.2-.1 2.4-1.7 2.8-3.2h3.2c-.3 2-1.7 3.7-2.8 4.5 1.1.6 2.7 2.1 3.4 4.5h-3.6c-.5-1.5-1.7-2.7-3-2.8v2.8h-.4c-4.2 0-6.6-2.9-7.1-9Z" fill="#fff"/></svg></span>
-  `;
-  menu.appendChild(socialIcons);
+/* Place custom-order navigation and site-styled social icons in the lower menu. */
+const lowerNavigationMenu = document.querySelector('.header-bottom .menu');
+const closeLowerNavigationMenu = () => {
+  if (!lowerNavigationMenu) return;
+  lowerNavigationMenu.classList.remove('open');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = '☰';
+  }
+};
+if (lowerNavigationMenu) {
+  const horecaLink = Array.from(lowerNavigationMenu.querySelectorAll(':scope > a')).find(link => link.textContent.trim() === 'HoReCa');
+  if (horecaLink && !lowerNavigationMenu.querySelector(':scope > .menu-custom-order-link')) {
+    const orderLink = document.createElement('a');
+    orderLink.className = 'menu-custom-order-link';
+    orderLink.href = siteHref('project-request.html');
+    orderLink.textContent = 'Мебель на заказ';
+    orderLink.addEventListener('click', closeLowerNavigationMenu);
+    horecaLink.insertAdjacentElement('afterend', orderLink);
+  }
+  if (!lowerNavigationMenu.querySelector('.menu-social-icons')) {
+    const socialIcons = document.createElement('div');
+    socialIcons.className = 'menu-social-icons';
+    socialIcons.setAttribute('role', 'group');
+    socialIcons.setAttribute('aria-label', 'Мессенджеры и видеоканалы');
+    socialIcons.innerHTML = `
+      <span class="menu-social-icon" role="img" aria-label="MAX" title="MAX"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M4 18V7h2.5l5.5 6.2L17.5 7H20v11h-2.8v-6.3L12 17.2l-5.2-5.5V18z"/></svg></span>
+      <span class="menu-social-icon" role="img" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="m2.8 11.2 17.1-6.6c.9-.3 1.6.2 1.3 1.3l-2.9 13.5c-.2 1-.8 1.1-1.6.7l-4.5-3.3-2.2 2.2c-.2.2-.4.4-.8.4l.3-4.7 8.5-7.7c.4-.4-.1-.6-.6-.3L6.6 14.6l-4.5-1.4c-1-.3-1-1 .7-1.7Z"/></svg></span>
+      <span class="menu-social-icon" role="img" aria-label="RuTube" title="RuTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M4 19V5h8.2c4.1 0 6.3 1.8 6.3 5 0 2.2-1.1 3.7-3.2 4.4l4 4.6h-4.2l-3.6-4.2H7.5V19Zm3.5-7.2h4.4c2 0 3-.6 3-1.8s-1-1.8-3-1.8H7.5Z"/><path fill="#78c7df" d="m19 7 4 3.5-4 3.5z"/></svg></span>
+      <span class="menu-social-icon" role="img" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M21.4 7.1a2.7 2.7 0 0 0-1.9-1.9C17.8 4.8 12 4.8 12 4.8s-5.8 0-7.5.4a2.7 2.7 0 0 0-1.9 1.9C2.2 8.8 2.2 12 2.2 12s0 3.2.4 4.9a2.7 2.7 0 0 0 1.9 1.9c1.7.4 7.5.4 7.5.4s5.8 0 7.5-.4a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.9.4-4.9s0-3.2-.4-4.9ZM10 15.6V8.4l6.2 3.6z"/></svg></span>
+      <span class="menu-social-icon" role="img" aria-label="VK" title="VK"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#78c7df" d="M3.3 7h3.3c.2 3.5 1.5 5.2 2.7 5.5V7h3.1v3.1c1.2-.1 2.3-1.6 2.7-3.1h3.2c-.3 1.9-1.6 3.5-2.7 4.3 1.1.6 2.6 2 3.3 4.7h-3.5c-.5-1.6-1.7-2.8-3-2.9V16h-.4C8 16 5 13 3.3 7Z"/></svg></span>
+    `;
+    lowerNavigationMenu.appendChild(socialIcons);
+  }
 }

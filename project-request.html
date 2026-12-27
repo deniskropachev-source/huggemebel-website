@@ -6,7 +6,7 @@
 <title>Карточка проекта — HuggeMebel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=nav-socials-20261227">
+<link rel="stylesheet" href="styles.css?v=custom-order-social-20261227">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=hm-1">
   <meta name="description" content="Закажите мягкую мебель HuggeMebel по индивидуальному проекту. Укажите размеры, количество, тип объекта и пожелания — подготовим решение и расчёт для частного или корпоративного заказа.">
 <meta property="og:type" content="website">
@@ -138,7 +138,7 @@
     if (objectField) objectField.value = 'Дизайнер / архитектор';
   }
 </script>
-<script src="app.js?v=nav-socials-20261227"></script>
+<script src="app.js?v=custom-order-social-20261227"></script>
 <script>
 const brief=document.getElementById('project-brief');
 if(brief) brief.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(brief);const labels={object:'Тип объекта',project:'Проект',city:'Город',furniture:'Мебель',quantity:'Количество',dimensions:'Габариты',details:'Конструкция и исполнение',upholstery:'Обивка',budget:'Бюджет',deadline:'Срок',design:'Дизайн-проект',name:'Имя',company:'Компания',phone:'Телефон',email:'E-mail',comment:'Комментарий'};const lines=[];for(const [k,v] of d.entries()){if(k!=='consent'&&String(v).trim())lines.push((labels[k]||k)+': '+v)}const subject=encodeURIComponent('Карточка проекта с сайта HuggeMebel');const body=encodeURIComponent(lines.join('\n'));window.location.href='mailto:info@huggemebel.ru?subject='+subject+'&body='+body;});
