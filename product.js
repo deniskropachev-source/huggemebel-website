@@ -36,6 +36,11 @@ if(base&&(!model||validModel)){const canonicalUrl=new URL(routePath(id,validMode
 if(root&&base&&!validModel){
  document.title=base.title+' — модели HuggeMebel';
  root.innerHTML=`<section class="catalog-hero model-category-hero"><div class="container"><div class="catalog-breadcrumb"><a href="index.html">Главная</a><span>/</span><b>${base.title}</b></div><h1>${base.title} <em>HuggeMebel.</em></h1><p>Выберите модель</p></div></section><section class="section model-selection"><div class="container model-grid">${modelNames.map((name,i)=>`<article class="model-card"><a href="${routePath(id,i+1)}">${i===0?`<img src="${base.image}" alt="Иллюстрация категории" decoding="async">`:'<div class="model-placeholder">Фото модели готовится</div>'}<div class="model-card-body">${i===2?'<span class="home-model-label">Для дома</span>':''}<h2>${base.title} ${name}</h2><p class="model-price">${formatPrice(base.price)}</p><span>Подробнее ↗</span></div></a></article>`).join('')}</div></section>`;
+ const categoryUrl='https://deniskropachev-source.github.io/huggemebel-website/'+routePath(id,null);
+ const breadcrumbData={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://deniskropachev-source.github.io/huggemebel-website/"},{"@type":"ListItem","position":2,"name":base.title,"item":categoryUrl}]};
+ let breadcrumbScript=document.getElementById('category-breadcrumb-jsonld');
+ if(!breadcrumbScript){breadcrumbScript=document.createElement('script');breadcrumbScript.type='application/ld+json';breadcrumbScript.id='category-breadcrumb-jsonld';document.head.appendChild(breadcrumbScript);}
+ breadcrumbScript.textContent=JSON.stringify(breadcrumbData);
 }
 
 const fabricOptions=[
