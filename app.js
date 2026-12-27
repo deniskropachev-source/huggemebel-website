@@ -17,6 +17,59 @@ if (toggle && menu) {
 const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
 const siteBase = new URL(siteBasePath, window.location.origin);
 const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
+/* Buyers menu: payment, delivery, and warranty links */
+const buyersLink = Array.from(document.querySelectorAll('.header-top .nav-actions a, .header-top .catalog-nav-actions a'))
+  .find(link => link.textContent.trim() === 'Покупателям');
+if (buyersLink) {
+  const makeBuyersMenu = className => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'buyers-menu ' + className;
+    const trigger = document.createElement('button');
+    trigger.className = 'buyers-menu-toggle nav-account';
+    trigger.type = 'button';
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.innerHTML = 'Покупателям <span aria-hidden="true">⌄</span>';
+    const panel = document.createElement('div');
+    panel.className = 'buyers-menu-panel';
+    panel.innerHTML = '<a href="delivery.html#payment">Оплата</a><a href="delivery.html#delivery">Доставка</a><a href="service.html#warranty">Гарантия</a>';
+    wrapper.append(trigger, panel);
+    const setOpen = opened => {
+      wrapper.classList.toggle('is-open', opened);
+      trigger.setAttribute('aria-expanded', String(opened));
+    };
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      setOpen(!wrapper.classList.contains('is-open'));
+    });
+    wrapper.addEventListener('pointerenter', () => {
+      if (window.matchMedia('(min-width: 801px)').matches) setOpen(true);
+    });
+    wrapper.addEventListener('pointerleave', () => {
+      if (window.matchMedia('(min-width: 801px)').matches) setOpen(false);
+    });
+    wrapper.addEventListener('focusout', event => {
+      if (!wrapper.contains(event.relatedTarget)) setOpen(false);
+    });
+    wrapper.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!wrapper.contains(event.target)) setOpen(false);
+    });
+    return wrapper;
+  };
+  buyersLink.replaceWith(makeBuyersMenu('buyers-menu-desktop'));
+  if (menu) {
+    const mobileMenu = makeBuyersMenu('buyers-menu-mobile');
+    const insertBefore = menu.querySelector(':scope > .mobile-account-link') || menu.querySelector(':scope > .nav-config-mobile');
+    menu.insertBefore(mobileMenu, insertBefore || null);
+  }
+}
+
 
 const catalogueLink = menu && Array.from(menu.querySelectorAll(':scope > a')).find(link => link.textContent.trim() === 'Каталог');
 if (catalogueLink) {
