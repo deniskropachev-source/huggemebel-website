@@ -75,6 +75,24 @@ const addFavoritesShortcut = (container, mobile = false) => {
 addFavoritesShortcut(document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions'));
 addFavoritesShortcut(document.querySelector('.header-bottom .menu'), true);
 
+const headerIconSvg = {
+  account: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg>',
+  favorites: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.5 4.5 0 0 1 12 6.5a4.5 4.5 0 0 1 8.8 2.3Z"></path></svg>'
+};
+const decorateHeaderIcon = (link, type) => {
+  if (!link || link.querySelector('.header-action-icon')) return;
+  const icon = document.createElement('span');
+  icon.className = 'header-action-icon';
+  icon.innerHTML = headerIconSvg[type];
+  link.prepend(icon);
+};
+const headerNav = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
+decorateHeaderIcon(headerNav?.querySelector('a[href*="account.html"]'), 'account');
+decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
+decorateHeaderIcon(document.querySelector('.header-bottom .mobile-account-link'), 'account');
+decorateHeaderIcon(document.querySelector('.header-bottom .mobile-favorites-link'), 'favorites');
+
+
 /* Buyers menu: payment, delivery, and warranty links */
 const buyersLink = Array.from(document.querySelectorAll('.header-top .nav-actions a, .header-top .catalog-nav-actions a'))
   .find(link => link.textContent.trim() === 'Покупателям');
