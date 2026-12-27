@@ -13,38 +13,40 @@ if (toggle && menu) {
   }));
 }
 
-/* Three-level catalogue navigation */
+/* Three-level catalogue navigation: Каталог → группа → категория */
+const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
+const siteBase = new URL(siteBasePath, window.location.origin);
+const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
+
 const catalogueLink = menu && Array.from(menu.querySelectorAll(':scope > a')).find(link => link.textContent.trim() === 'Каталог');
 if (catalogueLink) {
   const dropdown = document.createElement('div');
   dropdown.className = 'menu-dropdown';
-  dropdown.innerHTML = `
+  dropdown.innerHTML = \`
     <div class="menu-dropdown-head">
-      <a class="menu-dropdown-main" href="catalog.html">Каталог</a>
+      <a class="menu-dropdown-main" data-menu-href="catalog.html">Каталог</a>
       <button class="menu-sub-toggle" type="button" aria-label="Открыть категории каталога" aria-expanded="false">⌄</button>
     </div>
     <div class="menu-level menu-level-two">
-      <div class="menu-item has-sub"><a href="divany/">Прямые диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории прямых диванов" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="divany/">Все прямые диваны</a><a href="divany/luna/">Диван Luna</a><a href="divany/nord/">Диван Nord</a><a href="divany/home-01/">Диван для дома</a></div>
+      <div class="menu-item has-sub"><a data-menu-href="catalog.html?q=диваны">Диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории диванов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a data-menu-href="catalog.html?q=диваны">Все диваны</a><a data-menu-href="divany/">Прямые диваны</a><a data-menu-href="uglovye-divany/">Угловые диваны</a><a data-menu-href="modulnye-divany/">Модульные диваны</a></div>
       </div>
-      <div class="menu-item has-sub"><a href="uglovye-divany/">Угловые диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории угловых диванов" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="uglovye-divany/">Все угловые диваны</a><a href="uglovye-divany/01/">Модель 01</a><a href="uglovye-divany/02/">Модель 02</a><a href="uglovye-divany/03/">Угловой диван для дома</a></div>
+      <div class="menu-item has-sub"><a data-menu-href="kresla/">Кресла</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории кресел" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a data-menu-href="kresla/">Все кресла</a><a data-menu-href="kresla/01/">Модель 01</a><a data-menu-href="kresla/02/">Модель 02</a><a data-menu-href="kresla/03/">Кресло для дома</a></div>
       </div>
-      <div class="menu-item has-sub"><a href="kresla/">Кресла</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории кресел" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="kresla/">Все кресла</a><a href="kresla/01/">Модель 01</a><a href="kresla/02/">Модель 02</a><a href="kresla/03/">Кресло для дома</a></div>
+      <div class="menu-item has-sub"><a data-menu-href="pufy/">Пуфы</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории пуфов" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a data-menu-href="pufy/">Все пуфы</a><a data-menu-href="pufy/01/">Модель 01</a><a data-menu-href="pufy/02/">Модель 02</a><a data-menu-href="pufy/03/">Пуф для дома</a></div>
       </div>
-      <div class="menu-item has-sub"><a href="modulnye-divany/">Модульные диваны</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории модульных диванов" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="modulnye-divany/">Все модульные диваны</a><a href="modulnye-divany/01/">Модель 01</a><a href="modulnye-divany/02/">Модель 02</a><a href="modulnye-divany/03/">Модульный диван для дома</a></div>
+      <div class="menu-item has-sub"><a data-menu-href="banketki/">Банкетки</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории банкеток" aria-expanded="false">›</button>
+        <div class="menu-level menu-level-three"><a data-menu-href="banketki/">Все банкетки</a><a data-menu-href="banketki/01/">Модель 01</a><a data-menu-href="banketki/02/">Модель 02</a><a data-menu-href="banketki/03/">Банкетка для дома</a></div>
       </div>
-      <div class="menu-item has-sub"><a href="pufy/">Пуфы</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории пуфов" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="pufy/">Все пуфы</a><a href="pufy/01/">Модель 01</a><a href="pufy/02/">Модель 02</a><a href="pufy/03/">Пуф для дома</a></div>
-      </div>
-      <div class="menu-item has-sub"><a href="banketki/">Банкетки</a><button type="button" class="menu-sub-toggle" aria-label="Подкатегории банкеток" aria-expanded="false">›</button>
-        <div class="menu-level menu-level-three"><a href="banketki/">Все банкетки</a><a href="banketki/01/">Модель 01</a><a href="banketki/02/">Модель 02</a><a href="banketki/03/">Банкетка для дома</a></div>
-      </div>
-      <a class="menu-all-link" href="catalog.html">Весь каталог ↗</a>
-    </div>`;
+      <a class="menu-all-link" data-menu-href="catalog.html">Весь каталог ↗</a>
+    </div>\`;
   catalogueLink.replaceWith(dropdown);
+  dropdown.querySelectorAll('[data-menu-href]').forEach(link => {
+    link.setAttribute('href', siteHref(link.dataset.menuHref));
+    link.removeAttribute('data-menu-href');
+  });
   dropdown.querySelectorAll('.menu-sub-toggle').forEach(button => button.addEventListener('click', event => {
     event.preventDefault();
     event.stopPropagation();
@@ -78,6 +80,11 @@ if (catalogueLink) {
   });
 }
 
+// Resolve the remaining local navigation links from the site root on every page.
+if (menu) menu.querySelectorAll('a[href]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (!/^(?:https?:|mailto:|tel:|#)/i.test(href)) link.setAttribute('href', siteHref(href));
+});
 
 // Both audience entry points intentionally open the shared catalogue.
 if (menu) menu.querySelectorAll('a').forEach(link => {
