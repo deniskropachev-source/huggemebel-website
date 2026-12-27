@@ -35,7 +35,15 @@ export function getNordAttachmentPoints({width=2000,depth=800,back=0,arm=0,seat=
  ];
  return {valid:true,points,units:"m",toleranceMm:{back:2,arm:2,seat:3}};
 }
-width=2000,depth=800,back=0,arm=0,seat=0}={}) {
+export function auditNordConnections({width=2000,depth=800,back=0,arm=0,seat=0}={}) {
+ const result=getNordAttachmentPoints({width,depth,back,arm,seat});
+ if(!result.valid)return {valid:false,checks:[],issues:result.errors||["Не удалось построить интерфейсы."]};
+ const groups=["BACK_RAIL","ARM_SIDE","SEAT_BED"];
+ const checks=groups.map(name=>{const points=result.points.filter(p=>p.interface===name);const unique=points.length===new Set(points.map(p=>p.id)).size;const finite=points.every(p=>[p.x,p.y,p.z].every(Number.isFinite));const inside=points.every(p=>Math.abs(p.x)<=width/2000+.001&&Math.abs(p.z)<=depth/2000+.001&&p.y>=0&&p.y<=.8);return {interface:name,count:points.length,unique,finite,inside,passed:unique&&finite&&inside};});
+ const issues=checks.filter(c=>!c.passed).map(c=>"Ошибка расположения крепёжных интерфейсов: "+c.interface+".");
+ return {valid:issues.length===0,checks,issues,units:"m"};
+}
+export function inspectNordGeometry(width=2000,depth=800,back=0,arm=0,seat=0}={}) {
  const config=validateNordConfig({width,depth,back,arm,seat});
  const issues=[...config.errors],W=width/1000,D=depth/1000;
  const a=NORD_MODULES.arm[arm],b=NORD_MODULES.back[back],c=NORD_MODULES.seat[seat];
@@ -51,7 +59,7 @@ width=2000,depth=800,back=0,arm=0,seat=0}={}) {
  if(!checks.seatClearance)issues.push("Недостаточный зазор для подушек сиденья.");
  if(!checks.backClearance)issues.push("Нарушен допустимый наклон или высота спинки.");
  if(!checks.supportFootprint)issues.push("Опоры выходят за допустимый контур основания.");
- const interfaces=getNordAttachmentPoints({width,depth,back,arm,seat});const interfaceCheck=interfaces.valid&&interfaces.points.length===10&&new Set(interfaces.points.map(p=>p.id)).size===10;checks.attachmentInterfaces=interfaceCheck;if(!interfaceCheck)issues.push("Не удалось сформировать уникальные точки крепления модулей.");return {valid:issues.length===0,issues,checks,interfaces,clearances:{innerWidthMm:Math.round(inner*1000),seatModuleWidthMm:Math.round(seatW*1000),armWidthMm:Math.round(a.width*1000),backHeightMm:Math.round(b.height*1000),fixedProductHeightMm:NORD_BASE.height}};
+ const interfaces=getNordAttachmentPoints({width,depth,back,arm,seat});const audit=auditNordConnections({width,depth,back,arm,seat});const interfaceCheck=interfaces.valid&&interfaces.points.length===10&&new Set(interfaces.points.map(p=>p.id)).size===10;checks.attachmentInterfaces=interfaceCheck;checks.connectionBounds=audit.valid;if(!interfaceCheck)issues.push("Не удалось сформировать уникальные точки крепления модулей.");issues.push(...audit.issues);return {valid:issues.length===0,issues,checks,interfaces,audit,clearances:{innerWidthMm:Math.round(inner*1000),seatModuleWidthMm:Math.round(seatW*1000),armWidthMm:Math.round(a.width*1000),backHeightMm:Math.round(b.height*1000),fixedProductHeightMm:NORD_BASE.height}};
 }
 export function createNordModel({width=2000,depth=800,color='#164b3c',maxAnisotropy=8,back=0,arm=0,seat=0}={}){
 const validation=inspectNordGeometry({width,depth,back,arm,seat});if(!validation.valid)throw new RangeError(validation.issues.join(' '));
