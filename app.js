@@ -22,6 +22,7 @@ const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteB
 const desktopHeaderActions = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
 const isProductCardPage = Boolean(document.querySelector('#product-root'));
 if (isProductCardPage) {
+  document.querySelector('.header')?.classList.add('product-card-page');
   desktopHeaderActions?.querySelectorAll(':scope > .nav-config-cta').forEach(link => link.remove());
   const headerTop = document.querySelector('.header-top');
   if (headerTop && !headerTop.querySelector('.site-search')) {
