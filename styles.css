@@ -2111,3 +2111,22 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   object-fit:contain;
   background:transparent
 }
+
+
+/* Product page: purchase row, reference-style heart button, and 4-level breadcrumb. */
+.product-info .product-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.product-info .product-purchase-row{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:12px;width:100%;margin-top:12px}
+.product-info .product-purchase-row #add-to-cart{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;height:60px;min-height:60px;margin:0!important;padding:0 12px;border:0!important;border-radius:4px;background:#414141!important;color:#fff!important;font-size:20px!important;font-weight:600!important;letter-spacing:0}
+.product-info .product-purchase-row #favorite-model{display:grid;place-items:center;flex:0 0 60px;width:60px;height:60px;min-height:60px;margin:0;padding:0;border:1px solid #d2d2d2!important;border-radius:50%;background:#fff;color:#3e3e3e;font-family:Arial,sans-serif;font-size:30px;line-height:1;cursor:pointer;box-shadow:none!important}
+.product-info .product-purchase-row #favorite-model span{display:block;transform:translateY(-1px)}
+.product-info .product-purchase-row #favorite-model[aria-pressed="true"]{color:#a63d42}
+.product-info .product-purchase-row #favorite-model:focus-visible,.product-info .product-purchase-row #add-to-cart:focus-visible{outline:2px solid #17252b;outline-offset:3px}
+.product-info #cart-feedback,.product-info #favorite-feedback{margin:8px 0 0}
+.product-info .product-action-row{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;width:100%;margin:18px 0 0}
+.product-info .product-action-row>a.product-view-3d{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:0 16px;border:0!important;box-shadow:none!important}
+@media(max-width:600px){
+ .product-info .product-purchase-row{grid-template-columns:minmax(0,1fr) 54px;gap:10px}
+ .product-info .product-purchase-row #add-to-cart{height:54px;min-height:54px;font-size:18px!important}
+ .product-info .product-purchase-row #favorite-model{width:54px;height:54px;min-height:54px;flex-basis:54px;font-size:28px}
+ .product-info .product-action-row>a.product-view-3d{min-height:50px}
+}
