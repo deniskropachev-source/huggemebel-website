@@ -30,7 +30,7 @@ const nordGallery=nordDimensions?[
  {src:"/huggemebel-website/images/nord/nord-armrest.webp?v=nord-gallery-20261227-2",label:"Боковина",alt:"Деталь боковины дивана Nord"},
  {src:"/huggemebel-website/images/nord/nord-back.webp?v=nord-gallery-20261227-2",label:"Спинка",alt:"Деталь спинки дивана Nord"}
 ]:null;
-if(nordGallery)base.image=nordGallery[0].src;
+if(nordGallery){base.image=nordGallery[0].src;p.image=nordGallery[0].src;}
 if(base&&(!model||validModel)){const canonicalUrl=new URL(routePath(id,validModel?model:null),'https://deniskropachev-source.github.io/huggemebel-website/');let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=canonicalUrl.href;const setMeta=(property,value)=>{let tag=document.querySelector('meta[property="'+property+'"]');if(!tag){tag=document.createElement('meta');tag.setAttribute('property',property);document.head.append(tag);}tag.content=value;};setMeta('og:url',canonicalUrl.href);setMeta('og:title',(p?.title||base.title)+' — HuggeMebel');setMeta('og:description',p?.description||base.description);if(!p||model==='1')setMeta('og:image',base.image);}
 
 if(root&&base&&!validModel){
