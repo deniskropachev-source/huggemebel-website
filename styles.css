@@ -1652,7 +1652,24 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .footer-contact-link .footer-contact-icon{flex:0 0 15px;width:15px;height:15px;margin-top:3px}
 .footer-contact-link span{min-width:0;overflow-wrap:anywhere}
 
-/* Standalone social icon row below legal links, without the former navigation strip. */
-.footer-rich .footer-platform-bottom{display:flex;justify-content:flex-end;padding-bottom:24px}
-.footer-platform-bottom .footer-platform-icons{flex-wrap:wrap;max-width:100%}
-@media(max-width:650px){.footer-rich .footer-platform-bottom{justify-content:flex-start;padding-bottom:22px}}
+
+/* Buyers dropdown in the three-row utility header. */
+.buyers-menu-panel{min-width:210px}
+.buyers-menu-desktop .buyers-menu-panel{left:auto;right:0}
+.buyers-menu-panel .buyers-menu-placeholder{display:block;padding:10px 16px;font-size:13px;font-weight:600;line-height:normal;color:var(--ink);white-space:nowrap;cursor:default}
+.header-utility > .buyers-menu-utility{order:1;flex:0 0 auto}
+.header-utility .buyers-menu-utility .buyers-menu-toggle{display:inline-flex;align-items:center;min-height:34px;padding:0;border:0;border-bottom:1px solid transparent;color:var(--ink);font-size:12px;font-weight:700}
+.header-utility .buyers-menu-utility .buyers-menu-toggle:hover{border-bottom-color:var(--blue)}
+.header-utility .buyers-menu-panel a{display:block;padding:10px 16px;min-height:0;border:0;font-size:13px;font-weight:600}
+.header-utility .buyers-menu-panel a:hover,.header-utility .buyers-menu-panel a:focus-visible{background:#e8eff0;color:#315d69}
+@media(max-width:800px){
+ .header-utility .buyers-menu-utility .buyers-menu-toggle{min-height:30px;font-size:10px}
+ .buyers-menu-utility .buyers-menu-panel{left:50%;transform:translateX(-50%);min-width:190px}
+ .buyers-menu-mobile .buyers-menu-panel .buyers-menu-placeholder{padding:9px 0;font-size:14px;white-space:normal}
+}
+@media(max-width:420px){.header-utility .buyers-menu-utility .buyers-menu-toggle{font-size:9px}}
+
+/* Keep the single row of footer social icons clear of the back-to-top button. */
+.footer-legal .footer-platform-icons{margin-right:24px;flex-wrap:wrap}
+@media(max-width:1100px) and (min-width:651px){.footer-legal .footer-platform-icons{margin-right:66px}}
+@media(max-width:650px){.footer-legal .footer-platform-icons{margin-right:0;max-width:100%}}

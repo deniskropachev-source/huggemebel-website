@@ -92,10 +92,11 @@ decorateHeaderIcon(headerNav?.querySelector('a[href*="account.html"]'), 'account
 decorateHeaderIcon(headerNav?.querySelector('.nav-favorites'), 'favorites');
 
 
-/* Buyers menu: payment, delivery, and warranty links */
-const buyersLink = Array.from(document.querySelectorAll('.header-top .nav-actions a, .header-top .catalog-nav-actions a'))
+/* Buyers menu: shared links on the utility row and other headers. */
+const buyersLink = Array.from(document.querySelectorAll('.header-utility > a, .header-top .nav-actions > a, .header-top .catalog-nav-actions > a'))
   .find(link => link.textContent.trim() === 'Покупателям');
 if (buyersLink) {
+  const inUtilityRow = Boolean(buyersLink.closest('.header-utility'));
   const makeBuyersMenu = className => {
     const wrapper = document.createElement('div');
     wrapper.className = 'buyers-menu ' + className;
@@ -106,40 +107,41 @@ if (buyersLink) {
     trigger.innerHTML = 'Покупателям <span aria-hidden="true">⌄</span>';
     const panel = document.createElement('div');
     panel.className = 'buyers-menu-panel';
-    panel.innerHTML = '<a href="delivery.html#payment">Оплата</a><a href="delivery.html#delivery">Доставка</a><a href="service.html#warranty">Гарантия</a>';
+    panel.innerHTML = '<a href="' + siteHref('delivery.html') + '">Доставка и оплата</a><span class="buyers-menu-placeholder" aria-disabled="true">Отзывы</span><a href="' + siteHref('materials.html') + '">Материалы и обивки</a><a href="' + siteHref('service.html#warranty') + '">Гарантия</a>';
+    panel.id = 'buyers-panel-' + className;
+    trigger.setAttribute('aria-controls', panel.id);
     wrapper.append(trigger, panel);
     const setOpen = opened => {
       wrapper.classList.toggle('is-open', opened);
       trigger.setAttribute('aria-expanded', String(opened));
     };
+    const canHover = () => window.matchMedia('(min-width: 801px) and (hover: hover)').matches;
     trigger.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
-      const desktop = window.matchMedia('(min-width: 801px)').matches;
-      setOpen(desktop || !wrapper.classList.contains('is-open'));
+      setOpen(canHover() && event.detail > 0 || !wrapper.classList.contains('is-open'));
     });
-    wrapper.addEventListener('pointerenter', () => {
-      if (window.matchMedia('(min-width: 801px)').matches) setOpen(true);
-    });
-    wrapper.addEventListener('pointerleave', () => {
-      if (window.matchMedia('(min-width: 801px)').matches) setOpen(false);
-    });
+    wrapper.addEventListener('pointerenter', () => { if (canHover()) setOpen(true); });
+    wrapper.addEventListener('pointerleave', () => { if (canHover() && !wrapper.contains(document.activeElement)) setOpen(false); });
     wrapper.addEventListener('focusout', event => {
       if (!wrapper.contains(event.relatedTarget)) setOpen(false);
     });
     wrapper.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && wrapper.classList.contains('is-open')) {
+        event.preventDefault();
+        event.stopPropagation();
         setOpen(false);
         trigger.focus();
       }
     });
+    panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
     document.addEventListener('click', event => {
       if (!wrapper.contains(event.target)) setOpen(false);
     });
     return wrapper;
   };
-  buyersLink.replaceWith(makeBuyersMenu('buyers-menu-desktop'));
-  if (menu) {
+  buyersLink.replaceWith(makeBuyersMenu(inUtilityRow ? 'buyers-menu-utility' : 'buyers-menu-desktop'));
+  if (menu && !inUtilityRow) {
     const mobileMenu = makeBuyersMenu('buyers-menu-mobile');
     const insertBefore = menu.querySelector(':scope > .mobile-account-link') || menu.querySelector(':scope > .nav-config-mobile');
     menu.insertBefore(mobileMenu, insertBefore || null);
@@ -332,7 +334,7 @@ if (lowerNavigationMenu) {
   }
 }
 const footerLegal = document.querySelector('#site-footer .footer-legal');
-if (footerLegal && !footerLegal.querySelector('.footer-platform-icons')) {
+if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platform-icons')) {
   const socialIcons = document.createElement('div');
   socialIcons.className = 'footer-platform-icons';
   socialIcons.setAttribute('role', 'group');
