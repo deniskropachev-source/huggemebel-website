@@ -1037,3 +1037,44 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .header-top .catalog-nav-actions > a.nav-favorites,
  .header-top .catalog-nav-actions > a.nav-cart{font-size:12px;min-width:56px}
 }
+
+
+/* Force utility actions into the requested vertical icon-over-label layout */
+.header-top .nav-actions > a.nav-account[href*="account.html"],
+.header-top .nav-actions > a.nav-favorites,
+.header-top .nav-actions > a.nav-cart,
+.header-top .catalog-nav-actions > a.nav-account[href*="account.html"],
+.header-top .catalog-nav-actions > a.nav-favorites,
+.header-top .catalog-nav-actions > a.nav-cart{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:68px!important;
+  height:auto!important;
+  padding:0 5px 6px!important;
+  text-align:center!important;
+  line-height:1.15!important;
+}
+.header-top .nav-actions > a.nav-account[href*="account.html"] .header-action-icon,
+.header-top .nav-actions > a.nav-favorites .header-action-icon,
+.header-top .nav-actions > a.nav-cart .header-action-icon,
+.header-top .catalog-nav-actions > a.nav-account[href*="account.html"] .header-action-icon,
+.header-top .catalog-nav-actions > a.nav-favorites .header-action-icon,
+.header-top .catalog-nav-actions > a.nav-cart .header-action-icon{
+  display:flex!important;
+  width:24px!important;
+  height:24px!important;
+  flex:0 0 24px!important;
+  margin:0 auto!important;
+}
+.header-top .nav-actions > a.nav-account[href*="account.html"] .header-action-icon svg,
+.header-top .nav-actions > a.nav-favorites .header-action-icon svg,
+.header-top .nav-actions > a.nav-cart .header-action-icon svg,
+.header-top .catalog-nav-actions > a.nav-account[href*="account.html"] .header-action-icon svg,
+.header-top .catalog-nav-actions > a.nav-favorites .header-action-icon svg,
+.header-top .catalog-nav-actions > a.nav-cart .header-action-icon svg{
+  width:24px!important;
+  height:24px!important;
+}
