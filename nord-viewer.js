@@ -1,6 +1,6 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
 import {OrbitControls} from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
-import {createNordModel} from './nord-model.js?v=10';
+import {createNordModel} from './nord-model.js?v=fabric-texture-set-20261228';
 export function mountNord(stage,color='#164b3c',fabricType='velour'){
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf1f0ed);
 const camera=new THREE.PerspectiveCamera(38,1,.01,100);camera.position.set(3,1.8,3.8);
