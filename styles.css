@@ -4908,3 +4908,10 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
   line-height:1.1!important;
  }
 }
+
+/* Raise the product service block toward the 3D constructor. */
+@media(min-width:851px){
+ html body #product-root .product-detail .product-info .product-service-inline{
+  transform:translateY(-24px)!important;
+ }
+}
