@@ -4937,3 +4937,8 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
   padding:0!important;
  }
 }
+/* Bring the model description closer to the product actions. */
+#product-root .product-detail{padding-bottom:16px!important}
+#product-root .product-description-wide{padding-top:8px!important}
+#product-root .product-description-wide .product-description-under-photos{margin-top:0!important;padding-top:10px!important}
+#product-root .product-description-wide .model-description-title{margin:0 0 12px!important}
