@@ -2509,3 +2509,5 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  #product-root .fabric-collection-texture{height:48px}
  #product-root .fabric-collection-option strong{font-size:11px}
 }
+
+#product-root .fabric-type-option{font-family:inherit;font-weight:600;font-size:13px}
