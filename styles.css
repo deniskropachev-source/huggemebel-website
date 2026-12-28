@@ -4199,3 +4199,30 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   aspect-ratio:4/3;
   object-fit:cover;
 }
+
+
+/* Compact live color swatch beside the fabric picker. */
+#product-root .fabric-selected-swatch{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:42px;
+  padding:5px 9px;
+  border:1px solid #d9dfda;
+  border-radius:5px;
+  background:#fff;
+  color:#293832;
+  font-size:11px;
+  font-weight:600;
+  line-height:1.2;
+  white-space:nowrap;
+}
+#product-root .fabric-selected-swatch>i{
+  display:block;
+  flex:0 0 25px;
+  width:25px;
+  height:25px;
+  border:1px solid rgba(30,40,35,.18);
+  border-radius:50%;
+  background:var(--fabric-color,#164b3c);
+}
