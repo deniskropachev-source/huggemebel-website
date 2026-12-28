@@ -2228,3 +2228,72 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .nord-3d-dialog .nord-3d-footer{padding-top:7px;flex-wrap:wrap}
 .nord-3d-dialog.nord-3d-expanded[open]{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
 @media(max-height:650px),(max-width:600px){.nord-3d-dialog[open]{padding:8px;max-height:calc(100dvh - 12px);height:calc(100dvh - 12px)}.nord-3d-dialog .nord-3d-header h2{font-size:17px}.nord-3d-dialog .nord-3d-close{padding:2px 8px;font-size:20px}.nord-3d-dialog .nord-3d-views,.nord-3d-dialog .nord-3d-exports,.nord-3d-dialog .nord-3d-next{padding:4px 0;gap:4px}.nord-3d-dialog .nord-3d-views button,.nord-3d-dialog .nord-3d-exports button,.nord-3d-dialog .nord-3d-controls button{padding:4px 7px;font-size:11px}.nord-3d-dialog .nord-3d-next small{display:none}.nord-3d-dialog .nord-3d-config{width:auto;padding:7px 10px;font-size:12px}.nord-3d-dialog .nord-3d-footer>span{display:none}.nord-3d-dialog .nord-3d-controls{width:auto;gap:4px}}
+
+
+/* Product gallery: place the thumbnail slider below the main photograph on every screen. */
+#product-root .product-visual:has(.product-gallery){display:block;min-width:0}
+#product-root .product-gallery:has(.gallery-thumb){
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  position:static;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:0;
+}
+#product-root .product-gallery:has(.gallery-thumb)>.product-main-image{
+  order:0;
+  position:relative;
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+#product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
+  order:1;
+  position:static;
+  inset:auto;
+  display:flex;
+  flex-flow:row nowrap;
+  align-items:stretch;
+  gap:10px;
+  width:100%;
+  height:auto;
+  max-height:none;
+  min-width:0;
+  margin:0;
+  padding:0 0 8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+#product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb,
+#product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-pending{
+  display:block;
+  flex:0 0 124px;
+  width:124px;
+  min-width:124px;
+  max-width:124px;
+  height:auto;
+  aspect-ratio:4/3;
+  scroll-snap-align:start;
+}
+@media(max-width:700px){
+  #product-root .product-gallery:has(.gallery-thumb){gap:10px}
+  #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
+    gap:8px;
+    margin:0;
+    padding:0 0 8px;
+  }
+  #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb,
+  #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-pending{
+    flex-basis:104px;
+    width:104px;
+    min-width:104px;
+    max-width:104px;
+  }
+}
