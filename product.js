@@ -68,14 +68,14 @@ root.innerHTML=`<section class="catalog-hero product-compact-hero"><div class="c
 const serviceDialog=document.createElement("dialog");serviceDialog.className="product-service-dialog";serviceDialog.innerHTML='<form method="dialog"><button class="service-close" aria-label="Закрыть">×</button></form><h2></h2><p></p>';root.append(serviceDialog);const serviceDetails=["Стоимость и сроки доставки согласовываются с менеджером при оформлении заказа.","Способ и порядок оплаты согласовываются при оформлении заказа.","Необходимость сборки и условия её выполнения согласовываются при оформлении заказа.","Условия и срок гарантии уточняются в документах на изделие при оформлении заказа."];root.querySelectorAll(".product-service-inline .product-service-item").forEach((item,i)=>{const h=item.querySelector("h3");const b=document.createElement("button");b.type="button";b.className="service-detail-trigger";b.textContent=h.textContent;h.replaceChildren(b);b.addEventListener("click",()=>{serviceDialog.querySelector("h2").textContent=b.textContent;serviceDialog.querySelector("p").textContent=serviceDetails[i];serviceDialog.showModal();});});
 const galleryOpen=root.querySelector(".gallery-open");
 if(galleryOpen){
- const items=nordGallery||[{src:p.image,label:"Основное фото",alt:p.title}];
+ let items=nordGallery||[{src:p.image,label:"Основное фото",alt:p.title}];
  const dialog=document.createElement("dialog");dialog.className="product-lightbox";
  dialog.innerHTML=`<button type="button" class="gallery-close" aria-label="Закрыть">×</button><div class="product-lightbox-thumbs" aria-label="Фотографии изделия"></div><div class="product-lightbox-stage"><img alt=""></div>`;
  root.appendChild(dialog);
  const lightboxThumbContainer=dialog.querySelector(".product-lightbox-thumbs");
  lightboxThumbContainer.innerHTML=items.map((item,index)=>`<button type="button" class="product-lightbox-thumb${index===0?" active":""}" data-lightbox-index="${index}" aria-label="${item.alt}" aria-pressed="${index===0}"><img src="${item.src}" alt=""></button>`).join("");
  const mainImage=galleryOpen.querySelector("img"),dialogImage=dialog.querySelector(".product-lightbox-stage img");
- const thumbs=[...root.querySelectorAll(".gallery-thumb")],lightboxThumbs=[...dialog.querySelectorAll(".product-lightbox-thumb")];let activeIndex=0;
+ let thumbs=[...root.querySelectorAll(".gallery-thumb")],lightboxThumbs=[...dialog.querySelectorAll(".product-lightbox-thumb")];let activeIndex=0;
  function setPhotoBackdrop(frame,src){
   if(!frame||!src)return;
   const safeSrc=new URL(src,document.baseURI).href.replace(/"/g,"%22");
@@ -83,6 +83,17 @@ if(galleryOpen){
  }
  setPhotoBackdrop(galleryOpen,items[0]?.src||mainImage.src);
  thumbs.forEach((button,i)=>setPhotoBackdrop(button,items[i]?.src||button.querySelector("img")?.src));
+ function rebuildGallery(nextItems){
+  if(!Array.isArray(nextItems)||!nextItems.length)return false;
+  items=nextItems;activeIndex=0;
+  const strip=root.querySelector(".gallery-thumbs");
+  if(strip)strip.innerHTML=items.map((item,index)=>'<button type="button" class="gallery-thumb'+(index===0?' active':'')+'" data-gallery-index="'+index+'" aria-label="'+item.alt.replace(/"/g,'&quot;')+'" aria-pressed="'+(index===0)+'"><img src="'+item.src+'" alt="'+item.alt.replace(/"/g,'&quot;')+'" loading="lazy"></button>').join("");
+  lightboxThumbContainer.innerHTML=items.map((item,index)=>'<button type="button" class="product-lightbox-thumb'+(index===0?' active':'')+'" data-lightbox-index="'+index+'" aria-label="'+item.alt.replace(/"/g,'&quot;')+'" aria-pressed="'+(index===0)+'"><img src="'+item.src+'" alt="" loading="lazy"></button>').join("");
+  thumbs=[...root.querySelectorAll(".gallery-thumb")];lightboxThumbs=[...dialog.querySelectorAll(".product-lightbox-thumb")];
+  thumbs.forEach((button,i)=>{setPhotoBackdrop(button,items[i].src);button.addEventListener("click",()=>selectImage(i));});
+  lightboxThumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(i)));
+  selectImage(0);return true;
+ }
  function selectImage(index,open=false){
   activeIndex=Math.max(0,Math.min(index,items.length-1));const item=items[activeIndex];
   mainImage.src=item.src;mainImage.alt=item.alt;dialogImage.src=item.src;dialogImage.alt=item.alt;
@@ -96,6 +107,27 @@ if(galleryOpen){
  galleryOpen.addEventListener("click",()=>selectImage(activeIndex,true));
  dialog.querySelector(".gallery-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+ let nordGalleryManifestPromise=null;
+ root.addEventListener("nord-fabric-change",async()=>{
+  if(!nordGallery)return;
+  try{
+   nordGalleryManifestPromise=nordGalleryManifestPromise||fetch("/huggemebel-website/images/nord/gallery-manifest.json").then(response=>{if(!response.ok)throw new Error("manifest unavailable");return response.json();});
+   const manifest=await nordGalleryManifestPromise;
+   const fabric=manifest.fabrics.find(entry=>entry.id===root.querySelector(".fabric-swatch.selected")?.dataset.fabricId);
+   if(!fabric)return;
+   const order=manifest.galleryOrder||[];
+   const labels={interior:"В интерьере",studio:"Без интерьера",front:"Спереди",top:"Сверху",side:"Сбоку",seams:"Швы",armrest:"Боковина",back:"Спинка"};
+   const nextItems=order.filter(key=>fabric.images?.[key]).map(key=>({src:"/huggemebel-website/"+fabric.directory+"/"+fabric.images[key],label:labels[key]||key,alt:"Диван Nord, "+(labels[key]||key).toLowerCase()+" — "+fabric.name}));
+   if(nextItems.length!==order.length)throw new Error("incomplete gallery");
+   const checks=await Promise.all(nextItems.map(async item=>(await fetch(item.src,{method:"HEAD",cache:"no-store"})).ok));
+   if(!checks.every(Boolean))throw new Error("photos not uploaded");
+   rebuildGallery(nextItems);
+   const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent="Фотографии переключены: "+fabric.name;
+  }catch(error){
+   const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent="Для этого цвета пока нет полного комплекта фотографий. Показаны фотографии изумрудной версии.";
+  }
+ });
+
 }
 if(nordGallery){
 const thumb=document.createElement("button");thumb.type="button";thumb.className="nord-3d-thumb";thumb.setAttribute("aria-label","Открыть 3D-модель Nord");thumb.innerHTML='<img src="'+nordGallery[2].src+'" alt=""><span>3D · 360°</span>';const galleryStrip=root.querySelector(".gallery-thumbs")||root.querySelector(".gallery-thumb")?.parentElement||root.querySelector(".product-visual");galleryStrip?.prepend(thumb);
