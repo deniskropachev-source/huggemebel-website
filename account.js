@@ -21,8 +21,11 @@ const roleContent={
   links:[['Заказы организации','#panel-orders'],['Коммерческие предложения','#panel-quotes'],['Запросить условия для компании','commercial-offer.html']]
  }
 };
+const buyerHiddenTabs=new Set(['quotes','profile']);
 function setAccountRole(role){
  const data=roleContent[role]||roleContent.buyer;
+ tabs.forEach(tab=>{tab.hidden=role==='buyer'&&buyerHiddenTabs.has(tab.dataset.tab);});
+ if(role==='buyer'&&buyerHiddenTabs.has(tabs.find(tab=>tab.classList.contains('active'))?.dataset.tab))openTab('overview');
  roleButtons.forEach(button=>{
   const active=button.dataset.role===role;
   button.classList.toggle('active',active);
@@ -33,6 +36,7 @@ function setAccountRole(role){
  if(roleLinks) roleLinks.innerHTML=data.links.map(([label,href])=>'<a href="'+href+'">'+label+' ↗</a>').join('');
 }
 roleButtons.forEach(button=>button.addEventListener('click',()=>setAccountRole(button.dataset.role)));
+setAccountRole(roleButtons.find(button=>button.classList.contains('active'))?.dataset.role||'buyer');
 roleLinks?.addEventListener('click',event=>{
  const link=event.target.closest('a[href^="#panel-"]');
  if(!link)return;
