@@ -24,7 +24,7 @@ const roleContent={
 const buyerHiddenTabs=new Set(['quotes','profile']);
 function setAccountRole(role){
  const data=roleContent[role]||roleContent.buyer;
- tabs.forEach(tab=>{tab.hidden=role==='buyer'&&buyerHiddenTabs.has(tab.dataset.tab);});
+ tabs.forEach(tab=>{const hidden=role==='buyer'&&buyerHiddenTabs.has(tab.dataset.tab);tab.hidden=hidden;tab.style.display=hidden?'none':'';});
  if(role==='buyer'&&buyerHiddenTabs.has(tabs.find(tab=>tab.classList.contains('active'))?.dataset.tab))openTab('overview');
  roleButtons.forEach(button=>{
   const active=button.dataset.role===role;
