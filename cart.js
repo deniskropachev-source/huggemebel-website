@@ -50,8 +50,15 @@
   const updateCartCount = () => {
     const quantity = count(read());
     document.querySelectorAll('.nav-cart').forEach(link => {
-      const badge = link.querySelector('.cart-count');
-      if (!badge) return;
+      const icon = link.querySelector('.header-action-icon');
+      if (!icon) return;
+      let badge = icon.querySelector('.cart-count');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'cart-count';
+        badge.setAttribute('aria-hidden','true');
+        icon.append(badge);
+      }
       badge.textContent = String(quantity);
       badge.hidden = quantity === 0;
       link.setAttribute('aria-label',quantity ? 'Корзина, товаров: ' + quantity : 'Корзина');
