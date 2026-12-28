@@ -5163,3 +5163,29 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
  margin:0!important;
  transform:none!important;
 }
+
+/* Use the primary Nord photo as the background of its 3D launcher. */
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ background-color:#17252b!important;
+ background-image:none!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb::before{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ background-image:linear-gradient(0deg,rgba(23,37,43,.68),rgba(23,37,43,.04) 78%),var(--nord-3d-thumb-image)!important;
+ background-position:center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb>.nord-3d-badge{
+ z-index:2!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb>.nord-3d-thumb-caption{
+ position:relative!important;
+ z-index:2!important;
+}
