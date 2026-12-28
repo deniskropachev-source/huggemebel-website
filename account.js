@@ -359,6 +359,16 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   if(!list.childElementCount)card.append(el('p','saved-configuration-no-docs','Файлы недоступны в текущем браузере.'));
   else card.append(list);
  }
+ async function deleteConfiguration(configurationId){
+  const db=await openDatabase();
+  await new Promise((resolve,reject)=>{
+   const tx=db.transaction('configurations','readwrite');
+   tx.objectStore('configurations').delete(configurationId);
+   tx.oncomplete=()=>{db.close();resolve();};
+   tx.onerror=()=>{const error=tx.error||new Error('Не удалось удалить конфигурацию');db.close();reject(error);};
+   tx.onabort=()=>{const error=tx.error||new Error('Удаление конфигурации отменено');db.close();reject(error);};
+  });
+ }
  function render(records){
   objectUrls.forEach(url=>URL.revokeObjectURL(url));objectUrls=[];
   root.replaceChildren();
@@ -368,7 +378,19 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    const config=record.config||record;
    const card=el('article','saved-configuration-card');
    const header=el('div','saved-configuration-header');
-   header.append(el('h3','',record.title||record.productName||config.product?.name||'Конфигурация мебели'),el('time','saved-configuration-date',formatDate(record.savedAt||config.savedAt)));
+   const title=record.title||record.productName||config.product?.name||'Конфигурация мебели';
+   const actions=el('div','saved-configuration-actions');
+   const removeButton=el('button','saved-configuration-delete','Удалить');
+   removeButton.type='button';
+   removeButton.setAttribute('aria-label','Удалить сохранённую конфигурацию: '+title);
+   actions.append(el('time','saved-configuration-date',formatDate(record.savedAt||config.savedAt)),removeButton);
+   removeButton.addEventListener('click',async()=>{
+    if(!window.confirm('Удалить сохранённую конфигурацию «'+title+'» и связанные с ней файлы?'))return;
+    removeButton.disabled=true;
+    try{await deleteConfiguration(record.configurationId);await refresh();}
+    catch(_){removeButton.disabled=false;window.alert('Не удалось удалить конфигурацию. Попробуйте ещё раз.');}
+   });
+   header.append(el('h3','',title),actions);
    card.append(header,el('p','saved-configuration-product',(config.product?.name||record.productName||'Модель')+' · '+(config.product?.category||'')));
    const dimensions=config.dimensions||{};
    const grid=el('div','saved-configuration-details');
