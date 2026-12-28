@@ -3239,3 +3239,28 @@ dialog.nord-3d-dialog[open]>.nord-3d-stage canvas{
   width:100%!important;
  }
 }
+
+/* Prevent gallery thumbnail borders from being clipped by the horizontal rail. */
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs{
+ box-sizing:border-box!important;
+ height:94px!important;
+ min-height:94px!important;
+ max-height:94px!important;
+ padding:5px 2px 9px!important;
+ align-items:center!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb,
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+ box-sizing:border-box!important;
+ height:78px!important;
+ min-height:78px!important;
+ max-height:78px!important;
+ margin-top:0!important;
+ margin-bottom:0!important;
+ border-width:1px!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+ overflow:hidden!important;
+}
