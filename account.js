@@ -39,6 +39,7 @@ function setAccountRole(role){
  activeAccountRole=role;
  const buyerMode=role==='buyer';
  document.querySelector('.account-content')?.classList.toggle('buyer-single-page',buyerMode);
+ document.querySelector('.account-layout')?.classList.toggle('buyer-single-page',buyerMode);
  const data=roleContent[role]||roleContent.buyer;
  tabs.forEach(tab=>{const hidden=buyerMode&&buyerHiddenTabs.has(tab.dataset.tab);tab.hidden=hidden;tab.style.display=hidden?'none':'';});
  panels.forEach(panel=>{const hidden=buyerMode&&buyerHiddenTabs.has(panel.id.replace('panel-',''));panel.hidden=hidden;panel.style.display=hidden?'none':'';});
