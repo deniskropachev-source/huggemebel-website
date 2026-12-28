@@ -17,7 +17,7 @@
     if(configuration&&typeof configuration==='object'&&!Array.isArray(configuration)&&configuration.product?.id==='HM-NORD'){
       const d=configuration.dimensions||{},u=configuration.upholstery||{},m=configuration.modules||{};
       const validHex=typeof u.color==='string'&&/^#[0-9a-f]{6}$/i.test(u.color);
-      item.configuration={product:{id:'HM-NORD',name:String(configuration.product.name||'Nord').slice(0,80)},dimensions:{width:Number.isFinite(d.width)?d.width:null,depth:Number.isFinite(d.depth)?d.depth:null,height:Number.isFinite(d.height)?d.height:null},upholstery:{name:String(u.name||'').slice(0,80),color:validHex?u.color:null},modules:{back:String(m.back||'').slice(0,100),arms:String(m.arms||'').slice(0,100),seat:String(m.seat||'').slice(0,100),supports:String(m.supports||'').slice(0,100),supportHeight:String(m.supportHeight??'').slice(0,30)}};
+      item.configuration={product:{id:'HM-NORD',name:String(configuration.product.name||'Nord').slice(0,80)},dimensions:{width:Number.isFinite(d.width)?d.width:null,depth:Number.isFinite(d.depth)?d.depth:null,height:Number.isFinite(d.height)?d.height:null},upholstery:{name:String(u.name||'').slice(0,80),material:String(u.material||'').slice(0,80),color:validHex?u.color:null},modules:{back:String(m.back||'').slice(0,100),arms:String(m.arms||'').slice(0,100),seat:String(m.seat||'').slice(0,100),supports:String(m.supports||'').slice(0,100),supportHeight:String(m.supportHeight??'').slice(0,30)}};
       const preview=typeof value.previewImage==="string"&&value.previewImage.startsWith("data:image/jpeg;base64,")&&value.previewImage.length<2500000?value.previewImage:null;
       item.previewImage=preview;
       item.configuration.previewImage=preview;
@@ -132,7 +132,7 @@
         info.append(preview);
         const cfg=document.createElement('section');cfg.className='cart-config-details';
         const heading=document.createElement('h3');heading.textContent='Комплектация Nord';cfg.append(heading);
-        const rows=[['Размеры',[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].every(Number.isFinite)?[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].join(' × ')+' мм':'Уточняются'],['Обивка',x.configuration.upholstery.name||x.fabric||'Не выбрана'],['Спинка',x.configuration.modules.back||'Не выбрана'],['Боковины',x.configuration.modules.arms||'Не выбраны'],['Сиденье',x.configuration.modules.seat||'Не выбрано'],['Опоры',x.configuration.modules.supports||'Не выбраны']];
+        const rows=[['Размеры',[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].every(Number.isFinite)?[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].join(' × ')+' мм':'Уточняются'],['Обивка',x.configuration.upholstery.name||x.fabric||'Не выбрана'],['Спинка',x.configuration.modules.back||'Не выбрана'],['Боковины',x.configuration.modules.arms||'Не выбраны'],['Сиденье',x.configuration.modules.seat||'Не выбрано'],['Опоры',x.configuration.modules.supports||'Не выбраны'],['Высота опор',x.configuration.modules.supportHeight||'Не указана']];
         rows.forEach(([label,value])=>{const line=document.createElement('p');const strong=document.createElement('strong');strong.textContent=label+': ';line.append(strong,document.createTextNode(value));cfg.append(line);});
         if(x.configuration.upholstery.color){const swatch=document.createElement('span');swatch.className='cart-config-color';swatch.style.backgroundColor=x.configuration.upholstery.color;swatch.setAttribute('aria-label','Цвет обивки '+x.configuration.upholstery.name);cfg.append(swatch);}
         info.append(cfg);
@@ -154,7 +154,7 @@
       if(x.configuration){
         const edit=document.createElement('a');edit.className='button button-outline cart-edit-config';edit.textContent='Изменить в 3D-конструкторе';
         const c=x.configuration,d=c.dimensions||{},u=c.upholstery||{};
-        const m=c.modules||{};const query=new URLSearchParams({source:'huggemebel',category:'sofa-straight',model:'1',widthMm:String(d.width||2000),depthMm:String(d.depth||800),fabricName:u.name||'',fabricColor:u.color||'',back:m.back||'',arms:m.arms||'',seat:m.seat||'',supports:m.supports||'',supportHeight:m.supportHeight||''});
+        const m=c.modules||{};const query=new URLSearchParams({source:'huggemebel',category:'sofa-straight',model:'1',widthMm:String(d.width||2000),depthMm:String(d.depth||800),fabricName:u.name||'',fabricType:u.material||'',fabricColor:u.color||'',back:m.back||'',arms:m.arms||'',seat:m.seat||'',supports:m.supports||'',supportHeight:m.supportHeight||''});
         edit.href='https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?'+query.toString();
         edit.target='_blank';edit.rel='noopener';
         info.append(edit);
