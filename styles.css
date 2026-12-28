@@ -3596,8 +3596,10 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  overflow:hidden!important;
 }
 #product-root dialog.nord-3d-dialog[open]>.nord-3d-header,
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-save-button,
 #product-root dialog.nord-3d-dialog[open]>.nord-3d-views,
 #product-root dialog.nord-3d-dialog[open]>.nord-3d-exports,
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-next,
 #product-root dialog.nord-3d-dialog[open]>.nord-3d-footer{
  top:0!important;
 }
