@@ -418,9 +418,10 @@ if(root&&p){
   if(b){b.setAttribute('aria-label',active?'Убрать из избранного':'Добавить в избранное');b.setAttribute('aria-pressed',String(active));}
  }
  relatedButtons.forEach(el=>el.onclick=()=>{try{window.HMFavorites.toggle(el.dataset.category,el.dataset.model);refreshFavorite();}catch{f.textContent='Не удалось сохранить выбор.';}});
- if(b)b.onclick=()=>{try{if(!window.HMFavorites)throw Error('Favorites unavailable');window.HMFavorites.toggle(id,model);refreshFavorite();if(f)f.textContent='';}catch{if(f)f.textContent='Не удалось сохранить выбор.';}};
+ if(b)b.onclick=()=>{try{if(!window.HMFavorites)throw Error('Favorites unavailable');window.HMFavorites.toggle(id,model);refreshFavorite();if(f)f.textContent=window.HMFavorites.has(id,model)?'Модель добавлена в избранное.':'Модель удалена из избранного.';}catch{if(f)f.textContent='Не удалось сохранить выбор.';}};
  window.addEventListener('hm:favorites-changed',refreshFavorite);
  window.addEventListener('storage',event=>{if(event.key==='hm-favorites-models-v1'||event.key===null)refreshFavorite();});
  window.addEventListener('pageshow',refreshFavorite);
  refreshFavorite();
+ root.dataset.productControlsReady='true';
 }
