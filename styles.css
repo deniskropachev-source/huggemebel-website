@@ -2362,3 +2362,10 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 #product-root .nord-config-summary dd{margin:0;text-align:right;font-size:12px;font-weight:650;color:#293832}
 #product-root .nord-config-summary-note{margin:14px 0 0;color:#7a817c;font-size:11px;line-height:1.5}
 @media(max-width:520px){#product-root .nord-config-summary{padding:16px}#product-root .nord-config-summary dl{grid-template-columns:1fr}}
+
+/* Cart item: detailed 3D configuration */
+.cart-config-details{margin:12px 0;padding:13px 15px;border:1px solid #e1e5df;border-radius:7px;background:#f7f8f5}
+.cart-config-details h3{margin:0 0 8px;font-size:13px;font-weight:650;color:#293832}
+.cart-config-details p{margin:5px 0;font-size:12px;line-height:1.45;color:#59635d}
+.cart-config-details p strong{color:#303b35}
+.cart-config-color{display:inline-block;width:19px;height:19px;margin-top:5px;border:1px solid rgba(0,0,0,.18);border-radius:50%;vertical-align:middle}
