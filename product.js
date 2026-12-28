@@ -33,7 +33,7 @@ const p=base&&validModel?{...base,title:id==='sofa-straight'&&model==='1'?'Nord'
 const nordDimensions=id==="sofa-straight"&&model==="1"?{width:2000,depth:800,height:800}:null;
 const nordGallery=nordDimensions?[
  {src:base.image,label:"В интерьере",alt:"Диван Nord в интерьере гостиной"},
- {src:"/huggemebel-website/images/nord/nord-studio.webp?v=nord-gallery-20261227-2",label:"Без интерьера",alt:"Диван Nord на нейтральном фоне"},
+ {src:"/huggemebel-website/images/nord/nord-studio.webp?v=nord-clean-seam-20261228",label:"Без интерьера",alt:"Диван Nord на нейтральном фоне"},
  {src:"/huggemebel-website/images/nord/nord-front.webp?v=nord-gallery-20261227-2",label:"Спереди",alt:"Диван Nord, вид спереди"},
  {src:"/huggemebel-website/images/nord/nord-top.webp?v=nord-gallery-20261227-2",label:"Сверху",alt:"Диван Nord, вид сверху"},
  {src:"/huggemebel-website/images/nord/nord-side.webp?v=nord-gallery-20261227-2",label:"Сбоку",alt:"Диван Nord, вид сбоку"},
