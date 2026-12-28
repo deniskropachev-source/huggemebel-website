@@ -3771,6 +3771,41 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  cursor:wait!important;
 }
 
+
+
+/* Center the viewer utility buttons and align the 3D configurator with the export row. */
+#product-root dialog.nord-3d-dialog[open] .nord-3d-bottom-dock .nord-3d-footer .nord-3d-controls{
+ left:50%!important;
+ right:auto!important;
+ transform:translateX(-50%)!important;
+ justify-content:center!important;
+}
+#product-root dialog.nord-3d-dialog[open] .nord-3d-control-panel>.nord-3d-exports{
+ display:flex!important;
+ align-items:center!important;
+}
+#product-root dialog.nord-3d-dialog[open] .nord-3d-control-panel>.nord-3d-exports>.nord-3d-config{
+ margin-left:auto!important;
+ flex:0 0 auto!important;
+ padding:9px 16px!important;
+}
+#product-root dialog.nord-3d-dialog[open] .nord-3d-control-panel>.nord-3d-next{
+ justify-content:flex-start!important;
+}
+@media(max-width:600px){
+ #product-root dialog.nord-3d-dialog[open] .nord-3d-bottom-dock .nord-3d-footer .nord-3d-controls{
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:calc(100% - 16px)!important;
+ }
+ #product-root dialog.nord-3d-dialog[open] .nord-3d-control-panel>.nord-3d-exports>.nord-3d-config{
+  margin-left:auto!important;
+ }
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
