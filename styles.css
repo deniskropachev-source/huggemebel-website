@@ -3823,6 +3823,64 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  }
 }
 
+
+
+/* Restore the 3D dialog title and close button above the model viewport. */
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-header{
+ position:relative!important;
+ z-index:50!important;
+ display:flex!important;
+ flex:0 0 42px!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ width:100%!important;
+ min-height:42px!important;
+ height:42px!important;
+ margin:0 0 8px!important;
+ padding:0!important;
+ overflow:visible!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-header h2{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:relative!important;
+ z-index:51!important;
+ margin:0!important;
+ color:#17252b!important;
+ font-size:20px!important;
+ line-height:1.2!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-header>.nord-3d-close{
+ position:relative!important;
+ z-index:52!important;
+ visibility:visible!important;
+ opacity:1!important;
+ flex:0 0 46px!important;
+ width:46px!important;
+ min-width:46px!important;
+ height:46px!important;
+ min-height:46px!important;
+ margin:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-stage{
+ position:relative!important;
+ z-index:1!important;
+ margin-top:0!important;
+}
+@media(max-width:600px){
+ #product-root dialog.nord-3d-dialog[open]>.nord-3d-header{
+  flex-basis:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  margin-bottom:6px!important;
+ }
+ #product-root dialog.nord-3d-dialog[open]>.nord-3d-header h2{font-size:17px!important}
+ #product-root dialog.nord-3d-dialog[open]>.nord-3d-header>.nord-3d-close{
+  flex-basis:40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+ }
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
