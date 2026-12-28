@@ -3706,3 +3706,30 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  #product-root .fabric-variant-option strong{font-size:11px}
  #product-root .fabric-variant-option small{font-size:10px}
 }
+
+
+/* Plain, fully visible 3D label — no icon, badge, border or background. */
+#product-root .nord-3d-thumb .nord-3d-badge{
+  position:absolute!important;
+  z-index:5!important;
+  top:8px!important;
+  left:8px!important;
+  right:auto!important;
+  bottom:auto!important;
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  letter-spacing:.04em!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.8)!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
