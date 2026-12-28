@@ -29,7 +29,7 @@ banquette:{subtitle:"Для прихожей, спальни или обеден
 const p=base&&validModel?{...base,title:id==='sofa-straight'&&model==='1'?'Nord':base.title+' '+modelNames[Number(model)-1],sku:base.sku+'-'+model,description:modelDescriptions[id]?.[Number(model)-1]||base.description,...(model==='3'?homeModelContent[id]:{})}:null;
 const nordDimensions=id==="sofa-straight"&&model==="1"?{width:2000,depth:800,height:800}:null;
 const nordGallery=nordDimensions?[
- {src:"/huggemebel-website/images/nord/nord-interior-expanded.svg?v=nord-photo-single-table-20261228",label:"В интерьере",alt:"Диван Nord в интерьере гостиной"},
+ {src:base.image,label:"В интерьере",alt:"Диван Nord в интерьере гостиной"},
  {src:"/huggemebel-website/images/nord/nord-studio.webp?v=nord-gallery-20261227-2",label:"Без интерьера",alt:"Диван Nord на нейтральном фоне"},
  {src:"/huggemebel-website/images/nord/nord-front.webp?v=nord-gallery-20261227-2",label:"Спереди",alt:"Диван Nord, вид спереди"},
  {src:"/huggemebel-website/images/nord/nord-top.webp?v=nord-gallery-20261227-2",label:"Сверху",alt:"Диван Nord, вид сверху"},
@@ -38,7 +38,6 @@ const nordGallery=nordDimensions?[
  {src:"/huggemebel-website/images/nord/nord-armrest.webp?v=nord-gallery-20261227-2",label:"Боковина",alt:"Деталь боковины дивана Nord"},
  {src:"/huggemebel-website/images/nord/nord-back.webp?v=nord-gallery-20261227-2",label:"Спинка",alt:"Деталь спинки дивана Nord"}
 ]:null;
-if(nordGallery){p.image=nordGallery[0].src;}
 if(base&&(!model||validModel)){const canonicalUrl=new URL(routePath(id,validModel?model:null),'https://deniskropachev-source.github.io/huggemebel-website/');let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=canonicalUrl.href;const setMeta=(property,value)=>{let tag=document.querySelector('meta[property="'+property+'"]');if(!tag){tag=document.createElement('meta');tag.setAttribute('property',property);document.head.append(tag);}tag.content=value;};const setNameMeta=(name,value)=>{let tag=document.querySelector('meta[name="'+name+'"]');if(!tag){tag=document.createElement('meta');tag.name=name;document.head.append(tag);}tag.content=value;};setMeta('og:url',canonicalUrl.href);setMeta('og:title',(p?.title||base.title)+' — HuggeMebel');setMeta('og:description',p?.description||base.description);if(p){const socialImage=nordDimensions?new URL('images/nord/nord-interior.webp',documentsBase).href:p.image;setMeta('og:image',socialImage);setMeta('og:image:alt',nordDimensions?'Диван Nord в интерьере гостиной':p.title);setNameMeta('twitter:title',p.title+' — HuggeMebel');setNameMeta('twitter:description',p.description||base.description);setNameMeta('twitter:image',socialImage);setNameMeta('twitter:image:alt',nordDimensions?'Диван Nord в интерьере гостиной':p.title);}}
 
 if(root&&base&&!validModel){
