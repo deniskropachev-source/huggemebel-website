@@ -4407,3 +4407,93 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   .header .header-top>.brand .brand-mark{width:26px!important;height:26px!important;flex-basis:26px!important}
   .header .header-top .nav-actions>.nav-icon-action{min-width:36px!important;width:36px!important}
 }
+
+/* Spread the fabric picker, selected color and 3D action across the gallery width. */
+#product-root .compact-color-picker .product-color-row{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:12px!important;
+ flex-wrap:nowrap!important;
+ width:100%!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-open,
+#product-root .compact-color-picker .product-color-row>.product-view-3d,
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch{
+ box-sizing:border-box!important;
+ height:46px!important;
+ min-height:46px!important;
+ max-height:46px!important;
+ margin:0!important;
+ border-radius:6px!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-open{
+ flex:0 1 auto!important;
+ min-width:0!important;
+ padding:0 18px!important;
+ border:1px solid #c9c9c4!important;
+ background:#fff!important;
+ color:#24312e!important;
+ font:600 14px/1.2 "Onest",Arial,sans-serif!important;
+ white-space:nowrap!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch{
+ flex:0 0 auto!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ gap:7px!important;
+ padding:0 12px!important;
+ border:1px solid #c9c9c4!important;
+ background:#fff!important;
+ color:#24312e!important;
+ font:600 13px/1.2 "Onest",Arial,sans-serif!important;
+ white-space:nowrap!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch>i{
+ flex:0 0 25px!important;
+ width:25px!important;
+ height:25px!important;
+}
+#product-root .compact-color-picker .product-color-row>.product-view-3d{
+ flex:0 0 auto!important;
+ padding:0 18px!important;
+ border:1px solid #17252b!important;
+ background:#17252b!important;
+ color:#fff!important;
+ font:600 14px/1.2 "Onest",Arial,sans-serif!important;
+ white-space:nowrap!important;
+}
+#product-root .compact-color-picker .product-color-row>.product-view-3d:hover{
+ border-color:#17252b!important;
+ background:#17252b!important;
+ color:#fff!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-open:focus-visible,
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch:focus-visible,
+#product-root .compact-color-picker .product-color-row>.product-view-3d:focus-visible{
+ outline:2px solid #78c7df!important;
+ outline-offset:3px!important;
+}
+@media(max-width:600px){
+ #product-root .compact-color-picker .product-color-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  justify-content:stretch!important;
+  gap:10px 12px!important;
+ }
+ #product-root .compact-color-picker .product-color-row>.fabric-open{
+  grid-column:1/-1!important;
+  width:100%!important;
+  white-space:normal!important;
+  text-align:left!important;
+ }
+ #product-root .compact-color-picker .product-color-row>.fabric-selected-swatch{
+  grid-column:1!important;
+  justify-self:start!important;
+ }
+ #product-root .compact-color-picker .product-color-row>.product-view-3d{
+  grid-column:2!important;
+  justify-self:end!important;
+  width:auto!important;
+ }
+}
