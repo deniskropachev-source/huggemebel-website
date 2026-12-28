@@ -3635,3 +3635,74 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 @media(min-width:701px){
   #product-root .nord-3d-thumb{margin-top:0;margin-bottom:8px}
 }
+
+/* Photo swatches inside a selected fabric collection, matching the supplier sample-gallery layout. */
+#product-root .fabric-variants{
+ margin:18px 0 4px;
+ padding-top:14px;
+ border-top:1px solid #dfe4df;
+}
+#product-root .fabric-variants h3{
+ margin:0 0 12px;
+ font-size:14px;
+}
+#product-root .fabric-variant-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px 16px;
+}
+#product-root .fabric-variant-option{
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ min-width:0;
+ padding:0 0 8px;
+ border:1px solid transparent;
+ border-radius:5px;
+ background:transparent;
+ color:#293832;
+ text-align:center;
+ cursor:pointer;
+ transition:border-color .15s ease,background .15s ease;
+}
+#product-root .fabric-variant-photo{
+ display:block;
+ width:100%;
+ aspect-ratio:4/3;
+ border-radius:2px;
+ background-repeat:no-repeat;
+ background-size:400% 200%;
+ box-shadow:inset 0 0 0 1px #17252b18;
+}
+#product-root .fabric-variant-option strong{
+ display:block;
+ margin:7px 4px 1px;
+ font-size:12px;
+ line-height:1.35;
+ font-weight:600;
+}
+#product-root .fabric-variant-option small{
+ display:block;
+ margin:0 4px;
+ color:#7a837d;
+ font-size:11px;
+ line-height:1.35;
+}
+#product-root .fabric-variant-option:hover{
+ background:#f0f4f1;
+ border-color:#c8d8ce;
+}
+#product-root .fabric-variant-option.selected{
+ background:#edf4ef;
+ border-color:#315d4c;
+ box-shadow:0 0 0 1px #315d4c;
+}
+#product-root .fabric-variant-option:focus-visible{
+ outline:2px solid #459bb4;
+ outline-offset:3px;
+}
+@media(max-width:480px){
+ #product-root .fabric-variant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #product-root .fabric-variant-option strong{font-size:11px}
+ #product-root .fabric-variant-option small{font-size:10px}
+}
