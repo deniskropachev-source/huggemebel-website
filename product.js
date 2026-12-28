@@ -356,18 +356,33 @@ function updateRequest(){syncConfiguratorLink();}
 
 function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen)fabricOpen.textContent="Выбрать ткань: "+label;const note=root.querySelector("#fabric-picker-note");if(note)note.textContent="Показана условная визуализация фактуры. Это не фотография реального образца ткани; реальные фото и артикулы добавим после получения материалов.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.galleryStatus==="available"?"Выбран демонстрационный оттенок; фотографии коллекции будут добавлены отдельно.":"Фотографии выбранного исполнения ещё не загружены.";}
 renderFabric();
-window.addEventListener("message",event=>{
- if(event.origin!=="https://deniskropachev-source.github.io"||event.data?.type!=="HUGGEMEBEL_NORD_CONFIG")return;
- const config=event.data.payload;if(!config||config.product?.id!=="HM-NORD"||!config.dimensions||!config.upholstery)return;
- const hex=String(config.upholstery.color||"");if(!/^#[0-9a-f]{6}$/i.test(hex))return;
- selected={...selected,tone:config.upholstery.name||selected.tone,hex};
+function applyNordReturnedConfig(config){
+ if(!config||config.product?.id!=="HM-NORD"||!config.dimensions||!config.upholstery)return false;
+ const hex=String(config.upholstery.color||"");
+ if(!/^#[0-9a-f]{6}$/i.test(hex))return false;
+ const materialName=String(config.upholstery.material||"");
+ const matchingType=fabricTypes.find(item=>item.name===materialName);
+ if(matchingType)selectedTypeId=matchingType.id;
+ const matchingColor=fabricColors.find(item=>item.hex?.toLowerCase()===hex.toLowerCase());
+ if(matchingColor)selectedColorId=matchingColor.id;
+ selected={...selected,tone:String(config.upholstery.name||selected.tone).slice(0,100),hex,type:materialName||selected.type,typeId:selectedTypeId};
  renderFabricChoices();renderFabric();
- 
- const note=root.querySelector("#fabric-gallery-status");if(note)note.textContent="Конфигурация из 3D-конструктора получена. Цвет: "+selected.tone+"; модули: "+[config.modules?.back,config.modules?.arms,config.modules?.seat].filter(Boolean).join(", ");
+ const note=root.querySelector("#fabric-gallery-status");
+ if(note)note.textContent="Конфигурация из 3D-конструктора получена. Цвет: "+selected.tone+"; модули: "+[config.modules?.back,config.modules?.arms,config.modules?.seat].filter(Boolean).join(", ");
  updateRequest();
  renderNordConfigurationSummary(config);
+ saveUpholsteryConfig();
  root.dispatchEvent(new CustomEvent("nord-configuration-returned",{detail:config}));
+ return true;
+}
+window.addEventListener("message",event=>{
+ if(event.origin!=="https://deniskropachev-source.github.io"||event.data?.type!=="HUGGEMEBEL_NORD_CONFIG")return;
+ applyNordReturnedConfig(event.data.payload);
 });
+try{
+ const returned=JSON.parse(localStorage.getItem("huggemebel-nord-return-v1")||"null");
+ if(applyNordReturnedConfig(returned))localStorage.removeItem("huggemebel-nord-return-v1");
+}catch(error){console.warn("Не удалось восстановить конфигурацию Nord",error);}
 function renderNordConfigurationSummary(config){
  const panel=root.querySelector("#nord-config-summary");if(!panel||!config)return;if(typeof config.previewImage==="string"&&config.previewImage.startsWith("data:image/jpeg;base64,")&&config.previewImage.length<2500000){panel.dataset.previewImage=config.previewImage;try{sessionStorage.setItem("nord-returned-preview",config.previewImage);}catch(_){}}
  const dims=config.dimensions||{};
@@ -392,7 +407,10 @@ if(addToCartButton)addToCartButton.addEventListener("click",()=>{
  if(!window.HMCart||typeof window.HMCart.add!=="function"){if(feedback)feedback.textContent="Корзина временно недоступна. Обновите страницу и попробуйте ещё раз.";return;}
  addToCartButton.disabled=true;addToCartButton.setAttribute("aria-busy","true");
  try{
-  window.HMCart.add({image:new URL(p.image,document.baseURI).href,title:p.title,sku:p.sku,price:p.price,category:id,model,custom,quantity:1,width:custom?Number(w.value):(nordDimensions?.width??null),depth:custom?Number(d.value):(nordDimensions?.depth??null),height:nordDimensions?.height??null,fabric:selected.type+" — "+selected.tone+" — "+selected.collection+" ("+selected.id+")",purpose:"Для дома",configuration:nordDimensions?sessionStorage.getItem("nord-returned-configuration")||null:null,previewImage:nordDimensions?sessionStorage.getItem("nord-returned-preview")||null:null});
+  let returnedConfig=null;
+  if(nordDimensions){try{returnedConfig=JSON.parse(sessionStorage.getItem("nord-returned-configuration")||"null");}catch(_){}}
+  const returnedDimensions=returnedConfig?.product?.id==="HM-NORD"?returnedConfig.dimensions||{}:{};
+  window.HMCart.add({image:new URL(p.image,document.baseURI).href,title:p.title,sku:p.sku,price:p.price,category:id,model,custom,quantity:1,width:custom?Number(w.value):(Number.isFinite(returnedDimensions.width)?returnedDimensions.width:(nordDimensions?.width??null)),depth:custom?Number(d.value):(Number.isFinite(returnedDimensions.depth)?returnedDimensions.depth:(nordDimensions?.depth??null)),height:Number.isFinite(returnedDimensions.height)?returnedDimensions.height:(nordDimensions?.height??null),fabric:selected.type+" — "+selected.tone+" — "+selected.collection+" ("+selected.id+")",purpose:"Для дома",configuration:nordDimensions?sessionStorage.getItem("nord-returned-configuration")||null:null,previewImage:nordDimensions?sessionStorage.getItem("nord-returned-preview")||null:null});
   if(feedback){feedback.replaceChildren(document.createTextNode("Товар добавлен в корзину. "));const link=document.createElement("a");link.href="cart.html";link.textContent="Перейти в корзину";feedback.append(link);}
  }catch(error){if(feedback)feedback.textContent="Не удалось добавить товар. Проверьте свободное место в браузере и попробуйте ещё раз.";}
  finally{addToCartButton.disabled=false;addToCartButton.removeAttribute("aria-busy");}
