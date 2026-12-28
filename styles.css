@@ -3023,3 +3023,14 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 #product-root .product-purchase-row #favorite-model{
  pointer-events:auto!important;
 }
+
+
+/* Accessible, clickable product share control. */
+.product-share-icon{
+ appearance:none;border:0;background:transparent;padding:3px;cursor:pointer;
+ color:inherit;display:inline-flex;align-items:center;justify-content:center;
+ border-radius:6px;min-width:30px;min-height:30px;
+}
+.product-share-icon:hover{background:rgba(69,155,180,.10)}
+.product-share-icon:focus-visible{outline:2px solid #459bb4;outline-offset:3px}
+.product-share-status{font-size:11px;color:#536168;max-width:180px}
