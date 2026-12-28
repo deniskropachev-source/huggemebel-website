@@ -5147,3 +5147,19 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 .account-content.buyer-single-page .buyer-page-nav a:hover{background:#edf4f4;color:#17252b}
 .account-layout.buyer-single-page .account-content{min-height:0}
 @media(max-width:760px){.account-layout.buyer-single-page{grid-template-columns:minmax(0,1fr)}.account-content.buyer-single-page .buyer-page-nav{gap:6px}.account-content.buyer-single-page .buyer-page-nav a{min-height:34px;padding:0 10px}}
+
+
+/* Keep the Nord 3D control active and place its label at the lower left. */
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb{
+ position:relative!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb>.nord-3d-badge{
+ position:absolute!important;
+ inset:auto auto 6px 6px!important;
+ top:auto!important;
+ right:auto!important;
+ bottom:6px!important;
+ left:6px!important;
+ margin:0!important;
+ transform:none!important;
+}
