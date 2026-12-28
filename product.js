@@ -306,7 +306,7 @@ if(swatches)swatches.addEventListener("click",event=>{const btn=event.target.clo
 if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 renderFabricChoices();
 
-const isCustom=()=>root.querySelector("[name=configuration]").value==='custom';
+const isCustom=()=>false; // Размеры в карточке товара не редактируются; индивидуальные параметры задаются в 3D-конфигураторе.
 function syncConfiguratorLink(){const url=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');const params={v:'101',step:'1',source:'huggemebel',category:id,model,sku:p.sku,configuration:isCustom()?'custom':'standard',currency:'RUB',quantity:1};if(isCustom()){for(const k of ['width','depth']){const el=root.querySelector('#custom-'+k);if(el.value&&el.checkValidity())params[k+'Mm']=el.value;}}if(id==='sofa-straight'&&model==='1'){params.widthMm=params.widthMm||2000;params.depthMm=params.depthMm||800;params.heightMm=800;}params.fabricId=selected.id;params.fabricName=selected.tone;params.fabricColor=selected.hex;params.fabricType=selected.type;params.fabricCollection=selected.collection;params.fabricCollectionId=selected.collectionId;params.fabricArticle=selected.article||"";params.fabricComposition=selected.composition||"";params.fabricDensity=selected.density||"";url.search=new URLSearchParams(params).toString();root.querySelectorAll('.product-view-3d,.product-config-link').forEach(a=>a.href=url.href);}
 function updateRequest(){syncConfiguratorLink();const drawing=root.querySelector(".drawing-values");if(drawing){const w=root.querySelector("#custom-width"),d=root.querySelector("#custom-depth");drawing.textContent=isCustom()?"Выбранные размеры: ширина "+(w.value&&w.checkValidity()?w.value+" мм":"не задана")+", глубина "+(d.value&&d.checkValidity()?d.value+" мм":"не задана")+". "+(nordDimensions?"Высота фиксирована: "+nordDimensions.height+" мм.":"Высота фиксирована, уточняется."):(nordDimensions?"Размеры модели Nord: "+nordDimensions.width+" × "+nordDimensions.depth+" × "+nordDimensions.height+" мм.":"Стандартные размеры уточняются.");}}
 
@@ -339,7 +339,7 @@ function renderNordConfigurationSummary(config){
  panel.hidden=false;
  try{sessionStorage.setItem("nord-returned-configuration",JSON.stringify(config));}catch(_){}
 }
-function syncConfiguration(){const custom=isCustom();root.querySelector(".product-customizer").hidden=!custom;root.querySelector(".fabric-picker").hidden=false;updateRequest();}
+function syncConfiguration(){const fabricPicker=root.querySelector(".fabric-picker");if(fabricPicker)fabricPicker.hidden=false;updateRequest();}
 root.querySelectorAll("[name=configuration]").forEach(el=>el.addEventListener("change",syncConfiguration));
 root.querySelectorAll(".product-dimensions input").forEach(el=>el.addEventListener("input",updateRequest));
 root.querySelectorAll("[data-dimension]").forEach(b=>b.addEventListener("click",()=>{const el=root.querySelector("#custom-"+b.dataset.dimension);if(!el.value){el.focus();return;}el.value=String(Math.max(100,Math.round(Number(el.value)/100)*100+Number(b.dataset.delta)));updateRequest();}));
