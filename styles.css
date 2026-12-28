@@ -4698,3 +4698,21 @@ html body .related-products .related-card > .related-favorite{display:none!impor
 
 /* Rounded corners for the product 3D configurator button. */
 #product-root .compact-color-picker .product-color-row>.product-view-3d{border-radius:8px!important}
+
+/* Match the product configurator button to the homepage header CTA. */
+#product-root .compact-color-picker .product-color-row>.fabric-open,
+#product-root .compact-color-picker .product-color-row>.product-view-3d{
+ height:52px!important;
+ min-height:52px!important;
+ max-height:52px!important;
+}
+#product-root .compact-color-picker .product-color-row>.product-view-3d{
+ justify-self:end!important;
+ width:157px!important;
+ min-width:157px!important;
+ max-width:157px!important;
+ padding:0 22px!important;
+ font-size:14px!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+}
