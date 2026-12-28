@@ -2592,3 +2592,10 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
   height:78px!important;min-height:78px!important;max-height:78px!important;
  }
 }
+
+.nord-3d-texture-scale{display:grid;grid-template-columns:1fr;gap:5px;padding:8px 0;border-bottom:1px solid #d9dedb;color:#17252b;font-size:12px}
+.nord-3d-texture-scale label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nord-3d-texture-scale output{font-variant-numeric:tabular-nums;font-weight:650}
+.nord-3d-texture-scale input{width:100%;accent-color:#286b58;cursor:pointer}
+.nord-3d-texture-hints{display:flex;justify-content:space-between;color:#77827c;font-size:10px}
+.nord-3d-dialog .nord-3d-texture-scale{flex:0 0 auto}
