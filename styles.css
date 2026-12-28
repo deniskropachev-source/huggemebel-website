@@ -3520,3 +3520,14 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 #product-root .fabric-picker-note{
  line-height:1.5;
 }
+
+/* Real supplier swatches sit over the illustrative textile texture; failed image loads keep the CSS preview visible. */
+#product-root .fabric-collection-texture{
+ position:relative!important;overflow:hidden!important;
+}
+#product-root .fabric-collection-texture>img{
+ position:absolute!important;inset:0!important;
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;
+ border:0!important;border-radius:inherit!important;
+}
