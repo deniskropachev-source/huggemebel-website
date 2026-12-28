@@ -374,7 +374,8 @@ function renderFabricChoices(){
   const samples=collection.samples||[];
   variants.innerHTML=samples.length?'<section class="fabric-variants"><h3>4. Выберите ткань</h3><p class="fabric-variants-help">Фотографии отдельных однотонных образцов выбранной коллекции.</p><div class="fabric-variant-grid">'+samples.map(sample=>{
    const photo=sample.photo||"";
-   const style=photo?'background-image:url('+JSON.stringify(photo)+');background-position:'+(sample.position||"center")+' ;background-size:400% 200%;background-repeat:no-repeat;':'background-color:'+sample.hex+';';
+   const safePhoto=photo.replace(/[\"'()\\\\\\s]/g,character=>encodeURIComponent(character));
+   const style=photo?'background-color:'+sample.hex+';background-image:url('+safePhoto+');background-position:'+(sample.position||"center")+';background-size:400% 200%;background-repeat:no-repeat;':'background-color:'+sample.hex+';';
    return '<button type="button" class="fabric-variant-option'+(sample.id===selectedFabricSampleId?' selected':'')+'" data-fabric-sample="'+sample.id+'" aria-pressed="'+(sample.id===selectedFabricSampleId)+'"><span class="fabric-variant-photo" style="'+style+'"></span><strong>'+sample.name+'</strong><small>'+sample.ru+'</small></button>';
   }).join('')+'</div></section>':'';
   variants.querySelectorAll(".fabric-variant-photo").forEach(photo=>photo.addEventListener("error",()=>photo.remove(),{once:true}));
