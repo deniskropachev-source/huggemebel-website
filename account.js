@@ -155,47 +155,98 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
 })();
 
 
-/* Local-only message centre prototype. Production transport must be implemented server-side via Bitrix24. */
+/* Browser-local message composer prototype. */
 (() => {
  const root=document.getElementById('message-center');
  if(!root)return;
- const storageKey='huggemebel-demo-messages-v1';
+ const storageKey='huggemebel-account-messages-v2';
  const threads={
-  'HM-DEMO-001':{title:'Оснащение ресторанной зоны',subtitle:'HM-DEMO-001 · Менеджер проекта',seed:[{author:'manager',name:'Менеджер проекта',time:'12:10',text:'Здравствуйте! Направили вам демонстрационную карточку заказа. Посмотрите, пожалуйста, комплектацию и материалы обивки.'},{author:'client',name:'Вы',time:'12:24',text:'Добрый день! Проверю размеры и вернусь с замечаниями.'}]},
-  'HM-DEMO-002':{title:'Банкетки по размерам',subtitle:'HM-DEMO-002 · Менеджер проекта',seed:[{author:'manager',name:'Менеджер проекта',time:'Вчера',text:'Для подготовки расчёта необходимо уточнить желаемые размеры и количество банкеток.'}]}
+  'HM-DEMO-001':{title:'Оснащение ресторанной зоны',subtitle:'HM-DEMO-001 · Менеджер проекта'},
+  'HM-DEMO-002':{title:'Банкетки по размерам',subtitle:'HM-DEMO-002 · Менеджер проекта'}
  };
  let active='HM-DEMO-001', messages={};
  try{messages=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(_){messages={};}
- Object.keys(threads).forEach(id=>{if(!Array.isArray(messages[id]))messages[id]=threads[id].seed.slice();});
- const stream=document.getElementById('message-stream'),form=document.getElementById('message-composer'),input=document.getElementById('message-input');
- const title=document.getElementById('message-thread-title'),subtitle=document.getElementById('message-thread-subtitle');
+ Object.keys(threads).forEach(id=>{if(!Array.isArray(messages[id]))messages[id]=[];});
+ const stream=document.getElementById('message-stream');
+ const form=document.getElementById('message-composer');
+ const input=document.getElementById('message-input');
+ const fileInput=document.getElementById('message-files');
+ const pending=document.getElementById('message-pending-files');
+ const title=document.getElementById('message-thread-title');
+ const subtitle=document.getElementById('message-thread-subtitle');
+ let selectedFiles=[];
  function save(){try{localStorage.setItem(storageKey,JSON.stringify(messages));}catch(_){/* storage may be unavailable */}}
+ function formatSize(bytes){
+  if(bytes<1024)return bytes+' Б';
+  if(bytes<1024*1024)return Math.round(bytes/1024)+' КБ';
+  return (bytes/(1024*1024)).toFixed(1)+' МБ';
+ }
+ function renderPending(){
+  pending.replaceChildren();
+  pending.hidden=selectedFiles.length===0;
+  selectedFiles.forEach((file,index)=>{
+   const item=document.createElement('div');item.className='message-file-chip';
+   const name=document.createElement('span');name.textContent=file.name+' · '+formatSize(file.size);
+   const remove=document.createElement('button');remove.type='button';remove.dataset.removeFile=String(index);remove.setAttribute('aria-label','Убрать файл '+file.name);remove.textContent='×';
+   item.append(name,remove);pending.append(item);
+  });
+ }
  function render(){
   const data=threads[active];title.textContent=data.title;subtitle.textContent=data.subtitle;stream.replaceChildren();
+  if(messages[active].length===0){
+   const empty=document.createElement('p');empty.className='message-empty-state';empty.textContent='Напишите менеджеру по этому проекту или прикрепите файл.';
+   stream.append(empty);
+  }
   messages[active].forEach(item=>{
    const bubble=document.createElement('article');bubble.className='message-bubble '+(item.author==='client'?'message-own':'message-from');
    const meta=document.createElement('div');meta.className='message-meta';
    const name=document.createElement('b');name.textContent=item.name;
    const time=document.createElement('time');time.textContent=item.time;
-   meta.append(name,time);
-   const body=document.createElement('p');body.textContent=item.text;
-   bubble.append(meta,body);stream.append(bubble);
+   meta.append(name,time);bubble.append(meta);
+   if(item.text){const body=document.createElement('p');body.textContent=item.text;bubble.append(body);}
+   if(Array.isArray(item.files)&&item.files.length){
+    const files=document.createElement('div');files.className='message-file-list';
+    item.files.forEach(file=>{
+     const attachment=document.createElement('div');attachment.className='message-file-attachment';
+     const name=document.createElement('span');name.textContent=file.name;
+     const size=document.createElement('small');size.textContent=formatSize(file.size);
+     attachment.append(name,size);files.append(attachment);
+    });
+    bubble.append(files);
+   }
+   stream.append(bubble);
   });
   stream.scrollTop=stream.scrollHeight;
  }
  root.querySelectorAll('[data-thread]').forEach(button=>button.addEventListener('click',()=>{
   active=button.dataset.thread;
   root.querySelectorAll('[data-thread]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
-  render();input.value='';
+  render();input.value='';selectedFiles=[];renderPending();
  }));
+ fileInput.addEventListener('change',()=>{
+  selectedFiles.push(...Array.from(fileInput.files||[]));
+  fileInput.value='';renderPending();
+ });
+ pending.addEventListener('click',event=>{
+  const button=event.target.closest('[data-remove-file]');
+  if(!button)return;
+  selectedFiles.splice(Number(button.dataset.removeFile),1);renderPending();
+ });
  form.addEventListener('submit',event=>{
-  event.preventDefault();const text=input.value.trim();if(!text)return;
-  messages[active].push({author:'client',name:'Вы',time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),text});
-  save();render();input.value='';input.focus();
+  event.preventDefault();
+  const text=input.value.trim();
+  if(!text&&!selectedFiles.length)return;
+  messages[active].push({
+   author:'client',
+   name:'Вы',
+   time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),
+   text,
+   files:selectedFiles.map(file=>({name:file.name,size:file.size,type:file.type}))
+  });
+  save();render();input.value='';selectedFiles=[];renderPending();input.focus();
  });
  render();
 })();
-
 /* Browser-local order draft. The cart stays intact and nothing is submitted. */
 (() => {
  const root=document.getElementById('local-checkout');
