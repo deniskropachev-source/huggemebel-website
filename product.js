@@ -51,7 +51,7 @@ if(root&&base&&!validModel){
  breadcrumbScript.textContent=JSON.stringify(breadcrumbData);
 }
 
-const demoFabricTypes=[{id:"velour",name:"Велюр"},{id:"chenille",name:"Шенилл"},{id:"boucle",name:"Букле"}];
+const demoFabricTypes=[{id:"velour",name:"Велюр"},{id:"chenille",name:"Шенилл"},{id:"boucle",name:"Букле"},{id:"eco-leather",name:"Экокожа"}];
 const demoFabricColors=[
 {id:"MAT-DEMO-01",name:"Emerald",tone:"Изумрудный",hex:"#164b3c",galleryStatus:"available"},
 {id:"MAT-DEMO-02",name:"Graphite",tone:"Графитовый",hex:"#46515a",galleryStatus:"awaiting_photos"},
@@ -66,7 +66,7 @@ const demoFabricColors=[
 const demoFabricCollections=[{id:"01",name:"Коллекция 01",article:"Уточняется",composition:"Уточняется",density:"Уточняется",abrasion:"Уточняется",care:"Уточняется"},{id:"02",name:"Коллекция 02",article:"Уточняется",composition:"Уточняется",density:"Уточняется",abrasion:"Уточняется",care:"Уточняется"},{id:"03",name:"Коллекция 03",article:"Уточняется",composition:"Уточняется",density:"Уточняется",abrasion:"Уточняется",care:"Уточняется"}];
 const fabricLibrary=(()=>{try{const rows=JSON.parse(localStorage.getItem("hm-fabric-library-v1")||"[]");return Array.isArray(rows)?rows.filter(x=>x&&x.status==="active"):[]}catch(e){return []}})();
 const slug=s=>String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g,"-").replace(/^-|-$/g,"");
-const fabricTypes=fabricLibrary.length?[...new Map(fabricLibrary.map(x=>[x.type,{id:slug(x.type),name:x.type}])).values()]:demoFabricTypes;
+const fabricTypes=[...new Map([...demoFabricTypes,...fabricLibrary.map(x=>({id:slug(x.type),name:x.type}))].map(x=>[x.id,x])).values()];
 const fabricColors=fabricLibrary.length?[...new Map(fabricLibrary.map(x=>[x.color,{id:"LIB-"+slug(x.color),name:x.color,tone:x.color,hex:/^#[0-9a-f]{6}$/i.test(x.hex||"")?x.hex:"#aab4bc",galleryStatus:x.photo?"available":"awaiting_photos"}])).values()]:demoFabricColors;
 let fabricCollections=demoFabricCollections;
 function getFabricCollections(typeId,colorId){
