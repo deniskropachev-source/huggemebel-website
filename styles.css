@@ -3863,3 +3863,23 @@ html body #product-root .product-detail .product-info{
  #product-root .model-category-card-body{padding:16px}
  #product-root .model-category-card-body p{min-height:0}
 }
+
+
+/* Keep full furniture silhouettes visible in direct-sofa model cards. */
+#product-root .model-selection .model-card>a>img{
+ object-fit:contain!important;
+ object-position:center!important;
+ background:#f4f3ef!important;
+}
+#product-root .model-selection .model-card .model-card-body{
+ min-height:190px;
+}
+#product-root .model-selection .model-card-kicker{
+ display:block;
+ margin:0 0 8px!important;
+ padding:0!important;
+ border:0!important;
+ color:#829096;
+ font-size:9px!important;
+ letter-spacing:.14em;
+}
