@@ -2702,3 +2702,8 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 @media(prefers-reduced-motion:reduce){
  #product-root *,#product-root *::before,#product-root *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+#product-root #add-to-cart[disabled]{opacity:.65;cursor:wait}
+#product-root #add-to-cart[aria-busy="true"]{pointer-events:none}
+#product-root #cart-feedback,#product-root #favorite-feedback{min-height:1.2em;line-height:1.5}
+#product-root .product-price-note .standard-model-price{display:block}
