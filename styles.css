@@ -3883,23 +3883,3 @@ html body #product-root .product-detail .product-info{
  font-size:9px!important;
  letter-spacing:.14em;
 }
-
-
-/* Static Nord product fallback: show the sofa even if the product script fails. */
-#product-root .nord-static-fallback{display:block!important;visibility:visible!important;padding:24px 0 64px!important}
-#product-root .nord-static-fallback .product-layout{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr)!important;gap:40px!important;align-items:start!important;width:min(1200px,calc(100% - 48px))!important;margin:0 auto!important}
-#product-root .nord-static-fallback .product-gallery{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
-#product-root .nord-static-fallback .product-main-image{display:block!important;aspect-ratio:4/3!important;min-height:0!important;overflow:hidden!important;background:#f0efeb!important}
-#product-root .nord-static-fallback .product-main-image .gallery-open{display:block!important;position:static!important;width:100%!important;height:100%!important}
-#product-root .nord-static-fallback .product-main-image img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
-#product-root .nord-static-fallback .gallery-thumbs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;min-height:0!important;overflow:visible!important}
-#product-root .nord-static-fallback .gallery-thumb{display:block!important;aspect-ratio:4/3!important;min-width:0!important;overflow:hidden!important;border:1px solid #e1e4e0!important;background:#f0efeb!important}
-#product-root .nord-static-fallback .gallery-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
-#product-root .nord-static-fallback .product-info{display:block!important;visibility:visible!important;color:#17252b!important}
-#product-root .nord-static-fallback .product-info h2{margin:18px 0 12px;font-family:var(--font-display);font-size:clamp(34px,4vw,52px);line-height:1.05}
-#product-root .nord-static-fallback .product-info>p{font-size:14px;line-height:1.8;color:#667277}
-#product-root .nord-static-fallback .nord-static-note{margin-top:22px;font-size:12px}
-@media(max-width:850px){
- #product-root .nord-static-fallback .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;width:calc(100% - 32px)!important}
- #product-root .nord-static-fallback .gallery-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-}
