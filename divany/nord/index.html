@@ -85,14 +85,14 @@
     <a class="footer-to-top" href="divany/nord/#top" aria-label="Наверх">↑</a>
   </div>
 </footer>
-<script src="app.js?v=classic-heart-icon-20261228"></script><script src="product-data.js?v=nord-dimensions-20261227"></script><script src="cart.js?v=1d6e6f58082f"></script><script src="product.js?v=product-controls-audit-20261228"></script>
+<script src="app.js?v=classic-heart-icon-20261228"></script><script src="product-data.js?v=nord-dimensions-20261227"></script><script src="cart.js?v=1d6e6f58082f"></script><script src="product.js?v=product-controls-audit-v2-20261228"></script>
 <script>
 (function(){
  const root=document.getElementById('product-root');
  if(!root)return;
  document.addEventListener('click',function(event){
   const button=event.target.closest('#add-to-cart,#favorite-model');
-  if(!button||!root.contains(button))return;
+  if(!button||!root.contains(button)||root.dataset.productControlsReady==='true')return;
   event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
   const feedback=root.querySelector(button.id==='add-to-cart'?'#cart-feedback':'#favorite-feedback');
   const say=message=>{if(feedback)feedback.textContent=message;};
