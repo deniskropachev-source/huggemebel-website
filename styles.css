@@ -3831,6 +3831,17 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  #product-root .fabric-variant-option strong{font-size:11px}
  #product-root .fabric-variant-option small{font-size:10px}
 }
+#product-root .fabric-variants-host:empty{display:none}
+#product-root .fabric-variants-host .fabric-variants{margin:12px 0 16px;padding:12px 0 0;border-top:0}
+#product-root .fabric-variants-host .fabric-variants h3{font-size:14px;margin:0 0 5px}
+#product-root .fabric-variants-help{margin:0 0 10px;color:#7a837d;font-size:11px;line-height:1.4}
+#product-root .fabric-variants-host .fabric-variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#product-root .fabric-variants-host .fabric-variant-option{overflow:hidden;border:1px solid #e0e4df;border-radius:7px;background:#fff;padding:5px 5px 8px}
+#product-root .fabric-variants-host .fabric-variant-photo{aspect-ratio:1.35;border-radius:4px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #17252b18}
+#product-root .fabric-variants-host .fabric-variant-option strong{margin:6px 2px 0;font-size:10px}
+#product-root .fabric-variants-host .fabric-variant-option small{font-size:9px}
+#product-root .fabric-variants-host .fabric-variant-option.selected{border-color:#1d5948;background:#edf4ef;box-shadow:0 0 0 1px #315d4c}
+@media(max-width:480px){#product-root .fabric-variants-host .fabric-variant-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 
 
 /* Plain, fully visible 3D label — no icon, badge, border or background. */
