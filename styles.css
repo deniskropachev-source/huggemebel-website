@@ -5265,3 +5265,25 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 @media(max-width:760px){
  .account-content.buyer-single-page #panel-documents .document-register{grid-template-columns:1fr}
 }
+
+
+/* Place buyer favorites and saved configurations beside each other. */
+@media(min-width:1000px){
+ .account-content.buyer-single-page{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:start;
+  column-gap:22px;
+ }
+ .account-content.buyer-single-page .buyer-page-nav{display:none!important}
+ .account-content.buyer-single-page #panel-overview{grid-column:1}
+ .account-content.buyer-single-page #panel-configurations{grid-column:2}
+ .account-content.buyer-single-page #panel-orders,
+ .account-content.buyer-single-page #panel-documents,
+ .account-content.buyer-single-page #panel-messages,
+ .account-content.buyer-single-page #panel-quotes,
+ .account-content.buyer-single-page #panel-profile{grid-column:1/-1}
+}
+@media(max-width:999px){
+ .account-content.buyer-single-page .buyer-page-nav{display:none!important}
+}
