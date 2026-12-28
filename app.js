@@ -605,6 +605,7 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
       img.decoding = 'async';
       photoLink.append(img);
       const badge = make('span', 'home-slider-badge' + (config.kind === 'hit' ? ' is-hit' : ''), config.badge);
+      if (config.kind === 'new') { badge.style.backgroundColor = '#78c7df'; badge.style.color = '#17252b'; }
       const body = make('div', 'home-slider-card-body');
       body.append(make('span', 'home-slider-category', product.category));
       const name = make('h3');
@@ -662,4 +663,18 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
   sale.section.insertAdjacentElement('afterend', hits.section);
   sale.updateControls();
   hits.updateControls();
+
+  const newItems = createSlider({
+    id: 'home-new-arrivals',
+    title: 'Новинки',
+    eyebrow: 'Новое в каталоге',
+    description: 'Новые модели мягкой мебели для дома и общественных пространств.',
+    badge: 'НОВИНКА',
+    allLabel: 'Весь каталог ↗',
+    allHref: 'catalog.html',
+    kind: 'new',
+    items: ['nord', 'luna', 'corner', 'armchair', 'modular', 'banquette', 'pouf']
+  });
+  hits.section.insertAdjacentElement('afterend', newItems.section);
+  newItems.updateControls();
 })();
