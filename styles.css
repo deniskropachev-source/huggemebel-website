@@ -2961,3 +2961,13 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  width:94vw!important;height:94vh!important;max-width:none!important;max-height:none!important;
  z-index:99999!important;margin:auto!important;overflow:auto!important;
 }
+
+
+/* Keep product purchase controls above decorative gallery and info layers. */
+#product-root .product-purchase-row{position:relative!important;z-index:30!important;isolation:isolate}
+#product-root #add-to-cart,#product-root #favorite-model{
+ position:relative!important;z-index:31!important;pointer-events:auto!important;
+ cursor:pointer!important;touch-action:manipulation!important;
+}
+#product-root #add-to-cart[disabled]{opacity:.7;cursor:wait!important}
+#product-root #cart-feedback,#product-root #favorite-feedback{position:relative;z-index:32;min-height:1.2em}
