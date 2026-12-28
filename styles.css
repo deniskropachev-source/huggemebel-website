@@ -2607,3 +2607,12 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .nord-3d-texture-scale output{min-width:42px;text-align:right}
 
 .nord-3d-save-button{display:inline-flex;align-items:center;justify-content:center;margin:8px 0;padding:10px 16px;border:1px solid #315d4c;border-radius:6px;background:#315d4c;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+
+.nord-3d-presets{margin:12px 0;padding:13px;border:1px solid #dfe5e1;border-radius:8px;background:#f8faf8;color:#1d2b26}
+.nord-3d-presets>strong{display:block;font-size:13px}
+.nord-3d-presets>p{margin:4px 0 10px;color:#718078;font-size:11px}
+.nord-3d-presets-list{display:grid;gap:7px}
+.nord-3d-preset-row{display:flex;align-items:center;gap:7px;min-width:0}
+.nord-3d-preset-load{flex:1;min-width:0;padding:9px 10px;border:1px solid #d9e1dc;border-radius:5px;background:#fff;color:#263b31;text-align:left;font:inherit;font-size:12px;cursor:pointer}
+.nord-3d-preset-delete{padding:8px 9px;border:1px solid #e4d9d7;border-radius:5px;background:#fff;color:#8b5148;font:inherit;font-size:11px;cursor:pointer}
+.nord-3d-presets-list small{color:#718078;font-size:11px}
