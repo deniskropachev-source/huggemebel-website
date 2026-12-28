@@ -1,3 +1,52 @@
+const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
+const siteBase = new URL(siteBasePath, window.location.origin);
+const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
+
+/* Render one shared header on every public page. */
+(() => {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  header.innerHTML =
+    '<div class="container header-inner">' +
+      '<div class="header-utility" aria-label="Ссылки и контакты">' +
+        '<a href="' + siteHref("designers-architects.html") + '">Дизайнерам</a>' +
+        '<a href="' + siteHref("catalog.html") + '">Покупателям</a>' +
+        '<a href="' + siteHref("index.html#contacts") + '">Контакты</a>' +
+        '<a class="nav-phone" href="tel:+79229446670"><span aria-hidden="true">☎ </span>8 922 944-66-70</a>' +
+      '</div>' +
+      '<div class="header-top">' +
+        '<a class="brand" href="' + siteHref("index.html") + '" aria-label="HuggeMebel — главная"><span class="brand-mark">H</span><span>Hugge<span class="brand-light">Mebel</span></span></a>' +
+        '<form class="site-search" action="' + siteHref("catalog.html") + '" method="get" role="search">' +
+          '<label class="sr-only" for="hm-site-search-input">Поиск по сайту</label>' +
+          '<input id="hm-site-search-input" type="search" list="hm-furniture-search-suggestions" name="q" placeholder="Поиск мебели…" aria-label="Поиск по каталогу">' +
+          '<button type="submit" aria-label="Найти"><span aria-hidden="true">⌕</span></button>' +
+        '</form>' +
+        '<div class="nav-actions">' +
+          '<a class="nav-account nav-icon-action" href="' + siteHref("account.html") + '" aria-label="Кабинет"><span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg></span><span class="header-action-label">Кабинет</span></a>' +
+          '<a class="nav-account nav-favorites nav-icon-action" href="' + siteHref("favorites.html") + '" aria-label="Избранное"><span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg></span><span class="header-action-label">Избранное</span></a>' +
+          '<a class="nav-account nav-cart nav-icon-action" href="' + siteHref("cart.html") + '" aria-label="Корзина"><span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg></span><span class="header-action-label">Корзина</span></a>' +
+          '<a class="nav-config-cta" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конструктор</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="header-bottom">' +
+        '<button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu">☰</button>' +
+        '<nav class="menu" id="main-menu" aria-label="Основная навигация">' +
+          '<a href="' + siteHref("catalog.html") + '">Каталог</a>' +
+          '<a href="' + siteHref("divany/") + '">Диваны</a>' +
+          '<a href="' + siteHref("kresla/") + '">Кресла</a>' +
+          '<a href="' + siteHref("pufy/") + '">Пуфы</a>' +
+          '<a href="' + siteHref("banketki/") + '">Банкетки</a>' +
+          '<a href="' + siteHref("mebel-dlya-doma/") + '">Для дома</a>' +
+          '<a href="' + siteHref("index.html#horeca") + '">HoReCa</a>' +
+          '<a class="menu-custom-order-link" href="' + siteHref("custom-furniture.html") + '">Мебель на заказ</a>' +
+          '<a class="menu-promo-link" href="' + siteHref("catalog.html") + '">Акции <span class="menu-promo-icon" aria-hidden="true">%</span></a>' +
+          '<a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конструктор</a>' +
+        '</nav>' +
+      '</div>' +
+      '<datalist id="hm-furniture-search-suggestions"><option value="Диваны"></option><option value="Прямые диваны"></option><option value="Угловые диваны"></option><option value="Модульные диваны"></option><option value="Кресла"></option><option value="Банкетки"></option><option value="Пуфы"></option><option value="Мебель на заказ"></option><option value="Мебель для отелей"></option><option value="Мебель для ресторанов"></option></datalist>' +
+    '</div>';
+  document.querySelectorAll('datalist#furniture-search-suggestions').forEach(list => list.remove());
+})();
 const toggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.menu');
 if (toggle && menu) {
@@ -15,9 +64,7 @@ if (toggle && menu) {
 
 
 /* Three-level catalogue navigation: Каталог → группа → категория */
-const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
-const siteBase = new URL(siteBasePath, window.location.origin);
-const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
+
 /* Keep the 3D configurator at the right edge of the desktop header. */
 const desktopHeaderActions = document.querySelector('.header-top .nav-actions, .header-top .catalog-nav-actions');
 const isProductCardPage = Boolean(document.querySelector('#product-root'));
