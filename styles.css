@@ -3158,3 +3158,12 @@ dialog.nord-3d-dialog[open]>.nord-3d-stage canvas{
   flex-basis:30vw!important;width:30vw!important;min-width:104px!important;max-width:150px!important;
  }
 }
+
+/* Simplify Nord 3D viewer: remove the upholstery presets, module selectors,
+   camera presets and fabric-adjustment panels while keeping the 3D stage. */
+#product-root .nord-3d-dialog .nord-3d-presets,
+#product-root .nord-3d-dialog .nord-3d-module-controls,
+#product-root .nord-3d-dialog .nord-3d-views,
+#product-root .nord-3d-dialog .nord-3d-texture-scale{
+ display:none!important;
+}
