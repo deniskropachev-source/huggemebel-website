@@ -522,9 +522,11 @@ root.querySelectorAll("[name=configuration]").forEach(el=>el.addEventListener("c
 
 
 const addToCartButton=root.querySelector("#add-to-cart");
+let addToCartFeedbackTimer=0;
 if(addToCartButton)addToCartButton.addEventListener("click",()=>{
  const custom=isCustom(),w=root.querySelector("#custom-width"),d=root.querySelector("#custom-depth"),feedback=root.querySelector("#cart-feedback");
  if(custom){for(const el of [w,d]){if(!el||!el.value||!el.checkValidity()){el?.reportValidity();return;}}}
+ if(feedback){feedback.classList.remove("is-success");feedback.replaceChildren();}
  if(!window.HMCart||typeof window.HMCart.add!=="function"){if(feedback)feedback.textContent="Корзина временно недоступна. Обновите страницу и попробуйте ещё раз.";return;}
  addToCartButton.disabled=true;addToCartButton.setAttribute("aria-busy","true");
  try{
@@ -532,7 +534,11 @@ if(addToCartButton)addToCartButton.addEventListener("click",()=>{
   if(nordDimensions){try{returnedConfig=JSON.parse(sessionStorage.getItem("nord-returned-configuration")||"null");}catch(_){}}
   const returnedDimensions=returnedConfig?.product?.id==="HM-NORD"?returnedConfig.dimensions||{}:{};
   window.HMCart.add({image:new URL(nordGallery?.[0]?.src||p.image,document.baseURI).href,title:p.title,sku:p.sku,price:p.price,category:id,model,custom,quantity:1,width:custom?Number(w.value):(Number.isFinite(returnedDimensions.width)?returnedDimensions.width:(nordDimensions?.width??null)),depth:custom?Number(d.value):(Number.isFinite(returnedDimensions.depth)?returnedDimensions.depth:(nordDimensions?.depth??null)),height:Number.isFinite(returnedDimensions.height)?returnedDimensions.height:(nordDimensions?.height??null),fabric:selected.type+" — "+selected.tone+" — "+selected.collection+" ("+selected.id+")",purpose:"Для дома",configuration:nordDimensions?sessionStorage.getItem("nord-returned-configuration")||null:null,previewImage:nordDimensions?sessionStorage.getItem("nord-returned-preview")||null:null});
-  if(feedback){feedback.replaceChildren(document.createTextNode("Товар добавлен в корзину. "));const link=document.createElement("a");link.href="cart.html";link.textContent="Перейти в корзину";feedback.append(link);}
+  addToCartButton.dataset.defaultLabel=addToCartButton.dataset.defaultLabel||addToCartButton.textContent.trim();
+  addToCartButton.textContent="Добавлено ✓";addToCartButton.classList.add("is-added");
+  clearTimeout(addToCartFeedbackTimer);
+  addToCartFeedbackTimer=setTimeout(()=>{addToCartButton.textContent=addToCartButton.dataset.defaultLabel;addToCartButton.classList.remove("is-added");},2400);
+  if(feedback){feedback.classList.add("is-success");feedback.replaceChildren(document.createTextNode("Товар добавлен в корзину. "));const link=document.createElement("a");link.href="cart.html";link.textContent="Перейти в корзину";feedback.append(link);}
  }catch(error){if(feedback)feedback.textContent="Не удалось добавить товар. Проверьте свободное место в браузере и попробуйте ещё раз.";}
  finally{addToCartButton.disabled=false;addToCartButton.removeAttribute("aria-busy");}
 });
