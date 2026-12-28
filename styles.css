@@ -5204,3 +5204,10 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 .account-content.buyer-single-page #panel-overview > .account-section-title,
 .account-content.buyer-single-page #panel-overview > .order-row,
 .account-content.buyer-single-page #panel-overview > .quick-actions{display:none!important}
+
+.saved-configuration-actions{display:flex;align-items:center;gap:12px}
+.saved-configuration-delete{border:1px solid #c9d0ce;background:#fff;color:#17252b;padding:8px 12px;font:700 10px Onest,sans-serif;white-space:nowrap;cursor:pointer}
+.saved-configuration-delete:hover{border-color:#17252b;background:#f4f3ef}
+.saved-configuration-delete:focus-visible{outline:2px solid #78c7df;outline-offset:2px}
+.saved-configuration-delete:disabled{opacity:.55;cursor:wait}
+@media(max-width:640px){.saved-configuration-header{display:flex;flex-wrap:wrap}.saved-configuration-actions{width:100%;justify-content:space-between}.saved-configuration-date{margin-top:0}}
