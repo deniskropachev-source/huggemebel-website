@@ -399,6 +399,8 @@ if (menu) {
     { label: 'Банкетки', href: 'banketki/' }
   ];
   categoryShortcuts.forEach(item => {
+    const alreadyPresent = Array.from(menu.querySelectorAll(':scope > a')).some(link => link.textContent.trim() === item.label);
+    if (alreadyPresent) return;
     const link = document.createElement('a');
     link.className = 'menu-category-link';
     link.href = siteHref(item.href);
@@ -440,8 +442,9 @@ if (menu) {
   desktopContactsLink.href = siteHref('index.html#contacts');
   desktopContactsLink.textContent = 'Контакты';
   const utilityNavigation = document.querySelector('.header-utility');
-  if (utilityNavigation) utilityNavigation.appendChild(desktopContactsLink);
-  else if (headerActions) headerActions.insertBefore(desktopContactsLink, headerAccountLink || null);
+  const alreadyHasUtilityContact = utilityNavigation && Array.from(utilityNavigation.querySelectorAll('a')).some(link => link.textContent.trim() === 'Контакты');
+  if (utilityNavigation && !alreadyHasUtilityContact) utilityNavigation.appendChild(desktopContactsLink);
+  else if (!utilityNavigation && headerActions) headerActions.insertBefore(desktopContactsLink, headerAccountLink || null);
   const mobileContactsLink = document.createElement('a');
   mobileContactsLink.className = 'menu-contact-link';
   mobileContactsLink.href = siteHref('index.html#contacts');
