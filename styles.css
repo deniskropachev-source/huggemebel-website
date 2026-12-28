@@ -3264,3 +3264,28 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
  overflow:hidden!important;
 }
+
+/* Restore useful camera-angle buttons in the compact Nord 3D dialog. */
+#product-root dialog.nord-3d-dialog .nord-3d-views{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:6px!important;
+ margin:8px 0!important;
+ padding:0!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-views strong{
+ margin-right:4px!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-views button{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:32px!important;
+ padding:5px 11px!important;
+ border:1px solid #aab4bc!important;
+ border-radius:4px!important;
+ background:#f7f6f3!important;
+ color:#17252b!important;
+ cursor:pointer!important;
+}
