@@ -32,15 +32,16 @@ banquette:{subtitle:"Для прихожей, спальни или обеден
 const p=base&&validModel?{...base,price:base.modelPrices?.[model]??base.price,title:id==='sofa-straight'&&model==='1'?'Nord':base.title+' '+modelNames[Number(model)-1],sku:base.sku+'-'+model,description:modelDescriptions[id]?.[Number(model)-1]||base.description,...(model==='3'?homeModelContent[id]:{})}:null;
 const nordDimensions=id==="sofa-straight"&&model==="1"?{width:2000,depth:800,height:800}:null;
 const nordGallery=nordDimensions?[
- {src:new URL("images/nord/nord-green-main.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Общий вид",alt:"Прямой диван Nord в зелёной обивке, общий вид"},
- {src:new URL("images/nord/nord-interior.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"В интерьере",alt:"Диван Nord в светлом интерьере"},
- {src:new URL("images/nord/nord-front.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Спереди",alt:"Диван Nord, вид спереди"},
- {src:new URL("images/nord/nord-green-side.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Вид сбоку",alt:"Диван Nord, боковой ракурс"},
- {src:new URL("images/nord/nord-green-fabric.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Фактура ткани",alt:"Фактура зелёной обивки дивана Nord и отделочная строчка"},
- {src:new URL("images/nord/nord-green-armrest.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Боковина",alt:"Деталь боковины дивана Nord"},
- {src:new URL("images/nord/nord-green-back.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Спинка",alt:"Деталь спинки дивана Nord"},
- {src:new URL("images/nord/nord-back-angle.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Сзади",alt:"Диван Nord, вид сзади"},
- {src:new URL("images/nord/nord-top.webp?v=nord-photo-gallery-20261228-v2",documentsBase).href,label:"Сверху",alt:"Диван Nord, вид сверху"}
+ {src:new URL("images/nord/nord-green-main.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Общий вид",alt:"Прямой диван Nord в зелёной обивке, общий вид"},
+ {src:new URL("images/nord/nord-interior.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"В интерьере",alt:"Диван Nord в светлом интерьере"},
+ {src:new URL("images/nord/nord-front.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Спереди",alt:"Диван Nord, вид спереди"},
+ {src:new URL("images/nord/nord-green-side.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Вид сбоку",alt:"Диван Nord, боковой ракурс"},
+ {src:new URL("images/nord/nord-side-angle.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Боковина · ракурс",alt:"Диван Nord, дополнительный боковой ракурс"},
+ {src:new URL("images/nord/nord-green-fabric.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Фактура ткани",alt:"Фактура зелёной обивки дивана Nord и отделочная строчка"},
+ {src:new URL("images/nord/nord-green-armrest.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Боковина",alt:"Деталь боковины дивана Nord"},
+ {src:new URL("images/nord/nord-green-back.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Спинка",alt:"Деталь спинки дивана Nord"},
+ {src:new URL("images/nord/nord-back-angle.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Сзади",alt:"Диван Nord, вид сзади"},
+ {src:new URL("images/nord/nord-top.webp?v=nord-photo-gallery-20261228-v3",documentsBase).href,label:"Сверху",alt:"Диван Nord, вид сверху"}
 ]:null;
 if(base&&(!model||validModel)){const canonicalUrl=new URL(routePath(id,validModel?model:null),'https://deniskropachev-source.github.io/huggemebel-website/');let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.append(canonical);}canonical.href=canonicalUrl.href;const setMeta=(property,value)=>{let tag=document.querySelector('meta[property="'+property+'"]');if(!tag){tag=document.createElement('meta');tag.setAttribute('property',property);document.head.append(tag);}tag.content=value;};const setNameMeta=(name,value)=>{let tag=document.querySelector('meta[name="'+name+'"]');if(!tag){tag=document.createElement('meta');tag.name=name;document.head.append(tag);}tag.content=value;};setMeta('og:url',canonicalUrl.href);setMeta('og:title',(p?.title||base.title)+' — HuggeMebel');setMeta('og:description',p?.description||base.description);if(p){const socialImage=nordDimensions?new URL('images/nord/nord-green-main.webp',documentsBase).href:p.image;setMeta('og:image',socialImage);setMeta('og:image:alt',nordDimensions?'Диван Nord, общий вид на светлом фоне':p.title);setNameMeta('twitter:title',p.title+' — HuggeMebel');setNameMeta('twitter:description',p.description||base.description);setNameMeta('twitter:image',socialImage);setNameMeta('twitter:image:alt',nordDimensions?'Диван Nord в интерьере гостиной':p.title);}}
 
@@ -433,7 +434,7 @@ if(galleryOpen){
    const fabric=manifest.fabrics.find(entry=>entry.id===root.querySelector(".fabric-swatch.selected")?.dataset.fabricColor);
    if(!fabric||fabric.status!=="available"){rebuildGallery(nordGallery);const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.samplePhoto?"Образец "+selected.tone+" выбран; в галерее дивана пока показан изумрудный вариант.":"Фотографии выбранного цвета пока не загружены. Показана изумрудная версия.";return;}
    const order=manifest.galleryOrder||[];
-   const labels={main:"Общий вид",interior:"В интерьере",studio:"Без интерьера",front:"Спереди",top:"Сверху",side:"Сбоку",seams:"Швы",armrest:"Боковина",back:"Спинка",rear:"Сзади"};
+   const labels={main:"Общий вид",interior:"В интерьере",studio:"Без интерьера",front:"Спереди",top:"Сверху",side:"Сбоку","side-angle":"Боковина · ракурс",seams:"Швы",armrest:"Боковина",back:"Спинка",rear:"Сзади"};
    const nextItems=order.filter(key=>fabric.images?.[key]).map(key=>({src:"/huggemebel-website/"+fabric.directory+"/"+fabric.images[key],label:labels[key]||key,alt:"Диван Nord, "+(labels[key]||key).toLowerCase()+" — "+fabric.name}));
    if(nextItems.length!==order.length)throw new Error("incomplete gallery");
    const checks=await Promise.all(nextItems.map(async item=>(await fetch(item.src,{method:"HEAD",cache:"no-store"})).ok));
