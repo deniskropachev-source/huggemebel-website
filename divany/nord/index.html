@@ -4,7 +4,7 @@
 <meta name="description" content="Прямой диван Nord — модель мягкой мебели HuggeMebel для зон отдыха, гостиничных номеров и общественных интерьеров. Прямой формат позволяет разместить диван вдоль стены или использовать его для организации отдельной зоны общения. Материалы обивки и технические параметры согласовываются при заказе.">
 <meta name="theme-color" content="#17252b"><title>Прямой диван Nord — HuggeMebel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=gallery-free-scroll-20261228">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=nord-actions-bridge-20261228">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=hm-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HuggeMebel">
@@ -85,5 +85,50 @@
     <a class="footer-to-top" href="divany/nord/#top" aria-label="Наверх">↑</a>
   </div>
 </footer>
-<script src="app.js?v=classic-heart-icon-20261228"></script><script src="product-data.js?v=nord-dimensions-20261227"></script><script src="cart.js?v=1d6e6f58082f"></script><script src="product.js?v=cart-favorites-native-handlers-20261228"></script>
+<script src="app.js?v=classic-heart-icon-20261228"></script><script src="product-data.js?v=nord-dimensions-20261227"></script><script src="cart.js?v=1d6e6f58082f"></script><script src="product.js?v=nord-actions-bridge-20261228"></script>
+<script>
+(function(){
+ const root=document.getElementById('product-root');
+ if(!root)return;
+ document.addEventListener('click',function(event){
+  const button=event.target.closest('#add-to-cart,#favorite-model');
+  if(!button||!root.contains(button))return;
+  event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  const feedback=root.querySelector(button.id==='add-to-cart'?'#cart-feedback':'#favorite-feedback');
+  const say=message=>{if(feedback)feedback.textContent=message;};
+  const category=window.HUGGE_ROUTE?.id||new URLSearchParams(location.search).get('id');
+  const model=String(window.HUGGE_ROUTE?.model||new URLSearchParams(location.search).get('model')||'1');
+  const base=window.HUGGE_PRODUCTS?.[category];
+  if(button.id==='favorite-model'){
+   try{
+    if(!window.HMFavorites)throw new Error('Сервис избранного не загружен');
+    window.HMFavorites.toggle(category,model);
+    const active=window.HMFavorites.has(category,model);
+    button.setAttribute('aria-pressed',String(active));
+    button.setAttribute('aria-label',active?'Убрать из избранного':'Добавить в избранное');
+    say(active?'Модель добавлена в избранное.':'Модель удалена из избранного.');
+   }catch(error){say(error?.message||'Не удалось обновить избранное.');}
+   return;
+  }
+  try{
+   if(!window.HMCart||typeof window.HMCart.add!=='function')throw new Error('Сервис корзины не загружен. Обновите страницу.');
+   if(!base)throw new Error('Не удалось определить товар.');
+   button.disabled=true;
+   const fabric=root.querySelector('#open-fabric-picker')?.textContent?.replace(/^Выбрать ткань:\s*/,'').trim()||'Не выбрана';
+   const dimensions=category==='sofa-straight'&&model==='1'?{width:2000,depth:800,height:800}:{};
+   window.HMCart.add({
+    image:base.image,title:category==='sofa-straight'&&model==='1'?'Nord':base.title,
+    sku:base.sku+'-'+model,price:base.price,category,model,custom:false,quantity:1,
+    width:dimensions.width??null,depth:dimensions.depth??null,height:dimensions.height??null,
+    fabric,purpose:'Для дома',
+    configuration:sessionStorage.getItem('nord-returned-configuration')||null,
+    previewImage:sessionStorage.getItem('nord-returned-preview')||null
+   });
+   say('Товар добавлен в корзину. ');
+   if(feedback){const link=document.createElement('a');link.href=new URL('cart.html',document.baseURI).href;link.textContent='Перейти в корзину';feedback.append(link);}
+  }catch(error){say(error?.message||'Не удалось добавить товар в корзину.');}
+  finally{button.disabled=false;}
+ },true);
+})();
+</script>
 </body></html>
