@@ -354,7 +354,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    if(!(file.blob instanceof Blob))return;
    const url=URL.createObjectURL(file.blob);objectUrls.push(url);
    const fileName=file.name||'configuration-file';
-   const isPdf=/\\.pdf$/i.test(fileName)||file.blob.type==='application/pdf';
+   const isPdf=/\.pdf$/i.test(fileName)||file.blob.type==='application/pdf';
    if(isPdf)hasPdf=true;
    const link=el('a','saved-configuration-file',file.name||'Скачать файл');
    link.dataset.fileType=isPdf?'pdf':'other';
