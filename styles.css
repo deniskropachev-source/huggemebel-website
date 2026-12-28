@@ -5278,8 +5278,8 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
  .account-content.buyer-single-page .buyer-page-nav{display:none!important}
  .account-content.buyer-single-page #panel-overview{grid-column:1}
  .account-content.buyer-single-page #panel-configurations{grid-column:2}
- .account-content.buyer-single-page #panel-orders,
- .account-content.buyer-single-page #panel-documents,
+ .account-content.buyer-single-page #panel-orders{grid-column:1}
+ .account-content.buyer-single-page #panel-documents{grid-column:2}
  .account-content.buyer-single-page #panel-messages,
  .account-content.buyer-single-page #panel-quotes,
  .account-content.buyer-single-page #panel-profile{grid-column:1/-1}
