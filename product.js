@@ -371,8 +371,6 @@ function renderFabricChoices(){
  if(collectionOptions){collectionOptions.innerHTML=fabricCollections.map(f=>`<button type="button" class="fabric-collection-option${f.id===selectedCollectionId?" selected":""}" data-fabric-collection="${f.id}" aria-pressed="${f.id===selectedCollectionId}"><span class="fabric-collection-texture texture-${f.id}" data-fabric-type="${selected.typeId}" style="--fabric-color:${selected.hex}">${f.photo?`<img src="${f.photo}" alt="${f.name} — образец ткани" loading="lazy" decoding="async">`:""}</span><strong>${f.name}</strong><small>${selected.type} · ${selected.tone} · ${f.shades||"палитра уточняется"}</small></button>`).join("");collectionOptions.querySelectorAll(".fabric-collection-texture img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));}
  const variants=root.querySelector("#fabric-variants");
  const collection=fabricCollections.find(f=>f.id===selectedCollectionId)||fabricCollections[0]||demoFabricCollections[0];
-
- const collection=fabricCollections.find(f=>f.id===selectedCollectionId)||fabricCollections[0]||demoFabricCollections[0];
  if(variants){
   const samples=collection.samples||[];
   variants.innerHTML=samples.length?'<section class="fabric-variants"><h3>4. Выберите ткань</h3><p class="fabric-variants-help">Фотографии отдельных однотонных образцов выбранной коллекции.</p><div class="fabric-variant-grid">'+samples.map(sample=>{
@@ -382,7 +380,7 @@ function renderFabricChoices(){
   }).join('')+'</div></section>':'';
   variants.querySelectorAll(".fabric-variant-photo").forEach(photo=>photo.addEventListener("error",()=>photo.remove(),{once:true}));
  }
- if(details){const escFabric=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const photo=/^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/i.test(collection.photo||"")?'<img class="fabric-sample-photo" src="'+escFabric(collection.photo)+'" alt="Образец ткани '+escFabric(selected.tone)+'" loading="lazy">':"";details.innerHTML=photo+'<strong>'+escFabric(collection.name)+' · '+escFabric(selected.type)+' · '+escFabric(selected.tone)+'</strong>'+(collection.description?'<p class="fabric-collection-description">'+escFabric(collection.description)+'</p>':'')+'<dl><div><dt>Палитра</dt><dd>'+escFabric(collection.shades||"Уточняется")+'</dd></div><div><dt>Артикул</dt><dd>'+escFabric(collection.article)+'</dd></div><div><dt>Состав</dt><dd>'+escFabric(collection.composition)+'</dd></div><div><dt>Плотность</dt><dd>'+escFabric(collection.density)+'</dd></div><div><dt>Износостойкость</dt><dd>'+escFabric(collection.abrasion)+'</dd></div><div><dt>Уход</dt><dd>'+escFabric(collection.care)+'</dd></div></dl>'+(collection.source?'<a class="fabric-source-link" href="'+escFabric(collection.source)+'" target="_blank" rel="noopener noreferrer">Каталог производителя ↗</a>':'')+'<small>Технические данные приведены только там, где они опубликованы поставщиком; остальные параметры требуют подтверждения.</small>';
+
 }
 if(fabricOpen&&fabricDialog){
  const openFabricDialog=event=>{event?.preventDefault?.();event?.stopPropagation?.();if(!fabricDialog.open){try{fabricDialog.showModal();}catch(_){fabricDialog.setAttribute("open","");}}};
