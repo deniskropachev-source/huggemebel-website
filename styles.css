@@ -3585,6 +3585,38 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 }
 
 
+
+
+/* Anchor the 3D viewer hint at the very bottom of the dialog. */
+#product-root dialog.nord-3d-dialog[open]{
+ height:auto!important;
+ min-height:min(850px,calc(100dvh - 24px))!important;
+ max-height:calc(100dvh - 24px)!important;
+ box-sizing:border-box!important;
+ overflow:hidden!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-header,
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-views,
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-exports,
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-footer{
+ top:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-footer{
+ margin-top:auto!important;
+ padding-bottom:2px!important;
+ gap:14px!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-footer>span{
+ margin-top:0!important;
+ padding-bottom:0!important;
+}
+@media(max-height:650px){
+ #product-root dialog.nord-3d-dialog[open]{
+  min-height:calc(100dvh - 12px)!important;
+  max-height:calc(100dvh - 12px)!important;
+ }
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
