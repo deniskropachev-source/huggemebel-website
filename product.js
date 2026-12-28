@@ -110,7 +110,7 @@ if(root&&base&&!validModel){
   if(cardDimensions){constructorParams.widthMm=String(cardDimensions[0]);constructorParams.depthMm=String(cardDimensions[1]);constructorParams.heightMm=String(cardDimensions[2]);}
   constructorUrl.search=new URLSearchParams(constructorParams).toString();
   const modelImage=id==="sofa-straight"&&index===0
-   ?new URL("images/nord/nord-generated-main.png?v=nord-gallery-20261228-v1",documentsBase).href
+   ?new URL("images/nord/nord-preview-card-v3.png?v=nord-preview-20261228-v1",documentsBase).href
    :(index===0?base.image:"");
   const imageMarkup=modelImage
    ?'<img src="'+escapeModelCardText(modelImage)+'" alt="'+escapeModelCardText(modelTitle)+'" loading="lazy" decoding="async">'
