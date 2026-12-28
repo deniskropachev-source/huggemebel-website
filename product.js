@@ -75,6 +75,26 @@ if(galleryOpen){
  const lightboxThumbContainer=dialog.querySelector(".product-lightbox-thumbs");
  lightboxThumbContainer.innerHTML=items.map((item,index)=>`<button type="button" class="product-lightbox-thumb${index===0?" active":""}" data-lightbox-index="${index}" aria-label="${item.alt}" aria-pressed="${index===0}"><img src="${item.src}" alt=""></button>`).join("");
  const mainImage=galleryOpen.querySelector("img"),dialogImage=dialog.querySelector(".product-lightbox-stage img");
+ const lightboxStage=dialog.querySelector(".product-lightbox-stage");
+ let zoomLevel=1,panX=0,panY=0,isPanning=false,panStartX=0,panStartY=0,panOriginX=0,panOriginY=0;
+ const applyZoom=()=>{
+  dialogImage.style.transform="translate("+panX+"px,"+panY+"px) scale("+zoomLevel+")";
+  dialogImage.classList.toggle("is-zoomed",zoomLevel>1);
+  lightboxStage.classList.toggle("is-zoomed",zoomLevel>1);
+ };
+ const resetZoom=()=>{zoomLevel=1;panX=0;panY=0;applyZoom();};
+ const changeZoom=(delta,clientX,clientY)=>{
+  const next=Math.max(1,Math.min(4,zoomLevel+delta));
+  if(next===zoomLevel)return;
+  const rect=lightboxStage.getBoundingClientRect();
+  const x=clientX-rect.left-rect.width/2-panX;
+  const y=clientY-rect.top-rect.height/2-panY;
+  const ratio=next/zoomLevel;
+  panX=panX-x*(ratio-1);panY=panY-y*(ratio-1);
+  zoomLevel=next;
+  if(zoomLevel===1){panX=0;panY=0;}
+  applyZoom();
+ };
  let thumbs=[...root.querySelectorAll(".gallery-thumb")],lightboxThumbs=[...dialog.querySelectorAll(".product-lightbox-thumb")];let activeIndex=0;
  function setPhotoBackdrop(frame,src){
   if(!frame||!src)return;
@@ -97,6 +117,7 @@ if(galleryOpen){
  function selectImage(index,open=false){
   activeIndex=Math.max(0,Math.min(index,items.length-1));const item=items[activeIndex];
   mainImage.src=item.src;mainImage.alt=item.alt;dialogImage.src=item.src;dialogImage.alt=item.alt;
+  resetZoom();
   setPhotoBackdrop(galleryOpen,item.src);
   thumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
   lightboxThumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
@@ -117,6 +138,33 @@ if(galleryOpen){
  galleryOpen.addEventListener("click",()=>selectImage(activeIndex,true));
  dialog.querySelector(".gallery-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+ lightboxStage.addEventListener("wheel",event=>{
+  event.preventDefault();
+  changeZoom(event.deltaY<0?.25:-.25,event.clientX,event.clientY);
+ },{passive:false});
+ dialogImage.addEventListener("dblclick",event=>{
+  if(zoomLevel>1)resetZoom();
+  else changeZoom(1.5,event.clientX,event.clientY);
+ });
+ dialogImage.addEventListener("pointerdown",event=>{
+  if(zoomLevel<=1)return;
+  isPanning=true;panStartX=event.clientX;panStartY=event.clientY;
+  panOriginX=panX;panOriginY=panY;dialogImage.setPointerCapture(event.pointerId);
+ });
+ dialogImage.addEventListener("pointermove",event=>{
+  if(!isPanning)return;
+  panX=panOriginX+event.clientX-panStartX;panY=panOriginY+event.clientY-panStartY;applyZoom();
+ });
+ const stopPanning=()=>{isPanning=false;};
+ dialogImage.addEventListener("pointerup",stopPanning);
+ dialogImage.addEventListener("pointercancel",stopPanning);
+ galleryOpen.addEventListener("mousemove",event=>{
+  const rect=galleryOpen.getBoundingClientRect();
+  const x=((event.clientX-rect.left)/rect.width)*100;
+  const y=((event.clientY-rect.top)/rect.height)*100;
+  mainImage.style.transformOrigin=x+"% "+y+"%";
+ });
+ galleryOpen.addEventListener("mouseleave",()=>{mainImage.style.transformOrigin="center";});
  let nordGalleryManifestPromise=null;
  root.addEventListener("nord-fabric-change",async()=>{
   if(!nordGallery)return;
