@@ -4,6 +4,13 @@ const tiles=[...document.querySelectorAll('.catalog-tile')];
 const empty=document.getElementById('catalog-empty');
 const resultCount=document.getElementById('catalog-result-count');
 let activeFilter='all';
+const catalogParams=new URLSearchParams(location.search);
+const allowedFilters=new Set(filterButtons.map(button=>button.dataset.filter));
+const requestedFilter=catalogParams.get('category');
+if(allowedFilters.has(requestedFilter))activeFilter=requestedFilter;
+function syncFilters(){filterButtons.forEach(button=>{const active=button.dataset.filter===activeFilter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});}
+function syncUrl(){const url=new URL(location.href);const q=searchField?.value.trim();if(q)url.searchParams.set('q',q);else url.searchParams.delete('q');if(activeFilter==='all')url.searchParams.delete('category');else url.searchParams.set('category',activeFilter);history.replaceState(history.state,'',url);}
+
 const searchTerms={
  sofa:'диван диваны прямой прямые угловой угловые мягкая мебель ресторан рестораны кафе бар отель отели гостиница гостиницы лаунж lounge lobby лобби зона ожидания зона отдыха',
  armchair:'кресло кресла мягкое посадка ресторан рестораны кафе отель отели гостиница гостиницы лаунж зона отдыха зона ожидания',
@@ -26,18 +33,19 @@ function filterCatalog(){
   if(show)visible++;
  });
  if(empty)empty.hidden=visible!==0;
- if(resultCount)resultCount.textContent=q||activeFilter!=='all'?'Найдено изделий: '+visible:'В каталоге: '+visible+' направлений';
+ if(resultCount)resultCount.textContent=q||activeFilter!=='all'?'Найдено категорий: '+visible:'В каталоге: '+visible+' направлений';
 }
 filterButtons.forEach(button=>button.addEventListener('click',()=>{
  activeFilter=button.dataset.filter;
- filterButtons.forEach(item=>item.classList.toggle('active',item===button));
+ syncFilters();
+ syncUrl();
  filterCatalog();
 }));
-searchField?.addEventListener('input',filterCatalog);
-const catalogParams=new URLSearchParams(window.location.search);
+searchField?.addEventListener('input',()=>{filterCatalog();syncUrl();});
+searchField?.closest('form')?.addEventListener('submit',event=>{event.preventDefault();filterCatalog();syncUrl();});
 const initialQuery=catalogParams.get('q');
-if(searchField&&initialQuery){searchField.value=initialQuery;filterCatalog();}else{filterCatalog();}
-const aliases={'диван':'sofa','диваны':'sofa','прямые диваны':'sofa','угловые диваны':'sofa','кресло':'armchair','кресла':'armchair','банкетка':'banquette','банкетки':'banquette','пуф':'pouf','пуфы':'pouf','модульные диваны':'modular','модульный':'modular'};
+if(searchField&&initialQuery)searchField.value=initialQuery;
+syncFilters();filterCatalog();
 
 
 document.querySelectorAll('.catalog-favorite').forEach(button=>{
