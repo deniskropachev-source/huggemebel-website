@@ -4478,3 +4478,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 /* Make the category breadcrumb easier to read. */
 .model-category-hero .catalog-breadcrumb{font-size:14px;line-height:1.5}
 @media(max-width:600px){.model-category-hero .catalog-breadcrumb{font-size:13px;gap:10px}}
+
+/* Bring the model category breadcrumb closer to the site header. */
+.model-category-hero{padding-top:32px}
+@media(max-width:600px){.model-category-hero{padding-top:20px}}
