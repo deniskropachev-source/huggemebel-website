@@ -4689,3 +4689,9 @@ html body .related-products .related-card > .related-favorite{display:none!impor
 html body .model-card .model-card-media > .model-card-favorite,
 html body .catalog-tile .catalog-favorite,
 html body .related-products .related-card > .related-favorite{display:none!important}
+
+
+/* Keep the fabric picker comfortably inset on desktop. */
+@media(min-width:561px){
+ #product-root .fabric-picker-dialog{width:min(1160px,calc(100vw - 40px));max-width:1160px}
+}
