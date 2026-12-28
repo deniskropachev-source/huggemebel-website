@@ -303,7 +303,7 @@ function renderFabricChoices(){
 if(fabricOpen&&fabricDialog){fabricOpen.addEventListener("click",()=>fabricDialog.showModal());fabricDialog.querySelector(".fabric-picker-close").addEventListener("click",()=>fabricDialog.close());fabricDialog.querySelector(".fabric-picker-done").addEventListener("click",()=>fabricDialog.close());fabricDialog.addEventListener("click",e=>{if(e.target===fabricDialog)fabricDialog.close();});}
 if(typeOptions)typeOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-type]");if(!btn)return;selectedTypeId=btn.dataset.fabricType;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 if(swatches)swatches.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-color]");if(!btn)return;selectedColorId=btn.dataset.fabricColor;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
-if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();root.dispatchEvent(new Event("nord-fabric-change"));});
+if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 renderFabricChoices();
 
 const isCustom=()=>root.querySelector("[name=configuration]").value==='custom';
@@ -350,6 +350,10 @@ updateRequest();
 }
 
 
+if(root&&!base){
+ document.title="Товар не найден — HuggeMebel";
+ root.innerHTML='<section class="section product-not-found"><div class="container"><p class="eyebrow">HuggeMebel</p><h1>Товар не найден</h1><p>Возможно, ссылка устарела или модель временно недоступна.</p><a class="button button-dark" href="catalog.html">Вернуться в каталог</a></div></section>';
+}
 if(root&&p){
  const b=document.getElementById('favorite-model'),f=document.getElementById('favorite-feedback');
  const relatedButtons=[...root.querySelectorAll('.related-favorite')];
