@@ -4829,3 +4829,45 @@ html body .related-products .related-card > .related-favorite{display:none!impor
 .model-card-actions .model-card-config-link{background:var(--ink);color:#fff}
 .model-card-actions .model-card-config-link:hover{background:#2b3d43;border-color:#2b3d43}
 .model-card-actions :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Keep the Nord gallery horizontal and make all controls fill their tracks. */
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs{
+ display:flex!important;
+ flex-flow:row nowrap!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:96px!important;
+ max-height:none!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+ scrollbar-width:auto!important;
+ scrollbar-color:#788780 #e4e6e2!important;
+ scrollbar-gutter:stable;
+ touch-action:pan-x!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs::-webkit-scrollbar{height:9px!important}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs::-webkit-scrollbar-track{background:#e4e6e2!important;border-radius:6px!important}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs::-webkit-scrollbar-thumb{background:#788780!important;border-radius:6px!important}
+html body #product-root .product-detail .compact-color-picker .product-color-row>a.product-view-3d{
+ justify-self:stretch!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ padding:0 12px!important;
+ line-height:1.15!important;
+ white-space:normal!important;
+}
+@media(max-width:600px){
+ html body #product-root .product-detail .compact-color-picker .product-color-row>a.product-view-3d{
+  padding:7px 8px!important;font-size:11px!important;line-height:1.2!important
+ }
+}
+@media(min-width:851px){
+ html body #product-root .product-detail .product-layout{align-items:stretch!important}
+ html body #product-root .product-detail .product-visual{display:flex!important;flex-direction:column!important;min-height:0!important}
+ html body #product-root .product-detail .product-visual>.product-gallery{flex:0 0 auto!important}
+ html body #product-root .product-detail .product-visual>.compact-color-picker{margin:auto 0 0!important}
+ html body #product-root .product-detail .product-info{display:flex!important;flex-direction:column!important;min-height:0!important}
+ html body #product-root .product-detail .product-info .product-service-inline{margin-top:auto!important}
+}
