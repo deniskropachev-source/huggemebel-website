@@ -2369,3 +2369,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .cart-config-details p{margin:5px 0;font-size:12px;line-height:1.45;color:#59635d}
 .cart-config-details p strong{color:#303b35}
 .cart-config-color{display:inline-block;width:19px;height:19px;margin-top:5px;border:1px solid rgba(0,0,0,.18);border-radius:50%;vertical-align:middle}
+
+.cart-edit-config{display:inline-flex;align-items:center;justify-content:center;min-height:38px;margin-top:8px;padding:0 13px;border:1px solid #c9d2ca;border-radius:5px;color:#31483c;background:transparent;text-decoration:none;font-size:12px;font-weight:600}
+.cart-edit-config:hover{background:#eef2ed;border-color:#819487}
