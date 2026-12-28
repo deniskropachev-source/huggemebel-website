@@ -576,7 +576,7 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
 
     const controls = make('div', 'home-product-slider-controls');
     const allLink = make('a', 'home-product-slider-all', config.allLabel);
-    allLink.href = siteHref('catalog.html');
+    allLink.href = siteHref(config.allHref || 'catalog.html');
     const previous = make('button', 'home-product-slider-arrow', '←');
     previous.type = 'button';
     previous.setAttribute('aria-label', 'Предыдущие товары: ' + config.title);
@@ -642,7 +642,8 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
     eyebrow: 'Предложения HuggeMebel',
     description: 'Выберите модель и уточните актуальные условия скидки у менеджера.',
     badge: 'СКИДКА',
-    allLabel: 'Все предложения ↗',
+    allLabel: 'Уточнить условия ↗',
+    allHref: 'index.html#contacts',
     kind: 'sale',
     items: ['nord', 'luna', 'corner', 'armchair', 'modular', 'pouf']
   });
@@ -653,6 +654,7 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
     description: 'Модели для дома и общественных пространств, которые выбирают чаще.',
     badge: 'ХИТ ПРОДАЖ',
     allLabel: 'Весь каталог ↗',
+    allHref: 'catalog.html',
     kind: 'hit',
     items: ['nord', 'corner', 'armchair', 'modular', 'banquette', 'pouf']
   });
