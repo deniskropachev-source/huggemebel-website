@@ -2566,3 +2566,29 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .product-detail .product-gallery>.gallery-thumbs .gallery-thumb,.product-detail .product-gallery>.gallery-thumbs .gallery-pending{position:relative!important;inset:auto!important;float:none!important;display:block!important;flex:0 0 112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;height:84px!important;min-height:84px!important;max-height:84px!important;aspect-ratio:auto!important;margin:0!important;scroll-snap-align:start;box-sizing:border-box}
 .product-detail .product-gallery>.gallery-thumbs .gallery-thumb img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
 @media(min-width:701px){.product-detail .product-gallery>.gallery-thumbs .gallery-thumb,.product-detail .product-gallery>.gallery-thumbs .gallery-pending{flex-basis:104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;height:78px!important;min-height:78px!important;max-height:78px!important}}
+
+
+/* Definitive override: neutralize the older desktop side-thumbnail layout. */
+@media(min-width:701px){
+ html body #product-root .product-detail .product-visual .product-gallery:has(>.gallery-thumbs){
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:12px!important;width:100%!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery:has(>.gallery-thumbs)>.product-main-image{
+  order:0!important;grid-column:1!important;grid-row:1!important;width:100%!important;max-width:none!important;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery:has(>.gallery-thumbs)>.gallery-thumbs{
+  order:1!important;grid-column:1!important;grid-row:2!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;
+  position:static!important;inset:auto!important;float:none!important;
+  width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:0 0 8px!important;gap:10px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery:has(>.gallery-thumbs)>.gallery-thumbs>.gallery-thumb,
+ html body #product-root .product-detail .product-visual .product-gallery:has(>.gallery-thumbs)>.gallery-thumbs>.gallery-pending{
+  flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;
+  height:78px!important;min-height:78px!important;max-height:78px!important;
+ }
+}
