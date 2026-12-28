@@ -5136,3 +5136,14 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 /* Add breathing room between the configurator and project request actions. */
 #custom .config-layout>div:first-child>a.button + a.text-link{margin-left:32px}
 @media(max-width:600px){#custom .config-layout>div:first-child>a.button + a.text-link{margin-left:0}}
+
+
+/* Buyer sections share one full-width page; the jump links replace the sidebar. */
+.account-layout.buyer-single-page{grid-template-columns:minmax(0,1fr)}
+.account-layout.buyer-single-page .account-sidebar{display:none}
+.buyer-page-nav{display:none}
+.account-content.buyer-single-page .buyer-page-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0 0 18px;border-bottom:1px solid #e5e9e5}
+.account-content.buyer-single-page .buyer-page-nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;background:#f4f3ef;color:#52636a;font-size:10px;text-decoration:none}
+.account-content.buyer-single-page .buyer-page-nav a:hover{background:#edf4f4;color:#17252b}
+.account-layout.buyer-single-page .account-content{min-height:0}
+@media(max-width:760px){.account-layout.buyer-single-page{grid-template-columns:minmax(0,1fr)}.account-content.buyer-single-page .buyer-page-nav{gap:6px}.account-content.buyer-single-page .buyer-page-nav a{min-height:34px;padding:0 10px}}
