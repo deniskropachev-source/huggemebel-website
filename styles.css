@@ -3619,6 +3619,33 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  }
 }
 
+
+/* Keep the complete 3D action panel at the bottom, immediately above the viewer footer. */
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-control-panel{
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-direction:column!important;
+ gap:4px!important;
+ width:100%!important;
+ margin-top:auto!important;
+ padding-top:10px!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-control-panel>.nord-3d-save-button{
+ margin:0 0 4px!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-control-panel>.nord-3d-views{
+ margin:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-control-panel>.nord-3d-exports{
+ margin:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-control-panel>.nord-3d-next{
+ margin:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-footer{
+ margin-top:0!important;
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
