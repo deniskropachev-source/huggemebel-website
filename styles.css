@@ -5216,3 +5216,6 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 .account-content.buyer-single-page .saved-configuration-card:not(.saved-configuration-has-pdf) .saved-configuration-docs-title,
 .account-content.buyer-single-page .saved-configuration-card:not(.saved-configuration-has-pdf) .saved-configuration-docs,
 .account-content.buyer-single-page .saved-configuration-no-docs{display:none!important}
+
+.account-content.buyer-single-page #panel-orders .order-demo-notice,
+.account-content.buyer-single-page #panel-orders > .order-detail-card{display:none!important}
