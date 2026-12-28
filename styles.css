@@ -4530,12 +4530,12 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   .product-compact-hero .product-breadcrumb{font-size:13px;gap:8px}
 }
 
-/* Stack fabric choice above the swatch and 3D action; match their heights. */
+/* Keep fabric choice, selected swatch, and 3D action in one row. */
 #product-root .compact-color-picker{width:100%!important}
 #product-root .compact-color-picker .product-color-row{
  display:grid!important;
- grid-template-columns:106px minmax(0,1fr)!important;
- grid-template-areas:"fabric fabric" "swatch configurator"!important;
+ grid-template-columns:minmax(0,1fr) 106px minmax(0,1fr)!important;
+ grid-template-areas:"fabric swatch configurator"!important;
  align-items:stretch!important;
  justify-content:stretch!important;
  gap:12px!important;
@@ -4578,7 +4578,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 }
 @media(max-width:600px){
  #product-root .compact-color-picker .product-color-row{
-  grid-template-columns:84px minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)!important;
   gap:8px!important;
  }
  #product-root .compact-color-picker .product-color-row>.fabric-open,
