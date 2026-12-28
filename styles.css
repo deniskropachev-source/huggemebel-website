@@ -5211,3 +5211,7 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 .saved-configuration-delete:focus-visible{outline:2px solid #78c7df;outline-offset:2px}
 .saved-configuration-delete:disabled{opacity:.55;cursor:wait}
 @media(max-width:640px){.saved-configuration-header{display:flex;flex-wrap:wrap}.saved-configuration-actions{width:100%;justify-content:space-between}.saved-configuration-date{margin-top:0}}
+
+.account-content.buyer-single-page .saved-configuration-docs-title,
+.account-content.buyer-single-page .saved-configuration-docs,
+.account-content.buyer-single-page .saved-configuration-no-docs{display:none!important}
