@@ -70,7 +70,7 @@ const galleryOpen=root.querySelector(".gallery-open");
 if(galleryOpen){
  let items=nordGallery||[{src:p.image,label:"Основное фото",alt:p.title}];
  const dialog=document.createElement("dialog");dialog.className="product-lightbox";
- dialog.innerHTML=`<button type="button" class="gallery-close" aria-label="Закрыть">×</button><div class="product-lightbox-thumbs" aria-label="Фотографии изделия"></div><div class="product-lightbox-stage"><img alt=""></div>`;
+ dialog.innerHTML=`<button type="button" class="gallery-close" aria-label="Закрыть">×</button><div class="product-lightbox-thumbs" aria-label="Фотографии изделия"></div><div class="product-lightbox-stage"><button type="button" class="gallery-nav gallery-prev" aria-label="Предыдущая фотография">‹</button><img alt=""><button type="button" class="gallery-nav gallery-next" aria-label="Следующая фотография">›</button><span class="gallery-counter" aria-live="polite"></span></div>`;
  root.appendChild(dialog);
  const lightboxThumbContainer=dialog.querySelector(".product-lightbox-thumbs");
  lightboxThumbContainer.innerHTML=items.map((item,index)=>`<button type="button" class="product-lightbox-thumb${index===0?" active":""}" data-lightbox-index="${index}" aria-label="${item.alt}" aria-pressed="${index===0}"><img src="${item.src}" alt=""></button>`).join("");
@@ -100,8 +100,18 @@ if(galleryOpen){
   setPhotoBackdrop(galleryOpen,item.src);
   thumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
   lightboxThumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
+  dialog.querySelector(".gallery-counter").textContent=(activeIndex+1)+" / "+items.length;
+  dialog.querySelector(".gallery-prev").disabled=items.length<2;
+  dialog.querySelector(".gallery-next").disabled=items.length<2;
   if(open&&!dialog.open)dialog.showModal();
  }
+ const moveGallery=step=>selectImage((activeIndex+step+items.length)%items.length);
+ dialog.querySelector(".gallery-prev").addEventListener("click",()=>moveGallery(-1));
+ dialog.querySelector(".gallery-next").addEventListener("click",()=>moveGallery(1));
+ dialog.addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft"){event.preventDefault();moveGallery(-1);}
+  if(event.key==="ArrowRight"){event.preventDefault();moveGallery(1);}
+ });
  thumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(nordGallery?Number(button.dataset.galleryIndex):i)));
  lightboxThumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(i)));
  galleryOpen.addEventListener("click",()=>selectImage(activeIndex,true));
