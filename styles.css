@@ -4606,7 +4606,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 .product-info .product-purchase-row #add-to-cart.is-added{background:#356e57!important}
 
 /* Wide fabric chooser layout from the supplied reference. */
-#product-root .fabric-picker-dialog{
+#product-root .fabric-picker-dialog[open]{
  box-sizing:border-box;
  width:min(1440px,calc(100vw - 20px));
  max-width:calc(100vw - 20px);
