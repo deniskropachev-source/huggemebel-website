@@ -176,8 +176,19 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   root.querySelectorAll('[data-thread]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
   render();input.value='';selectedFiles=[];renderPending();
  }));
+ const MAX_ATTACHMENTS=5,MAX_ATTACHMENT_BYTES=10*1024*1024;
+ const ALLOWED_ATTACHMENT_EXTENSIONS=new Set(['pdf','jpg','jpeg','png','webp','doc','docx','xls','xlsx','txt','csv','obj','mtl']);
  fileInput.addEventListener('change',()=>{
-  selectedFiles.push(...Array.from(fileInput.files||[]));
+  const incoming=Array.from(fileInput.files||[]);
+  const accepted=[];
+  incoming.forEach(file=>{
+   const extension=String(file.name||'').split('.').pop().toLowerCase();
+   if(!ALLOWED_ATTACHMENT_EXTENSIONS.has(extension)){feedback.textContent='Файл '+file.name+': этот формат не поддерживается.';return;}
+   if(!Number.isFinite(file.size)||file.size<=0||file.size>MAX_ATTACHMENT_BYTES){feedback.textContent='Файл '+file.name+': допустимый размер — до 10 МБ.';return;}
+   if(selectedFiles.length+accepted.length>=MAX_ATTACHMENTS){feedback.textContent='Можно прикрепить не более 5 файлов к одному сообщению.';return;}
+   accepted.push(file);
+  });
+  selectedFiles.push(...accepted);
   fileInput.value='';renderPending();
  });
  pending.addEventListener('click',event=>{
