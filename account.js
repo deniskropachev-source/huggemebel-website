@@ -224,7 +224,9 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   target.replaceChildren();
   for(const x of rows){
    const p=document.createElement('p');
-   p.textContent=x.title+' · '+x.sku+' · '+x.quantity+' шт. · '+(x.custom?x.width+' × '+x.depth+' мм · '+x.fabric:'Стандартная комплектация')+' · '+cart.formatPrice(x.price)+' за шт. · '+cart.formatPrice(x.price*x.quantity);
+   const cfg=x.configuration,d=cfg?.dimensions||{},u=cfg?.upholstery||{},m=cfg?.modules||{};
+   const configured=cfg?['Габариты: '+([d.width,d.depth,d.height].every(Number.isFinite)?[d.width,d.depth,d.height].join(' × ')+' мм':'уточняются'),'Ткань: '+(u.name||u.material||x.fabric||'не выбрана'),'Спинка: '+(m.back||'—'),'Боковины: '+(m.arms||'—'),'Сиденье: '+(m.seat||'—'),'Опоры: '+(m.supports||'—')].join(' · '):(x.custom?[x.width+' × '+x.depth+' мм',x.fabric].filter(Boolean).join(' · '):'Стандартная комплектация');
+   p.textContent=x.title+' · '+x.sku+' · '+x.quantity+' шт. · '+configured+' · '+cart.formatPrice(x.price)+' за шт. · '+cart.formatPrice(x.price*x.quantity);
    target.append(p);
   }
   const b=document.createElement('b');
