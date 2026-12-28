@@ -1,0 +1,76 @@
+{
+  "model": "Nord",
+  "productId": "sofa-straight",
+  "modelId": "1",
+  "defaultFabricId": "MAT-DEMO-01",
+  "galleryOrder": [
+    "interior",
+    "studio",
+    "front",
+    "top",
+    "side",
+    "seams",
+    "armrest",
+    "back"
+  ],
+  "fabrics": [
+    {
+      "id": "MAT-DEMO-01",
+      "name": "Изумрудный",
+      "directory": "images/nord",
+      "status": "available",
+      "images": {
+        "interior": "nord-interior-expanded.svg",
+        "studio": "nord-studio.webp",
+        "front": "nord-front.webp",
+        "top": "nord-top.webp",
+        "side": "nord-side.webp",
+        "seams": "nord-seams.webp",
+        "armrest": "nord-armrest.webp",
+        "back": "nord-back.webp"
+      }
+    },
+    {
+      "id": "MAT-DEMO-02",
+      "name": "Графитовый",
+      "directory": "images/nord/graphite",
+      "status": "awaiting_photos",
+      "images": {}
+    },
+    {
+      "id": "MAT-DEMO-03",
+      "name": "Тёмно-синий",
+      "directory": "images/nord/ocean",
+      "status": "awaiting_photos",
+      "images": {}
+    },
+    {
+      "id": "MAT-DEMO-04",
+      "name": "Песочный",
+      "directory": "images/nord/sand",
+      "status": "awaiting_photos",
+      "images": {}
+    },
+    {
+      "id": "MAT-DEMO-05",
+      "name": "Светло-серый",
+      "directory": "images/nord/silver",
+      "status": "awaiting_photos",
+      "images": {}
+    }
+  ],
+  "notes": {
+    "requirement": "Для каждого цвета нужны фотографии одной и той же модели Nord в соответствующей реальной ткани. Не применять CSS-фильтры и не перекрашивать интерьер вместе с диваном.",
+    "requiredShots": [
+      "interior",
+      "studio",
+      "front",
+      "top",
+      "side",
+      "seams",
+      "armrest",
+      "back"
+    ],
+    "recommendedFormat": "WebP, одинаковые ракурсы и близкое кадрирование; главное фото желательно 1600 px или больше по длинной стороне."
+  }
+}
