@@ -5291,3 +5291,9 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 
 /* Hide the messages section in the buyer account. */
 .account-content.buyer-single-page #panel-messages{display:none!important}
+
+
+/* Round the 3D constructor button in the Nord card. */
+html body #product-root .product-detail .compact-color-picker .product-color-row>a.product-view-3d{
+ border-radius:10px!important;
+}
