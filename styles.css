@@ -3806,6 +3806,23 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  }
 }
 
+
+
+/* Tighten the vertical gap between the 3D dialog header and the model stage. */
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-header{
+ min-height:28px!important;
+ margin-bottom:0!important;
+ padding-bottom:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-stage{
+ margin-top:-34px!important;
+}
+@media(max-width:600px){
+ #product-root dialog.nord-3d-dialog[open]>.nord-3d-stage{
+  margin-top:-24px!important;
+ }
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
