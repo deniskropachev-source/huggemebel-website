@@ -3346,13 +3346,13 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  margin:0!important;
 }
 
-/* Move the 3D interaction hint onto its own line below the viewer controls. */
+/* Move the 3D interaction hint lower, with a little more space below the viewer controls. */
 #product-root dialog.nord-3d-dialog .nord-3d-footer{
  display:flex!important;
  flex-direction:column!important;
  align-items:stretch!important;
  justify-content:flex-start!important;
- gap:8px!important;
+ gap:14px!important;
 }
 #product-root dialog.nord-3d-dialog .nord-3d-footer .nord-3d-controls{
  order:1!important;
