@@ -3088,3 +3088,34 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   box-shadow:inset 0 0 0 2px #78c7df!important;
  }
 }
+
+
+/* Final Nord 3D stage layout: keep the actual WebGL viewport directly below the title. */
+dialog.nord-3d-dialog[open]{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+dialog.nord-3d-dialog[open]>.nord-3d-stage{
+  display:block!important;
+  flex:0 0 clamp(320px,48vh,480px)!important;
+  width:100%!important;
+  height:clamp(320px,48vh,480px)!important;
+  min-height:320px!important;
+  max-height:none!important;
+  position:relative!important;
+  overflow:hidden!important;
+  background:#e9e7e2!important;
+}
+dialog.nord-3d-dialog[open]>.nord-3d-stage canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+}
+@media(max-width:600px){
+ dialog.nord-3d-dialog[open]>.nord-3d-stage{
+  flex-basis:320px!important;height:320px!important;min-height:320px!important;
+ }
+}
