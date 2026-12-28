@@ -3119,3 +3119,42 @@ dialog.nord-3d-dialog[open]>.nord-3d-stage canvas{
   flex-basis:320px!important;height:320px!important;min-height:320px!important;
  }
 }
+
+/* Nord gallery 3D launcher: use the previous gallery photo with a small 3D badge. */
+#product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+ display:block!important;
+ position:relative!important;
+ flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:78px!important;min-height:78px!important;max-height:78px!important;
+ aspect-ratio:auto!important;
+ overflow:hidden!important;
+ box-sizing:border-box!important;
+ margin:0!important;padding:0!important;
+ border:1px solid #cbd4ce!important;border-radius:2px!important;
+ background:#f1f0ed!important;
+ cursor:pointer!important;
+}
+#product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb > img{
+ display:block!important;position:static!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ object-fit:contain!important;object-position:center!important;
+}
+#product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb > span{
+ display:inline-flex!important;position:absolute!important;
+ left:auto!important;right:5px!important;top:5px!important;bottom:auto!important;
+ align-items:center!important;justify-content:center!important;
+ width:25px!important;height:18px!important;padding:0!important;
+ border:1px solid rgba(255,255,255,.7)!important;border-radius:3px!important;
+ background:#17282d!important;color:#fff!important;
+ font:600 10px/1 Onest,Arial,sans-serif!important;letter-spacing:.02em!important;
+ box-shadow:0 1px 4px rgba(0,0,0,.2)!important;
+}
+#product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb:hover{
+ border-color:#79b9c5!important;
+}
+@media(max-width:700px){
+ #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+  flex-basis:30vw!important;width:30vw!important;min-width:104px!important;max-width:150px!important;
+ }
+}
