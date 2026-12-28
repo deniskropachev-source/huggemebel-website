@@ -3733,3 +3733,22 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   box-shadow:none!important;
   pointer-events:none!important;
 }
+
+
+/* Align the first photo row and the main photo to the same top edge in the lightbox. */
+.product-lightbox[open]{
+  align-items:start;
+}
+.product-lightbox[open] .product-lightbox-stage{
+  align-self:start;
+  padding-top:0!important;
+}
+.product-lightbox[open] .product-lightbox-thumbs{
+  align-self:start;
+  margin-top:0!important;
+}
+@media(max-width:700px){
+  .product-lightbox[open] .product-lightbox-stage{
+    padding:0!important;
+  }
+}
