@@ -543,7 +543,7 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
   const intro = main?.querySelector('.intro');
   if (!main?.querySelector('.hero') || !intro || main.querySelector('.home-product-slider')) return;
 
-  const image = (id, width = 960) => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&q=85';
+  const image = (id, width = 960) => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&h=' + Math.round(width * 0.75) + '&q=85';
   const products = {
     nord: { title: 'Диван Nord', category: 'Прямой диван', href: 'divany/nord/', image: siteHref('images/nord/nord-green-main.webp?v=home-slider-20261228') },
     luna: { title: 'Диван Luna', category: 'Прямой диван', href: 'divany/luna/', image: image('photo-1555041469-a586c61ea9bc') },
