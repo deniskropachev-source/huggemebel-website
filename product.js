@@ -79,7 +79,7 @@ if(root&&base&&!validModel){
  root.innerHTML=
   '<section class="catalog-hero model-category-hero"><div class="container">'+
    '<div class="catalog-breadcrumb"><a href="'+categoryHref+'">huggemebel.ru</a><span>/</span><b>'+escapeModelCardText(base.title)+'</b></div>'+
-   '<div class="model-category-heading"><h1>'+escapeModelCardText(base.title)+' <em>HuggeMebel.</em></h1><p>Выберите модель</p></div>'+
+   '<h1 class="sr-only">'+escapeModelCardText(base.title)+'</h1>'+
   '</div></section>'+
   '<section class="section model-selection"><div class="container">'+
    '<div class="model-selection-heading"><p>Модели в категории: '+modelNames.length+'</p></div>'+
