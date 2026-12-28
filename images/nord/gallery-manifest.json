@@ -5,11 +5,8 @@
   "defaultFabricId": "MAT-DEMO-01",
   "galleryOrder": [
     "interior",
-    "studio",
-    "front",
-    "top",
     "side",
-    "seams",
+    "fabric",
     "armrest",
     "back"
   ],
@@ -20,14 +17,11 @@
       "directory": "images/nord",
       "status": "available",
       "images": {
-        "interior": "nord-interior-expanded.svg",
-        "studio": "nord-studio.webp",
-        "front": "nord-front.webp",
-        "top": "nord-top.webp",
-        "side": "nord-side.webp",
-        "seams": "nord-seams.webp",
-        "armrest": "nord-armrest.webp",
-        "back": "nord-back.webp"
+        "interior": "nord-green-main.webp",
+        "side": "nord-green-side.webp",
+        "fabric": "nord-green-fabric.webp",
+        "armrest": "nord-green-armrest.webp",
+        "back": "nord-green-back.webp"
       }
     },
     {
@@ -63,14 +57,11 @@
     "requirement": "Для каждого цвета нужны фотографии одной и той же модели Nord в соответствующей реальной ткани. Не применять CSS-фильтры и не перекрашивать интерьер вместе с диваном.",
     "requiredShots": [
       "interior",
-      "studio",
-      "front",
-      "top",
       "side",
-      "seams",
+      "fabric",
       "armrest",
       "back"
     ],
-    "recommendedFormat": "WebP, одинаковые ракурсы и близкое кадрирование; главное фото желательно 1600 px или больше по длинной стороне."
+    "recommendedFormat": "WebP, кадры 4:3 с единым оттенком зелёной ткани и близкой экспозицией."
   }
 }
