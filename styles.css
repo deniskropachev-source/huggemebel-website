@@ -4803,3 +4803,15 @@ html body .related-products .related-card > .related-favorite{display:none!impor
   max-height:52px!important;
  }
 }
+
+/* Keep the fabric picker, selected swatch, and 3D button close together. */
+@media(min-width:761px){
+ #product-root .compact-color-picker .product-color-row{
+  grid-template-columns:minmax(0,267px) 106px 157px!important;
+  justify-content:start!important;
+  gap:12px!important;
+ }
+ #product-root .compact-color-picker .product-color-row>.product-view-3d{
+  justify-self:start!important;
+ }
+}
