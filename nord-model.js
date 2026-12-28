@@ -3,7 +3,7 @@ import {RoundedBoxGeometry} from 'https://esm.sh/three@0.170.0/examples/jsm/geom
 export const NORD_BASE=Object.freeze({width:2000,depth:800,height:800});
 export const NORD_MODULES=Object.freeze({
  back:[{name:'Nord',height:.44,tilt:0,seams:0},{name:'Низкая',height:.40,tilt:0,seams:0},{name:'Высокая',height:.62,tilt:0,seams:0},{name:'Вертикальные швы',height:.51,tilt:0,seams:3},{name:'Наклонная',height:.51,tilt:-.12,seams:0}],
- arm:[{name:'Nord',width:.15,height:.47,profile:'rect'},{name:'Узкие',width:.095,height:.46,profile:'round'},{name:'Широкие',width:.22,height:.48,profile:'round'},{name:'Скруглённые',width:.14,height:.48,profile:'round'},{name:'Наклонные',width:.14,height:.48,profile:'taper'}],
+ arm:[{name:'Nord',width:.10,height:.47,profile:'rect'},{name:'Узкие',width:.095,height:.46,profile:'round'},{name:'Широкие',width:.22,height:.48,profile:'round'},{name:'Скруглённые',width:.14,height:.48,profile:'round'},{name:'Наклонные',width:.14,height:.48,profile:'taper'}],
  seat:[{name:'Nord',count:1,stitched:false},{name:'Две подушки',count:2,stitched:false},{name:'Три подушки',count:3,stitched:false},{name:'Стёжка',count:2,stitched:true},{name:'Низкий профиль',count:2,stitched:false,low:true}]
 });
 export function validateNordConfig({width=2000,depth=800,back=0,arm=0,seat=0}={}) {
@@ -87,7 +87,7 @@ else{for(let y=0;y<256;y+=3)for(let x=0;x<256;x+=3){const v=Math.round(115+noise
 const weave=new THREE.CanvasTexture(textureCanvas);weave.wrapS=weave.wrapT=THREE.RepeatWrapping;weave.repeat.set(fabricType==='eco-leather'?5:12,fabricType==='boucle'?8:12);weave.anisotropy=Math.min(8,maxAnisotropy);const textureSettings={velour:{roughness:.9,bump:.0014},chenille:{roughness:.96,bump:.0018},boucle:{roughness:1,bump:.0028},'eco-leather':{roughness:.48,bump:.00012},matting:{roughness:.94,bump:.0022}};const fabricPreset=textureSettings[fabricType]||textureSettings.velour;const fabric=new THREE.MeshStandardMaterial({color,roughness:fabricPreset.roughness,bumpMap:weave,bumpScale:fabricPreset.bump});const seam=new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(.72),roughness:1});const wood=new THREE.MeshStandardMaterial({color:0x9b6336,roughness:.55});const metal=new THREE.MeshStandardMaterial({color:0x87939b,metalness:.82,roughness:.3});const darkMetal=new THREE.MeshStandardMaterial({color:0x39434a,metalness:.65,roughness:.4});
 const sofa=new THREE.Group();const W=width/1000,D=depth/1000,backSpec=NORD_MODULES.back[back]||NORD_MODULES.back[0],armSpec=NORD_MODULES.arm[arm]||NORD_MODULES.arm[0],seatSpec=NORD_MODULES.seat[seat]||NORD_MODULES.seat[0],inner=W-2*armSpec.width;
 function mesh(g,m,x,y,z){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;sofa.add(o);return o;}
-function box(w,h,d,r,x,y,z,m=fabric){return mesh(new RoundedBoxGeometry(w,h,d,5,r),m,x,y,z);}
+function box(w,h,d,r,x,y,z,m=fabric){return mesh(new RoundedBoxGeometry(w,h,d,8,r),m,x,y,z);}
 box(W-.04,.17,D-.04,.028,0,.225,0);const backMesh=box(inner,backSpec.height,.13,.04,0,.80-backSpec.height/2,-D/2+.065);backMesh.rotation.x=backSpec.tilt;for(const x of [-W/2+armSpec.width/2,W/2-armSpec.width/2])box(armSpec.width,armSpec.height,D,.035,x,.14+armSpec.height/2,0);
 box(inner,.10,D-.12,.035,0,.30,.02);
 const seatDepth=D-.20,seatZ=.05,seatCenterY=seatSpec.low?.41:.43;
