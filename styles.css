@@ -5287,3 +5287,7 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 @media(max-width:999px){
  .account-content.buyer-single-page .buyer-page-nav{display:none!important}
 }
+
+
+/* Hide the messages section in the buyer account. */
+.account-content.buyer-single-page #panel-messages{display:none!important}
