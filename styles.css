@@ -5189,3 +5189,13 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
  position:relative!important;
  z-index:2!important;
 }
+
+/* Align the 3D button bounds with the delivery and service block. */
+@media(min-width:851px){
+ html body #product-root .product-detail .product-visual>.compact-color-picker{
+  padding-bottom:0!important;
+ }
+ html body #product-root .product-detail .product-visual>.compact-color-picker .product-color-row{
+  margin-bottom:0!important;
+ }
+}
