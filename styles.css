@@ -4417,3 +4417,10 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   .header .header-bottom .menu-contact-link,
   .header .header-bottom .menu-mobile-phone{display:flex!important}
 }
+/* Keep the contact and phone shortcuts in the mobile menu only. */
+.header .header-bottom .menu>a.menu-contact-link,
+.header .header-bottom .menu>a.menu-mobile-phone{display:none!important}
+@media(max-width:800px){
+  .header .header-bottom .menu>a.menu-contact-link,
+  .header .header-bottom .menu>a.menu-mobile-phone{display:flex!important}
+}
