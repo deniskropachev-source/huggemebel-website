@@ -4795,3 +4795,37 @@ html body .related-products .related-card > .related-favorite{display:none!impor
  #product-root .product-info{display:flex;flex-direction:column;min-height:0}
  #product-root .product-info .product-service-inline{margin-top:auto!important}
 }
+
+/* Actions below product preview cards. */
+.model-card-actions{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ margin-top:16px;
+}
+.model-card-actions .model-card-cart-button,
+.model-card-actions .model-card-config-link{
+ box-sizing:border-box;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+ min-height:44px;
+ padding:8px 5px;
+ border:1px solid var(--ink);
+ border-radius:5px;
+ text-align:center;
+ text-decoration:none;
+ font:700 11px/1.2 var(--font-body);
+ cursor:pointer;
+}
+.model-card-actions .model-card-cart-button{
+ background:var(--blue);
+ border-color:var(--blue);
+ color:var(--ink);
+}
+.model-card-actions .model-card-cart-button:hover{background:#a2e0f0;border-color:#a2e0f0}
+.model-card-actions .model-card-cart-button:disabled{opacity:.72;cursor:default}
+.model-card-actions .model-card-config-link{background:var(--ink);color:#fff}
+.model-card-actions .model-card-config-link:hover{background:#2b3d43;border-color:#2b3d43}
+.model-card-actions :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
