@@ -112,6 +112,13 @@
       const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная комплектация':'Стандартная комплектация')+(x.fabric?' · '+x.fabric:''); info.append(detail);const dims=document.createElement('p');dims.textContent=[['Ширина',x.width],['Глубина',x.depth],['Высота',x.height]].map(([label,v])=>label+': '+(v?v+' мм':'уточняется')).join(' · ');info.append(dims);
       const price=document.createElement('p'); price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity); info.append(price);
       if(x.configuration){
+        row.classList.add('cart-item-configured');
+        const preview=document.createElement('div');preview.className='cart-config-preview';
+        const previewTitle=document.createElement('span');previewTitle.textContent='Ваша 3D-комплектация';preview.append(previewTitle);
+        if(x.configuration.upholstery.color){const chip=document.createElement('i');chip.className='cart-config-preview-swatch';chip.style.backgroundColor=x.configuration.upholstery.color;chip.setAttribute('aria-label','Цвет обивки '+(x.configuration.upholstery.name||''));preview.append(chip);}
+        const previewFabric=document.createElement('strong');previewFabric.textContent=x.configuration.upholstery.name||x.fabric||'Цвет не выбран';preview.append(previewFabric);
+        const previewSize=document.createElement('small');const pd=x.configuration.dimensions||{};previewSize.textContent=[pd.width,pd.depth,pd.height].every(Number.isFinite)?pd.width+' × '+pd.depth+' × '+pd.height+' мм':'Габариты уточняются';preview.append(previewSize);
+        info.append(preview);
         const cfg=document.createElement('section');cfg.className='cart-config-details';
         const heading=document.createElement('h3');heading.textContent='Комплектация Nord';cfg.append(heading);
         const rows=[['Размеры',[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].every(Number.isFinite)?[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].join(' × ')+' мм':'Уточняются'],['Обивка',x.configuration.upholstery.name||x.fabric||'Не выбрана'],['Спинка',x.configuration.modules.back||'Не выбрана'],['Боковины',x.configuration.modules.arms||'Не выбраны'],['Сиденье',x.configuration.modules.seat||'Не выбрано']];
