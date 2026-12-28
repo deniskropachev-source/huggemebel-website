@@ -535,3 +535,129 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
     `;
   footerLegal.appendChild(socialIcons);
 }
+
+
+/* Home page offers and bestseller carousels. */
+(() => {
+  const main = document.querySelector('main');
+  const intro = main?.querySelector('.intro');
+  if (!main?.querySelector('.hero') || !intro || main.querySelector('.home-product-slider')) return;
+
+  const image = (id, width = 960) => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&q=85';
+  const products = {
+    nord: { title: 'Диван Nord', category: 'Прямой диван', href: 'divany/nord/', image: siteHref('images/nord/nord-green-main.webp?v=home-slider-20261228') },
+    luna: { title: 'Диван Luna', category: 'Прямой диван', href: 'divany/luna/', image: image('photo-1555041469-a586c61ea9bc') },
+    corner: { title: 'Угловой диван · 01', category: 'Угловой диван', href: 'uglovye-divany/01/', image: image('photo-1550254478-ead40cc54513') },
+    armchair: { title: 'Кресло · 01', category: 'Кресло', href: 'kresla/01/', image: image('photo-1567538096630-e0c55bd6374c') },
+    modular: { title: 'Модульный диван · 01', category: 'Модульный диван', href: 'modulnye-divany/01/', image: image('photo-1600210492486-724fe5c67fb0') },
+    pouf: { title: 'Пуф · 01', category: 'Пуф', href: 'pufy/01/', image: image('photo-1593195150503-8e2a51338ff2') },
+    banquette: { title: 'Банкетка · 01', category: 'Банкетка', href: 'banketki/01/', image: image('photo-1414235077428-338989a2e8c0') }
+  };
+
+  const make = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+
+  function createSlider(config) {
+    const section = make('section', 'home-product-slider section');
+    section.setAttribute('aria-labelledby', config.id + '-title');
+    const wrap = make('div', 'home-product-slider-inner');
+    const heading = make('div', 'home-product-slider-heading');
+    const titleGroup = make('div', 'home-product-slider-title-group');
+    const eyebrow = make('p', 'eyebrow dark', config.eyebrow);
+    eyebrow.insertBefore(make('span'), eyebrow.firstChild);
+    const title = make('h2', '', config.title);
+    title.id = config.id + '-title';
+    const description = make('p', 'home-product-slider-description', config.description);
+    titleGroup.append(eyebrow, title, description);
+
+    const controls = make('div', 'home-product-slider-controls');
+    const allLink = make('a', 'home-product-slider-all', config.allLabel);
+    allLink.href = siteHref('catalog.html');
+    const previous = make('button', 'home-product-slider-arrow', '←');
+    previous.type = 'button';
+    previous.setAttribute('aria-label', 'Предыдущие товары: ' + config.title);
+    const next = make('button', 'home-product-slider-arrow', '→');
+    next.type = 'button';
+    next.setAttribute('aria-label', 'Следующие товары: ' + config.title);
+    controls.append(allLink, previous, next);
+    heading.append(titleGroup, controls);
+
+    const track = make('div', 'home-product-slider-track');
+    track.id = config.id + '-track';
+    track.setAttribute('role', 'list');
+    track.setAttribute('aria-label', config.title);
+    config.items.forEach((key, index) => {
+      const product = products[key];
+      if (!product) return;
+      const card = make('article', 'home-slider-card');
+      card.setAttribute('role', 'listitem');
+      const photoLink = make('a', 'home-slider-photo');
+      photoLink.href = siteHref(product.href);
+      photoLink.setAttribute('aria-label', 'Открыть: ' + product.title);
+      const img = make('img');
+      img.src = product.image;
+      img.alt = product.title;
+      img.loading = index < 2 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      photoLink.append(img);
+      const badge = make('span', 'home-slider-badge' + (config.kind === 'hit' ? ' is-hit' : ''), config.badge);
+      const body = make('div', 'home-slider-card-body');
+      body.append(make('span', 'home-slider-category', product.category));
+      const name = make('h3');
+      const nameLink = make('a', '', product.title);
+      nameLink.href = siteHref(product.href);
+      name.append(nameLink);
+      body.append(name);
+      body.append(make('p', 'home-slider-card-note', config.kind === 'sale' ? 'Уточните актуальную скидку у менеджера.' : 'Подбор исполнения и стоимость — по запросу.'));
+      const action = make('a', 'home-slider-card-action', config.kind === 'sale' ? 'Узнать условия' : 'Смотреть модель');
+      action.href = config.kind === 'sale' ? siteHref('index.html#contacts') : siteHref(product.href);
+      body.append(action);
+      card.append(photoLink, badge, body);
+      track.append(card);
+    });
+
+    previous.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.88, behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.88, behavior: 'smooth' }));
+    const updateControls = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const hasOverflow = max > 2;
+      previous.hidden = next.hidden = !hasOverflow;
+      previous.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+    };
+    track.addEventListener('scroll', updateControls, { passive: true });
+    window.addEventListener('resize', updateControls);
+    wrap.append(heading, track);
+    section.append(wrap);
+    return { section, updateControls };
+  }
+
+  const sale = createSlider({
+    id: 'home-discounts',
+    title: 'Скидки',
+    eyebrow: 'Предложения HuggeMebel',
+    description: 'Выберите модель и уточните актуальные условия скидки у менеджера.',
+    badge: 'СКИДКА',
+    allLabel: 'Все предложения ↗',
+    kind: 'sale',
+    items: ['nord', 'luna', 'corner', 'armchair', 'modular', 'pouf']
+  });
+  const hits = createSlider({
+    id: 'home-bestsellers',
+    title: 'Хиты продаж',
+    eyebrow: 'Популярные модели',
+    description: 'Модели для дома и общественных пространств, которые выбирают чаще.',
+    badge: 'ХИТ ПРОДАЖ',
+    allLabel: 'Весь каталог ↗',
+    kind: 'hit',
+    items: ['nord', 'corner', 'armchair', 'modular', 'banquette', 'pouf']
+  });
+  intro.insertAdjacentElement('afterend', sale.section);
+  sale.section.insertAdjacentElement('afterend', hits.section);
+  sale.updateControls();
+  hits.updateControls();
+})();
