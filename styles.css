@@ -4683,3 +4683,9 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 html body .model-card .model-card-media > .model-card-favorite,
 html body .catalog-tile .catalog-favorite,
 html body .related-products .related-card > .related-favorite{display:none!important}
+
+
+/* Remove heart buttons from product and category cards. */
+html body .model-card .model-card-media > .model-card-favorite,
+html body .catalog-tile .catalog-favorite,
+html body .related-products .related-card > .related-favorite{display:none!important}
