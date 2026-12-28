@@ -1,4 +1,17 @@
-const tabs=[...document.querySelectorAll('.account-tab')];const panels=[...document.querySelectorAll('.account-panel')];function openTab(name){tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===name));panels.forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));}tabs.forEach(t=>t.addEventListener('click',()=>openTab(t.dataset.tab)));document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',event=>{event.preventDefault();openTab(b.dataset.openTab);}));
+const tabs=[...document.querySelectorAll('.account-tab')];const panels=[...document.querySelectorAll('.account-panel')];let activeAccountRole='buyer';
+function openTab(name){
+ const selected=tabs.find(tab=>tab.dataset.tab===name);
+ if(!selected||selected.hidden)return;
+ if(activeAccountRole==='buyer'){
+  tabs.forEach(tab=>tab.classList.toggle('active',tab===selected));
+  document.getElementById('panel-'+name)?.scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+ }
+ tabs.forEach(tab=>tab.classList.toggle('active',tab===selected));
+ panels.forEach(panel=>panel.classList.toggle('active',panel.id==='panel-'+name));
+}
+tabs.forEach(tab=>tab.addEventListener('click',()=>openTab(tab.dataset.tab)));
+document.querySelectorAll('[data-open-tab]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();openTab(button.dataset.openTab);}));
 
 const roleButtons=[...document.querySelectorAll('.account-role')];
 const roleTitle=document.getElementById('role-workspace-title');
@@ -23,9 +36,12 @@ const roleContent={
 };
 const buyerHiddenTabs=new Set(['quotes','profile']);
 function setAccountRole(role){
+ activeAccountRole=role;
+ const buyerMode=role==='buyer';
+ document.querySelector('.account-content')?.classList.toggle('buyer-single-page',buyerMode);
  const data=roleContent[role]||roleContent.buyer;
- tabs.forEach(tab=>{const hidden=role==='buyer'&&buyerHiddenTabs.has(tab.dataset.tab);tab.hidden=hidden;tab.style.display=hidden?'none':'';});
- if(role==='buyer'&&buyerHiddenTabs.has(tabs.find(tab=>tab.classList.contains('active'))?.dataset.tab))openTab('overview');
+ tabs.forEach(tab=>{const hidden=buyerMode&&buyerHiddenTabs.has(tab.dataset.tab);tab.hidden=hidden;tab.style.display=hidden?'none':'';});
+ panels.forEach(panel=>{const hidden=buyerMode&&buyerHiddenTabs.has(panel.id.replace('panel-',''));panel.hidden=hidden;panel.style.display=hidden?'none':'';});
  roleButtons.forEach(button=>{
   const active=button.dataset.role===role;
   button.classList.toggle('active',active);
@@ -34,6 +50,7 @@ function setAccountRole(role){
  if(roleTitle) roleTitle.textContent=data.title;
  if(roleDescription) roleDescription.textContent=data.description;
  if(roleLinks) roleLinks.innerHTML=data.links.map(([label,href])=>'<a href="'+href+'">'+label+' ↗</a>').join('');
+ openTab('overview');
 }
 roleButtons.forEach(button=>button.addEventListener('click',()=>setAccountRole(button.dataset.role)));
 setAccountRole(roleButtons.find(button=>button.classList.contains('active'))?.dataset.role||'buyer');
