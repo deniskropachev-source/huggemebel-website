@@ -4,11 +4,15 @@
   "modelId": "1",
   "defaultFabricId": "MAT-DEMO-01",
   "galleryOrder": [
+    "main",
     "interior",
+    "front",
     "side",
     "fabric",
     "armrest",
-    "back"
+    "back",
+    "rear",
+    "top"
   ],
   "fabrics": [
     {
@@ -17,11 +21,15 @@
       "directory": "images/nord",
       "status": "available",
       "images": {
-        "interior": "nord-green-main.webp",
+        "main": "nord-green-main.webp",
+        "interior": "nord-interior.webp",
+        "front": "nord-front.webp",
         "side": "nord-green-side.webp",
         "fabric": "nord-green-fabric.webp",
         "armrest": "nord-green-armrest.webp",
-        "back": "nord-green-back.webp"
+        "back": "nord-green-back.webp",
+        "rear": "nord-back-angle.webp",
+        "top": "nord-top.webp"
       }
     },
     {
@@ -56,11 +64,15 @@
   "notes": {
     "requirement": "Для каждого цвета нужны фотографии одной и той же модели Nord в соответствующей реальной ткани. Не применять CSS-фильтры и не перекрашивать интерьер вместе с диваном.",
     "requiredShots": [
+      "main",
       "interior",
+      "front",
       "side",
       "fabric",
       "armrest",
-      "back"
+      "back",
+      "rear",
+      "top"
     ],
     "recommendedFormat": "WebP, кадры 4:3 с единым оттенком зелёной ткани и близкой экспозицией."
   }
