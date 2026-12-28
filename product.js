@@ -374,53 +374,6 @@ if(root&&!base){
  root.innerHTML='<section class="section product-not-found"><div class="container"><p class="eyebrow">HuggeMebel</p><h1>Товар не найден</h1><p>Возможно, ссылка устарела или модель временно недоступна.</p><a class="button button-dark" href="catalog.html">Вернуться в каталог</a></div></section>';
 }
 
-/* Reliable delegated purchase/favorite actions for the rendered product card. */
-if(root&&p&&!root.dataset.productActionsBound){
- root.dataset.productActionsBound="1";
- root.addEventListener("click",event=>{
-  const cartButton=event.target.closest("#add-to-cart");
-  const favoriteButton=event.target.closest("#favorite-model");
-  if(!cartButton&&!favoriteButton)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if(cartButton){
-   const feedback=root.querySelector("#cart-feedback");
-   if(!window.HMCart||typeof window.HMCart.add!=="function"){
-    if(feedback)feedback.textContent="Корзина не загрузилась. Перезагрузите страницу.";
-    return;
-   }
-   cartButton.disabled=true;cartButton.setAttribute("aria-busy","true");
-   try{
-    window.HMCart.add({
-     image:new URL(p.image,document.baseURI).href,title:p.title,sku:p.sku,
-     price:p.price,category:id,model:String(model),custom:false,quantity:1,
-     width:nordDimensions?.width??null,depth:nordDimensions?.depth??null,height:nordDimensions?.height??null,
-     fabric:selected.type+" — "+selected.tone+" — "+selected.collection+" ("+selected.id+")",
-     purpose:"Для дома",
-     configuration:sessionStorage.getItem("nord-returned-configuration")||null,
-     previewImage:sessionStorage.getItem("nord-returned-preview")||null
-    });
-    if(feedback){
-     feedback.replaceChildren(document.createTextNode("Товар добавлен в корзину. "));
-     const link=document.createElement("a");link.href="cart.html";link.textContent="Перейти в корзину";feedback.append(link);
-    }
-   }catch(error){if(feedback)feedback.textContent="Не удалось добавить товар: "+(error?.message||"ошибка сохранения");}
-   finally{cartButton.disabled=false;cartButton.removeAttribute("aria-busy");}
-   return;
-  }
-  if(favoriteButton){
-   const feedback=root.querySelector("#favorite-feedback");
-   try{
-    if(!window.HMFavorites||typeof window.HMFavorites.toggle!=="function")throw Error("Сервис избранного не загрузился");
-    window.HMFavorites.toggle(id,String(model));
-    const active=window.HMFavorites.has(id,String(model));
-    favoriteButton.setAttribute("aria-pressed",String(active));
-    favoriteButton.setAttribute("aria-label",active?"Убрать из избранного":"Добавить в избранное");
-    if(feedback)feedback.textContent=active?"Модель добавлена в избранное.":"Модель удалена из избранного.";
-   }catch(error){if(feedback)feedback.textContent="Не удалось обновить избранное: "+(error?.message||"ошибка сохранения");}
-  }
- },true);
-}
 
 if(root&&p){
  const b=document.getElementById('favorite-model'),f=document.getElementById('favorite-feedback');
