@@ -51,7 +51,7 @@ if(root&&base&&!validModel){
  breadcrumbScript.textContent=JSON.stringify(breadcrumbData);
 }
 
-const demoFabricTypes=[{id:"velour",name:"Велюр"},{id:"chenille",name:"Шенилл"},{id:"boucle",name:"Букле"},{id:"eco-leather",name:"Экокожа"}];
+const demoFabricTypes=[{id:"velour",name:"Велюр"},{id:"chenille",name:"Шенилл"},{id:"boucle",name:"Букле"},{id:"eco-leather",name:"Экокожа"},{id:"matting",name:"Рогожка"}];
 const demoFabricColors=[
 {id:"MAT-DEMO-01",name:"Emerald",tone:"Изумрудный",hex:"#164b3c",galleryStatus:"available"},
 {id:"MAT-DEMO-02",name:"Graphite",tone:"Графитовый",hex:"#46515a",galleryStatus:"awaiting_photos"},
