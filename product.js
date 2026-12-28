@@ -308,7 +308,7 @@ renderFabricChoices();
 
 const isCustom=()=>false; // Размеры в карточке товара не редактируются; индивидуальные параметры задаются в 3D-конфигураторе.
 function syncConfiguratorLink(){const url=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');const params={v:'101',step:'1',source:'huggemebel',category:id,model,sku:p.sku,configuration:isCustom()?'custom':'standard',currency:'RUB',quantity:1};if(isCustom()){for(const k of ['width','depth']){const el=root.querySelector('#custom-'+k);if(el.value&&el.checkValidity())params[k+'Mm']=el.value;}}if(id==='sofa-straight'&&model==='1'){params.widthMm=params.widthMm||2000;params.depthMm=params.depthMm||800;params.heightMm=800;}params.fabricId=selected.id;params.fabricName=selected.tone;params.fabricColor=selected.hex;params.fabricType=selected.type;params.fabricCollection=selected.collection;params.fabricCollectionId=selected.collectionId;params.fabricArticle=selected.article||"";params.fabricComposition=selected.composition||"";params.fabricDensity=selected.density||"";url.search=new URLSearchParams(params).toString();root.querySelectorAll('.product-view-3d,.product-config-link').forEach(a=>a.href=url.href);}
-function updateRequest(){syncConfiguratorLink();const drawing=root.querySelector(".drawing-values");if(drawing){const w=root.querySelector("#custom-width"),d=root.querySelector("#custom-depth");drawing.textContent=isCustom()?"Выбранные размеры: ширина "+(w.value&&w.checkValidity()?w.value+" мм":"не задана")+", глубина "+(d.value&&d.checkValidity()?d.value+" мм":"не задана")+". "+(nordDimensions?"Высота фиксирована: "+nordDimensions.height+" мм.":"Высота фиксирована, уточняется."):(nordDimensions?"Размеры модели Nord: "+nordDimensions.width+" × "+nordDimensions.depth+" × "+nordDimensions.height+" мм.":"Стандартные размеры уточняются.");}}
+function updateRequest(){syncConfiguratorLink();}
 
 function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen)fabricOpen.textContent="Выбрать ткань: "+label;const note=root.querySelector("#fabric-picker-note");if(note)note.textContent="Показана условная визуализация фактуры. Это не фотография реального образца ткани; реальные фото и артикулы добавим после получения материалов.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.galleryStatus==="available"?"Выбран демонстрационный оттенок; фотографии коллекции будут добавлены отдельно.":"Фотографии выбранного исполнения ещё не загружены.";}
 renderFabric();
@@ -318,9 +318,7 @@ window.addEventListener("message",event=>{
  const hex=String(config.upholstery.color||"");if(!/^#[0-9a-f]{6}$/i.test(hex))return;
  selected={...selected,tone:config.upholstery.name||selected.tone,hex};
  renderFabricChoices();renderFabric();
- const w=root.querySelector("#custom-width"),d=root.querySelector("#custom-depth");
- if(w&&Number(config.dimensions.width)>=1600&&Number(config.dimensions.width)<=2600&&Number(config.dimensions.width)%100===0)w.value=config.dimensions.width;
- if(d&&Number(config.dimensions.depth)>=800&&Number(config.dimensions.depth)<=1100&&Number(config.dimensions.depth)%100===0)d.value=config.dimensions.depth;
+ 
  const note=root.querySelector("#fabric-gallery-status");if(note)note.textContent="Конфигурация из 3D-конструктора получена. Цвет: "+selected.tone+"; модули: "+[config.modules?.back,config.modules?.arms,config.modules?.seat].filter(Boolean).join(", ");
  updateRequest();
  renderNordConfigurationSummary(config);
@@ -341,8 +339,7 @@ function renderNordConfigurationSummary(config){
 }
 function syncConfiguration(){const fabricPicker=root.querySelector(".fabric-picker");if(fabricPicker)fabricPicker.hidden=false;updateRequest();}
 root.querySelectorAll("[name=configuration]").forEach(el=>el.addEventListener("change",syncConfiguration));
-root.querySelectorAll(".product-dimensions input").forEach(el=>el.addEventListener("input",updateRequest));
-root.querySelectorAll("[data-dimension]").forEach(b=>b.addEventListener("click",()=>{const el=root.querySelector("#custom-"+b.dataset.dimension);if(!el.value){el.focus();return;}el.value=String(Math.max(100,Math.round(Number(el.value)/100)*100+Number(b.dataset.delta)));updateRequest();}));
+
 
 const addToCartButton=root.querySelector("#add-to-cart");
 if(addToCartButton)addToCartButton.addEventListener("click",()=>{
