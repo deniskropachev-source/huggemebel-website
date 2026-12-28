@@ -4841,3 +4841,14 @@ html body .related-products .related-card > .related-favorite{display:none!impor
  #product-root .product-info{display:flex;flex-direction:column;min-height:0}
  #product-root .product-info .product-service-inline{margin-top:auto!important}
 }
+
+/* Reveal quick actions over every model preview area. */
+.model-card-media:hover>.model-card-hover-panel,
+.model-card-media:focus-within>.model-card-hover-panel,
+.model-card:hover>.model-card-hover-panel,
+.model-card:focus-within>.model-card-hover-panel{
+ opacity:1!important;
+ visibility:visible!important;
+ transform:none!important;
+ pointer-events:auto!important;
+}
