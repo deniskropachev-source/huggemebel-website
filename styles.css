@@ -4942,3 +4942,14 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
 #product-root .product-description-wide{padding-top:8px!important}
 #product-root .product-description-wide .product-description-under-photos{margin-top:0!important;padding-top:10px!important}
 #product-root .product-description-wide .model-description-title{margin:0 0 12px!important}
+
+
+/* Pin the final service row to the 3D constructor lower edge. */
+@media(min-width:851px){
+ html body #product-root .product-detail .product-info .product-service-inline .product-service-grid{
+  grid-template-rows:minmax(0,1fr) auto!important;
+ }
+ html body #product-root .product-detail .product-info .product-service-inline .product-service-grid>.product-service-item:nth-child(n+3){
+  align-self:end!important;
+ }
+}
