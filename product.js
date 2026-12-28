@@ -68,14 +68,14 @@ const romanticaSwatchSprite="data:image/webp;base64,UklGRpgbAABXRUJQVlA4IIwbAACQ
 const demoFabricCollectionsByType={
  velour:[
   {id:"01",name:"Segunda",photo:"/huggemebel-website/assets/fabrics/segunda-fan.webp?v=20261228",description:"Трикотажный велюр для обивки мебели и штор.",shades:"21 оттенок",article:"Каталог Agua Fabrics",composition:"100% обработанный полиэстер",density:"320 г/м² ±5%",abrasion:"Более 50 000 циклов Мартиндейла",care:"По инструкции производителя",source:"https://www.aguafabrics.com/collections/segunda",samples:[
-   {id:"Putty",name:"Putty",ru:"Путти",hex:"#b9aa95",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"0% 0%"},
-   {id:"Stone",name:"Stone",ru:"Стоун",hex:"#877f73",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"33.333% 0%"},
-   {id:"Silver",name:"Silver",ru:"Серебристый",hex:"#aeb4b8",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"66.667% 0%"},
-   {id:"Apple",name:"Apple",ru:"Яблочный",hex:"#87945c",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"100% 0%"},
-   {id:"Bottle",name:"Bottle",ru:"Бутылочный",hex:"#164b40",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"0% 100%"},
-   {id:"Petrol",name:"Petrol",ru:"Петроль",hex:"#14565a",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"33.333% 100%"},
-   {id:"Navy",name:"Navy",ru:"Тёмно-синий",hex:"#243d57",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"66.667% 100%"},
-   {id:"Terracotta",name:"Terracotta",ru:"Терракотовый",hex:"#a85e49",photo:"/huggemebel-website/assets/fabrics/segunda-swatches.webp?v=20261228",position:"100% 100%"}
+   {id:"Putty",name:"Putty",ru:"Путти",hex:"#b9aa95",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"0% 0%"},
+   {id:"Stone",name:"Stone",ru:"Стоун",hex:"#877f73",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"33.333% 0%"},
+   {id:"Silver",name:"Silver",ru:"Серебристый",hex:"#aeb4b8",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"66.667% 0%"},
+   {id:"Apple",name:"Apple",ru:"Яблочный",hex:"#87945c",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"100% 0%"},
+   {id:"Bottle",name:"Bottle",ru:"Бутылочный",hex:"#164b40",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"0% 100%"},
+   {id:"Petrol",name:"Petrol",ru:"Петроль",hex:"#14565a",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"33.333% 100%"},
+   {id:"Navy",name:"Navy",ru:"Тёмно-синий",hex:"#243d57",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"66.667% 100%"},
+   {id:"Terracotta",name:"Terracotta",ru:"Терракотовый",hex:"#a85e49",photo:"/huggemebel-website/assets/fabrics/segunda-swatch-grid.webp?v=20261228",position:"100% 100%"}
   ]},
   {id:"02",name:"Carmina",photo:"https://www.aguafabrics.com/images/jcogs_img_pro/cache/agua_fabrics-1669_f_carmina_aqua150mm_x_150mm_300dpi__28de80__9bc655ff21be9e4945bf1480f3addc64cb3d5fe2.webp",description:"Велюр с мягкой поверхностью и эффектом crushed.",shades:"14 оттенков",article:"Каталог Agua Fabrics",composition:"100% обработанный полиэстер",density:"340 г/м² ±5%",abrasion:"Более 50 000 циклов Мартиндейла",care:"По инструкции производителя",source:"https://www.aguafabrics.com/collections/carmina"},
   {id:"03",name:"Primeira",photo:"https://www.aguafabrics.com/images/jcogs_img_pro/cache/agua_fabrics_f_primeira_artichoke_150mm_x_150mm_300dpi__28de80__e7024612d690840f0d99d23e8196d5754020a0a8.webp",description:"Износостойкий велюр для интенсивной эксплуатации и коммерческих интерьеров.",shades:"30 оттенков",article:"Каталог Agua Fabrics",composition:"Уточняется по артикулу",density:"Уточняется по артикулу",abrasion:"Уточняется по артикулу",care:"По инструкции производителя",source:"https://www.aguafabrics.com/collections/primeira"}
@@ -374,7 +374,7 @@ function renderFabricChoices(){
   const samples=collection.samples||[];
   variants.innerHTML=samples.length?'<section class="fabric-variants"><h3>4. Выберите ткань</h3><p class="fabric-variants-help">Фотографии отдельных однотонных образцов выбранной коллекции.</p><div class="fabric-variant-grid">'+samples.map(sample=>{
    const photo=sample.photo||"";
-   const style=photo?'background-image:url('+JSON.stringify(photo)+');background-position:'+(sample.position||"center")+' ;background-size:400% auto;background-repeat:no-repeat;':'background-color:'+sample.hex+';';
+   const style=photo?'background-image:url('+JSON.stringify(photo)+');background-position:'+(sample.position||"center")+' ;background-size:400% 200%;background-repeat:no-repeat;':'background-color:'+sample.hex+';';
    return '<button type="button" class="fabric-variant-option'+(sample.id===selectedFabricSampleId?' selected':'')+'" data-fabric-sample="'+sample.id+'" aria-pressed="'+(sample.id===selectedFabricSampleId)+'"><span class="fabric-variant-photo" style="'+style+'"></span><strong>'+sample.name+'</strong><small>'+sample.ru+'</small></button>';
   }).join('')+'</div></section>':'';
   variants.querySelectorAll(".fabric-variant-photo").forEach(photo=>photo.addEventListener("error",()=>photo.remove(),{once:true}));
