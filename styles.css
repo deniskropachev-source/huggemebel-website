@@ -4474,3 +4474,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   justify-self:start!important;
  }
 }
+
+/* Make the category breadcrumb easier to read. */
+.model-category-hero .catalog-breadcrumb{font-size:14px;line-height:1.5}
+@media(max-width:600px){.model-category-hero .catalog-breadcrumb{font-size:13px;gap:10px}}
