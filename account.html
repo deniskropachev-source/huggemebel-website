@@ -4,6 +4,181 @@ layout: null
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17252b"><meta name="description" content="Личный кабинет заказчика HuggeMebel"><title>Личный кабинет — HuggeMebel</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v={{ site.github.build_revision }}">  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=hm-1">
   <script src="consent.js?v={{ site.github.build_revision }}"></script>
+
+<style id="buyer-four-card-dashboard">
+/* Buyer dashboard: four concise cards in the approved 2 × 2 layout. */
+.account-layout.buyer-single-page .account-content{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:18px!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.account-content.buyer-single-page .account-panel{
+  display:block!important;
+  min-width:0;
+  min-height:330px;
+  margin:0!important;
+  padding:23px!important;
+  overflow:hidden;
+  background:#fff!important;
+  border:1px solid #d9dedb!important;
+  border-radius:12px;
+  scroll-margin-top:120px;
+}
+.account-content.buyer-single-page #panel-overview{grid-column:1!important}
+.account-content.buyer-single-page #panel-configurations{grid-column:2!important}
+.account-content.buyer-single-page #panel-orders{grid-column:1!important}
+.account-content.buyer-single-page #panel-documents{grid-column:2!important}
+.account-content.buyer-single-page #panel-messages{display:none!important}
+.account-content.buyer-single-page #panel-overview>.panel-heading,
+.account-content.buyer-single-page #panel-overview>.account-section-title,
+.account-content.buyer-single-page #panel-overview>.order-row,
+.account-content.buyer-single-page #panel-overview>.quick-actions{display:none!important}
+.account-content.buyer-single-page .panel-heading{
+  align-items:center;
+  margin:0 0 17px;
+}
+.account-content.buyer-single-page .panel-heading .panel-kicker,
+.account-content.buyer-single-page .panel-heading p{display:none!important}
+.account-content.buyer-single-page .panel-heading h2{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0;
+  font:500 23px/1.25 var(--font-display);
+  letter-spacing:-.035em;
+}
+.account-content.buyer-single-page .panel-heading h2:before,
+.account-content.buyer-single-page #account-favorites-title:before{
+  content:"";
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border-radius:11px;
+  background:#e5f1ef;
+  color:#17574d;
+  font:600 21px/1 var(--font-body);
+}
+.account-content.buyer-single-page #panel-configurations .panel-heading h2:before{content:"◇"}
+.account-content.buyer-single-page #panel-orders .panel-heading h2:before{content:"▣"}
+.account-content.buyer-single-page #panel-documents .panel-heading h2:before{content:"▤"}
+.account-content.buyer-single-page #panel-configurations .panel-heading .button{
+  min-height:42px;
+  padding:0 15px;
+  white-space:normal;
+  text-align:center;
+  gap:8px;
+}
+.account-content.buyer-single-page .account-favorites-widget{
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.account-content.buyer-single-page .account-favorites-widget .account-section-title{
+  justify-content:flex-start;
+  gap:12px;
+  margin:0 0 15px;
+}
+.account-content.buyer-single-page #account-favorites-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0;
+  font:500 23px/1.25 var(--font-display);
+  letter-spacing:-.035em;
+}
+.account-content.buyer-single-page #account-favorites-title:before{content:"♡"}
+.account-content.buyer-single-page .account-favorites-widget .account-section-title>a{
+  margin-left:auto;
+  border:0;
+  font-size:10px;
+  white-space:nowrap;
+}
+.account-content.buyer-single-page .account-favorites-summary{
+  margin:0 0 14px;
+  font-size:11px;
+}
+.account-content.buyer-single-page .account-favorites-preview{
+  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:9px;
+}
+.account-content.buyer-single-page .account-favorite-chip{
+  border:1px solid #ecebe6;
+  border-radius:8px;
+}
+.account-content.buyer-single-page .account-favorites-link{
+  margin-top:14px;
+  font-size:10px;
+}
+.account-content.buyer-single-page .saved-configuration-list{
+  max-height:235px;
+  overflow:auto;
+  padding-right:3px;
+}
+.account-content.buyer-single-page .saved-configuration-card{
+  padding:14px;
+  border-color:#ecebe6;
+  border-radius:8px;
+}
+.account-content.buyer-single-page #panel-orders .local-checkout{
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.account-content.buyer-single-page #panel-orders .local-checkout h3{
+  margin:0 0 8px;
+  font:500 17px/1.35 var(--font-display);
+}
+.account-content.buyer-single-page #panel-orders .local-checkout>p{
+  color:#718087;
+  font-size:11px;
+  line-height:1.65;
+}
+.account-content.buyer-single-page #panel-orders .order-demo-notice,
+.account-content.buyer-single-page #panel-orders>.order-detail-card{display:none!important}
+.account-content.buyer-single-page #panel-documents>.workflow-copy{display:none!important}
+.account-content.buyer-single-page #panel-documents .document-register{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0;
+}
+.account-content.buyer-single-page #panel-documents .document-entry{
+  padding:13px 0;
+  border:0;
+  border-top:1px solid #e7e6e1;
+}
+.account-content.buyer-single-page #panel-documents .doc-entry-head h3{
+  font:500 16px/1.35 var(--font-display);
+}
+@media(max-width:760px){
+  .account-layout.buyer-single-page .account-content{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  .account-content.buyer-single-page .account-panel{
+    min-height:0;
+    padding:19px!important;
+  }
+  .account-content.buyer-single-page #panel-overview,
+  .account-content.buyer-single-page #panel-configurations,
+  .account-content.buyer-single-page #panel-orders,
+  .account-content.buyer-single-page #panel-documents{grid-column:1!important}
+}
+@media(max-width:420px){
+  .account-content.buyer-single-page .panel-heading h2,
+  .account-content.buyer-single-page #account-favorites-title{font-size:20px}
+  .account-content.buyer-single-page .account-favorites-widget .account-section-title{align-items:flex-start;flex-wrap:wrap}
+  .account-content.buyer-single-page .account-favorites-widget .account-section-title>a{margin-left:53px}
+  .account-content.buyer-single-page .panel-heading .button{width:100%}
+}
+</style>
 </head>
 <body id="top"><div class="topline"><div class="container topline-inner"><span>HuggeMebel · пространство заказчика</span><a href="index.html#contacts">Связаться с менеджером ↗</a></div></div>
 <header class="header"><div class="container header-inner"><div class="header-top"><a class="brand" href="index.html" aria-label="HuggeMebel — главная"><span class="brand-mark">H</span><span>Hugge<span class="brand-light">Mebel</span></span></a><div class="nav-actions"><a class="nav-phone" href="tel:+79229446670"><span aria-hidden="true">☎ </span>8 922 944-66-70</a><a class="nav-account" href="designers-architects.html">Дизайнерам</a><a class="nav-account" href="catalog.html">Покупателям</a><a class="nav-account" href="account.html">Кабинет</a></div></div><div class="header-bottom"><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu">☰</button><nav class="menu" id="main-menu" aria-label="Основная навигация"><a href="catalog.html">Каталог</a><a href="catalog.html">Акции</a><a href="mebel-dlya-doma/">Для дома</a><a href="index.html#horeca">HoReCa</a><a class="menu-custom-order-link" href="custom-furniture.html">Мебель на заказ</a><a class="mobile-account-link" href="account.html">Кабинет</a><a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конфигуратор</a></nav></div></div></header>
