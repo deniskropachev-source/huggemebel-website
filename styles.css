@@ -2971,3 +2971,36 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 }
 #product-root #add-to-cart[disabled]{opacity:.7;cursor:wait!important}
 #product-root #cart-feedback,#product-root #favorite-feedback{position:relative;z-index:32;min-height:1.2em}
+
+
+/* Nord gallery: stable horizontal thumbnail rail; do not snap back after drag. */
+@media(min-width:701px){
+ #product-root .product-gallery:has(.gallery-thumb){
+  padding-left:0!important;
+ }
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
+  position:static!important;inset:auto!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+  width:100%!important;height:auto!important;max-height:none!important;
+  margin:12px 0 0!important;padding:0 0 8px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  overscroll-behavior-x:contain!important;
+  scroll-snap-type:x proximity!important;
+  scroll-behavior:auto!important;
+  -webkit-overflow-scrolling:touch;
+ }
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb{
+  flex:0 0 150px!important;width:150px!important;min-width:150px!important;
+  max-width:150px!important;height:112px!important;aspect-ratio:auto!important;
+  scroll-snap-align:none!important;
+ }
+}
+@media(max-width:700px){
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
+  scroll-snap-type:x proximity!important;scroll-behavior:auto!important;
+  overscroll-behavior-x:contain!important;
+ }
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs .gallery-thumb{
+  scroll-snap-align:none!important;
+ }
+}
