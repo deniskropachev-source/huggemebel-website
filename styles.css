@@ -3739,6 +3739,38 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  }
 }
 
+
+
+/* Product-page direct checkout action below the add-to-cart row. */
+#product-root .product-info .product-checkout-now{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ min-height:52px!important;
+ margin:10px 0 0!important;
+ padding:12px 18px!important;
+ border:1px solid #244f43!important;
+ border-radius:6px!important;
+ background:transparent!important;
+ color:#244f43!important;
+ font-size:16px!important;
+ font-weight:600!important;
+ line-height:1.2!important;
+ cursor:pointer!important;
+}
+#product-root .product-info .product-checkout-now:hover{
+ background:#edf3f0!important;
+}
+#product-root .product-info .product-checkout-now:focus-visible{
+ outline:2px solid #17252b!important;
+ outline-offset:3px!important;
+}
+#product-root .product-info .product-checkout-now:disabled{
+ opacity:.65!important;
+ cursor:wait!important;
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
