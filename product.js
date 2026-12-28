@@ -81,6 +81,10 @@ if(root&&base&&!validModel){
    '<div class="model-card-body">'+
     priceMarkup+
     '<h2><a href="'+escapeModelCardText(modelHref)+'">'+escapeModelCardText(modelTitle)+'</a></h2>'+
+    '<div class="model-card-actions">'+
+     '<button type="button" class="model-card-cart-button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" data-model-sku="'+escapeModelCardText(modelSku)+'" data-model-price="'+escapeModelCardText(modelPrice??base.price??10000)+'" data-model-width="'+(cardDimensions?cardDimensions[0]:"")+'" data-model-depth="'+(cardDimensions?cardDimensions[1]:"")+'" data-model-height="'+(cardDimensions?cardDimensions[2]:"")+'">В корзину</button>'+
+     '<a class="model-card-config-link" href="'+escapeModelCardText(constructorUrl.href)+'" target="_blank" rel="noopener">3D-конструктор ↗</a>'+
+    '</div>'+
    '</div>'+
   '</article>';
  }).join("");
@@ -107,6 +111,31 @@ if(root&&base&&!validModel){
    if(!window.HMFavorites)return;
    window.HMFavorites.toggle(id,button.dataset.modelNumber);
    syncModelFavorite(button);
+  });
+ });
+ root.querySelectorAll(".model-card-cart-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const label="В корзину";
+   const card=button.closest(".model-card");
+   const image=card?.querySelector(".model-card-image img")?.src||base.image||"";
+   const amount=value=>{const parsed=Number(value);return Number.isFinite(parsed)&&parsed>0?parsed:null;};
+   try{
+    if(!window.HMCart||typeof window.HMCart.add!=="function")throw new Error("Cart unavailable");
+    window.HMCart.add({
+     title:button.dataset.modelTitle||base.title,
+     sku:button.dataset.modelSku||String(base.sku||"")+"-"+String(button.dataset.modelNumber||""),
+     price:Number(button.dataset.modelPrice)||Number(base.price)||10000,
+     image,category:id,model:button.dataset.modelNumber||"",custom:false,quantity:1,
+     width:amount(button.dataset.modelWidth),depth:amount(button.dataset.modelDepth),height:amount(button.dataset.modelHeight),
+     purpose:"Для дома",fabric:null
+    });
+    button.disabled=true;
+    button.textContent="Добавлено ✓";
+    window.setTimeout(()=>{button.textContent=label;button.disabled=false;},1400);
+   }catch(error){
+    button.textContent="Попробуйте ещё раз";
+    window.setTimeout(()=>{button.textContent=label;},1800);
+   }
   });
  });
  const categoryUrl='https://deniskropachev-source.github.io/huggemebel-website/'+routePath(id,null);
