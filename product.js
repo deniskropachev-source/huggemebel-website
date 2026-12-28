@@ -95,7 +95,6 @@ if(root&&base&&!validModel){
    '<h1 class="sr-only">'+escapeModelCardText(base.title)+'</h1>'+
   '</div></section>'+
   '<section class="section model-selection"><div class="container">'+
-   '<div class="model-selection-heading"><p>Модели в категории: '+modelNames.length+'</p></div>'+
    '<div class="model-grid">'+modelCards+'</div>'+
   '</div></section>';
  const syncModelFavorite=button=>{
