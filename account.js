@@ -356,7 +356,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   const list=el('div','saved-configuration-docs');
   let hasPdf=false;
   docs.forEach(file=>{
-   if(!(file.blob instanceof Blob))return;
+   if(!(file?.blob instanceof Blob))return;
    const url=URL.createObjectURL(file.blob);objectUrls.push(url);
    const fileName=file.name||'configuration-file';
    const isPdf=/\.pdf$/i.test(fileName)||file.blob.type==='application/pdf';
@@ -383,6 +383,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   });
  }
  function render(records){
+  records=Array.isArray(records)?records.filter(record=>record&&typeof record==='object'&&record.configurationId!=null):[];
   objectUrls.forEach(url=>URL.revokeObjectURL(url));objectUrls=[];
   root.replaceChildren();
   if(!records.length){root.append(el('div','saved-configurations-empty','Пока нет сохранённых конфигураций. Откройте 3D-конфигуратор и нажмите «Сохранить конфигурацию».'));return;}
@@ -407,15 +408,19 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    card.append(header,el('p','saved-configuration-product',(config.product?.name||record.productName||'Модель')+' · '+(config.product?.category||'')));
    const dimensions=config.dimensions||{};
    const grid=el('div','saved-configuration-details');
-   [['Габариты',(dimensions.width??'—')+' × '+(dimensions.depth??'—')+' × '+(dimensions.height??'—')+' мм'],['Обивка',[config.upholstery?.material,config.upholstery?.color,config.upholstery?.name].filter(Boolean).join(' · ')||'—'],['Спинка',config.modules?.back||'—'],['Боковины',config.modules?.arms||'—'],['Сиденье',config.modules?.seat||'—'],['Опоры',config.modules?.supports||'—']].forEach(([label,value])=>{const item=el('div','saved-configuration-detail');item.append(el('span','',label),el('b','',String(value)));grid.append(item);});
+   [['Габариты',(dimensions.width??'—')+' × '+(dimensions.depth??'—')+' × '+(dimensions.height??'—')+' мм'],['Обивка',[config.upholstery?.material,config.upholstery?.color,config.upholstery?.name].filter(Boolean).join(' · ')||'—'],['Спинка',config.modules?.back||'—'],['Боковины',config.modules?.arms||'—'],['Сиденье',config.modules?.seat||'—'],['Опоры',config.modules?.supports||'—'],['Высота опор',config.modules?.supportHeight??'—']].forEach(([label,value])=>{const item=el('div','saved-configuration-detail');item.append(el('span','',label),el('b','',String(value)));grid.append(item);});
    card.append(grid);addDocuments(card,record);root.append(card);
   });
  }
+ let refreshVersion=0;
  async function refresh(){
-  try{render(await loadConfigurations());}
-  catch(_){root.replaceChildren(el('div','saved-configurations-empty','Не удалось открыть сохранённые конфигурации. Они доступны в браузере, в котором нажали «Сохранить конфигурацию».'));}
+  const version=++refreshVersion;
+  try{const records=await loadConfigurations();if(version===refreshVersion)render(records);}
+  catch(_){if(version!==refreshVersion)return;objectUrls.forEach(url=>URL.revokeObjectURL(url));objectUrls=[];root.replaceChildren(el('div','saved-configurations-empty','Не удалось открыть сохранённые конфигурации. Они доступны в браузере, в котором нажали «Сохранить конфигурацию».'));}
  }
  document.querySelectorAll('.account-tab[data-tab="configurations"]').forEach(tab=>tab.addEventListener('click',refresh));
  window.addEventListener('pageshow',refresh);
+ window.addEventListener('focus',refresh);
+ window.addEventListener('pagehide',()=>{refreshVersion++;objectUrls.forEach(url=>URL.revokeObjectURL(url));objectUrls=[];});
  refresh();
 })();
