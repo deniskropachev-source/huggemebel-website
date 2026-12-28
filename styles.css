@@ -2865,3 +2865,57 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   max-width:150px!important;
  }
 }
+
+
+/* Final Nord gallery layout: large product photo first, thumbnails in one compact row. */
+html body #product-root .product-detail .product-visual .product-gallery{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:12px!important;width:100%!important;height:auto!important;min-height:0!important;
+ overflow:visible!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .product-main-image{
+ display:block!important;position:relative!important;flex:0 0 auto!important;order:0!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:4/3!important;overflow:hidden!important;background:#f4f3ef!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .product-main-image > .gallery-open{
+ display:block!important;position:relative!important;inset:auto!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:auto!important;margin:0!important;padding:0!important;border:0!important;
+ overflow:hidden!important;background:transparent!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .product-main-image > .gallery-open > img{
+ display:block!important;position:static!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ object-fit:contain!important;object-position:center!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs{
+ display:flex!important;position:static!important;flex:0 0 auto!important;order:1!important;
+ flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;
+ width:100%!important;height:84px!important;min-height:84px!important;max-height:84px!important;
+ margin:0!important;padding:0 0 6px!important;gap:10px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb,
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+ display:block!important;position:relative!important;flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;
+ height:78px!important;min-height:78px!important;max-height:78px!important;
+ aspect-ratio:auto!important;margin:0!important;padding:0!important;overflow:hidden!important;
+ box-sizing:border-box!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb > img,
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb > img{
+ display:block!important;position:static!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb span{
+ display:block!important;position:absolute!important;left:4px!important;right:4px!important;bottom:4px!important;
+ width:auto!important;text-align:center!important;
+}
+@media(max-width:700px){
+ html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb,
+ html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+  flex-basis:30vw!important;width:30vw!important;min-width:104px!important;max-width:150px!important;
+ }
+}
