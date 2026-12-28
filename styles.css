@@ -2605,3 +2605,5 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 .nord-3d-texture-scale input{display:block;max-width:100%;box-sizing:border-box}
 .nord-3d-texture-scale output{min-width:42px;text-align:right}
+
+.nord-3d-save-button{display:inline-flex;align-items:center;justify-content:center;margin:8px 0;padding:10px 16px;border:1px solid #315d4c;border-radius:6px;background:#315d4c;color:#fff;font:inherit;font-size:13px;cursor:pointer}
