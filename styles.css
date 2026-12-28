@@ -5254,3 +5254,14 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
  #panel-messages .message-composer-foot button,
  #panel-messages .message-attach-control{width:100%;justify-content:center}
 }
+
+
+/* Keep the buyer's visible project documents on one desktop row. */
+.account-content.buyer-single-page #panel-documents .document-register{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ align-items:stretch;
+ gap:10px;
+}
+@media(max-width:760px){
+ .account-content.buyer-single-page #panel-documents .document-register{grid-template-columns:1fr}
+}
