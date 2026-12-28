@@ -456,7 +456,49 @@ if(root&&!base){
  root.innerHTML='<section class="section product-not-found"><div class="container"><p class="eyebrow">HuggeMebel</p><h1>Товар не найден</h1><p>Возможно, ссылка устарела или модель временно недоступна.</p><a class="button button-dark" href="catalog.html">Вернуться в каталог</a></div></section>';
 }
 
-
+if(root&&base&&!validModel){
+ const categoryNames={
+  "sofa-straight":"Прямые диваны","sofa-corner":"Угловые диваны",
+  armchair:"Кресла",pouf:"Пуфы",modular:"Модульные диваны",banquette:"Банкетки"
+ };
+ const categoryName=categoryNames[id]||base.title;
+ const labels=id==="sofa-straight"?["Nord","Прямой диван Luna","Прямой диван для дома"]:
+  id==="sofa-corner"?["Угловой диван 01","Угловой диван 02","Угловой диван для дома"]:
+  id==="armchair"?["Кресло 01","Кресло 02","Кресло для дома"]:
+  id==="pouf"?["Пуф 01","Пуф 02","Пуф для дома"]:
+  id==="modular"?["Модульный диван 01","Модульный диван 02","Модульный диван для дома"]:
+  ["Банкетка 01","Банкетка 02","Банкетка для дома"];
+ const slugs=id==="sofa-straight"?["nord","luna","home-01"]:["01","02","03"];
+ const photos=id==="sofa-straight"?[
+  "/huggemebel-website/images/nord/nord-interior.webp?v=nord-gallery-20261227-2",
+  base.image,
+  ""
+ ]:[base.image,"",""];
+ const descriptions=modelDescriptions[id]||[];
+ document.title=categoryName+" — HuggeMebel";
+ root.innerHTML=`<section class="catalog-hero model-category-hero"><div class="container">
+  <nav class="catalog-breadcrumb" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span>/</span><b>${categoryName}</b></nav>
+  <p class="eyebrow dark"><span></span> Каталог</p>
+  <h1>${categoryName} <em>HuggeMebel.</em></h1>
+  <p class="model-category-intro">${base.subtitle||"Выберите модель, чтобы посмотреть фотографии, характеристики и варианты исполнения."}</p>
+ </div></section>
+ <section class="section model-category-section"><div class="container">
+  <div class="model-category-heading"><div><p class="eyebrow dark"><span></span> Коллекция</p><h2>Выберите модель</h2></div><p>Откройте карточку изделия, чтобы посмотреть фотографии, размеры и варианты обивки.</p></div>
+  <div class="model-category-grid">${labels.map((label,index)=>{
+   const href=id==="sofa-straight"?"divany/"+slugs[index]+"/":routePath(id,index+1);
+   const photo=photos[index];
+   const desc=descriptions[index]||"Подробности конструкции и исполнения уточняются при согласовании заказа.";
+   return `<article class="model-category-card">
+    <a class="model-category-photo" href="${href}" aria-label="Открыть модель ${label}">
+     ${photo?`<img src="${photo}" alt="${label}" loading="lazy" decoding="async">`:`<span class="model-category-photo-pending">Фотография модели готовится</span>`}
+    </a>
+    <div class="model-category-card-body"><span class="model-category-index">МОДЕЛЬ 0${index+1}</span><h3><a href="${href}">${label}</a></h3><p>${desc}</p><a class="model-category-link" href="${href}">Открыть карточку <span aria-hidden="true">↗</span></a></div>
+   </article>`;
+  }).join("")}</div>
+ </div></section>`;
+}
+ 
+ 
 if(root&&p){
  const b=document.getElementById('favorite-model'),f=document.getElementById('favorite-feedback');
  const relatedButtons=[...root.querySelectorAll('.related-favorite')];
