@@ -136,7 +136,7 @@
       if(x.configuration){
         const edit=document.createElement('a');edit.className='button button-outline cart-edit-config';edit.textContent='Изменить в 3D-конструкторе';
         const c=x.configuration,d=c.dimensions||{},u=c.upholstery||{};
-        const query=new URLSearchParams({source:'huggemebel',category:'sofa-straight',model:'1',widthMm:String(d.width||2000),depthMm:String(d.depth||800),fabricName:u.name||'',fabricColor:u.color||''});
+        const m=c.modules||{};const query=new URLSearchParams({source:'huggemebel',category:'sofa-straight',model:'1',widthMm:String(d.width||2000),depthMm:String(d.depth||800),fabricName:u.name||'',fabricColor:u.color||'',back:m.back||'',arms:m.arms||'',seat:m.seat||'',supports:m.supports||'',supportHeight:m.supportHeight||''});
         edit.href='https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?'+query.toString();
         edit.target='_blank';edit.rel='noopener';
         info.append(edit);
