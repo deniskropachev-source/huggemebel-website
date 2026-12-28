@@ -5230,3 +5230,27 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 
 /* Hide the document type filters only in the buyer account. */
 .account-content.buyer-single-page #panel-documents .document-filters{display:none!important}
+
+
+/* Buyer project messaging: keep the conversation and file controls compact. */
+#panel-messages .message-center{margin-top:4px}
+#panel-messages .message-composer-foot{justify-content:flex-end;flex-wrap:wrap}
+#panel-messages .message-composer-foot small{margin-right:auto}
+#panel-messages .message-attach-control{display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 13px;border:1px solid #cbd4d0;background:#fff;color:#17252b;font:700 10px Onest,Arial,sans-serif;cursor:pointer}
+#panel-messages .message-attach-control:hover{border-color:#78c7df;background:#f1f9fa}
+#panel-messages .message-attach-control:focus-within{outline:2px solid #78c7df;outline-offset:2px}
+#panel-messages .message-pending-files{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#panel-messages .message-pending-files[hidden]{display:none}
+#panel-messages .message-file-chip{display:inline-flex;align-items:center;gap:9px;min-height:31px;padding:4px 8px;border:1px solid #dce2de;background:#f8f8f5;color:#52636a;font-size:9px}
+#panel-messages .message-file-chip button{border:0;background:transparent;color:#52636a;font-size:17px;line-height:1;cursor:pointer}
+#panel-messages .message-empty-state{align-self:center;margin:auto;color:#78848a;font-size:11px;text-align:center}
+#panel-messages .message-file-list{display:grid;gap:6px;margin-top:9px}
+#panel-messages .message-file-attachment{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 10px;background:#ffffffa8;border:1px solid #17252b12;font-size:9px}
+#panel-messages .message-file-attachment span{overflow-wrap:anywhere}
+#panel-messages .message-file-attachment small{flex:none;color:#78848a}
+@media(max-width:430px){
+ #panel-messages .message-composer-foot{display:flex;align-items:stretch;flex-direction:column}
+ #panel-messages .message-composer-foot small{order:3}
+ #panel-messages .message-composer-foot button,
+ #panel-messages .message-attach-control{width:100%;justify-content:center}
+}
