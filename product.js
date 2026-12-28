@@ -438,12 +438,13 @@ if(galleryOpen){
  function preloadGalleryImage(item){
   if(!item?.src||imagePreloadCache.has(item.src))return imagePreloadCache.get(item?.src);
   const image=new Image();image.decoding="async";image.fetchPriority="high";
-  const promise=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);});
+  const promise=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>{imagePreloadCache.delete(item.src);resolve(false);};});
   image.src=item.src;imagePreloadCache.set(item.src,promise);return promise;
  }
- function preloadNearbyImages(index){[1,2].forEach(offset=>preloadGalleryImage(items[(index+offset)%items.length]));}
+ function preloadNearbyImages(index){if(items.length<2)return;[1,2].forEach(offset=>preloadGalleryImage(items[(index+offset)%items.length]));}
  function selectImage(index,open=false,direction=0){
-  activeIndex=Math.max(0,Math.min(index,items.length-1));const item=items[activeIndex];
+  if(!items.length)return;
+  activeIndex=Math.max(0,Math.min(Number.isFinite(index)?Math.trunc(index):0,items.length-1));const item=items[activeIndex];
   mainImage.src=item.src;mainImage.alt=item.alt;
   dialogImage.loading="eager";dialogImage.decoding="async";dialogImage.fetchPriority="high";
   dialogImage.src=item.src;dialogImage.alt=item.alt;
@@ -537,26 +538,10 @@ if(galleryOpen){
   mainImage.style.transformOrigin=x+"% "+y+"%";
  });
  galleryOpen.addEventListener("mouseleave",()=>{mainImage.style.transformOrigin="center";});
- let nordGalleryManifestPromise=null;
- root.addEventListener("nord-fabric-change",async()=>{
+ root.addEventListener("nord-fabric-change",()=>{
   if(!nordGallery)return;
-  try{
-   nordGalleryManifestPromise=nordGalleryManifestPromise||fetch("/huggemebel-website/images/nord/gallery-manifest.json").then(response=>{if(!response.ok)throw new Error("manifest unavailable");return response.json();});
-   const manifest=await nordGalleryManifestPromise;
-   const fabric=manifest.fabrics.find(entry=>entry.id===root.querySelector(".fabric-swatch.selected")?.dataset.fabricColor);
-   if(!fabric||fabric.status!=="available"){rebuildGallery(nordGallery);const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent="Показаны базовые фотографии изумрудного Nord.";return;}
-   const order=manifest.galleryOrder||[];
-   const labels={main:"Общий вид",interior:"В интерьере",studio:"Без интерьера",front:"Спереди",top:"Сверху",side:"Сбоку","side-angle":"Боковина · ракурс",seams:"Швы",armrest:"Боковина",back:"Спинка",rear:"Сзади"};
-   const nextItems=order.filter(key=>fabric.images?.[key]).map(key=>({src:"/huggemebel-website/"+fabric.directory+"/"+fabric.images[key],label:labels[key]||key,alt:"Диван Nord, "+(labels[key]||key).toLowerCase()+" — "+fabric.name}));
-   if(nextItems.length!==order.length)throw new Error("incomplete gallery");
-   const checks=await Promise.all(nextItems.map(async item=>(await fetch(item.src,{method:"HEAD",cache:"no-store"})).ok));
-   if(fabric.id!==root.querySelector(".fabric-swatch.selected")?.dataset.fabricColor)return;
-   if(!checks.every(Boolean))throw new Error("photos not uploaded");
-   rebuildGallery(nextItems);
-   const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.samplePhoto?"Образец "+selected.tone+" выбран; в галерее дивана пока показан изумрудный вариант.":"Фотографии переключены: "+fabric.name;
-  }catch(error){
-   const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.samplePhoto?"Образец "+selected.tone+" выбран; в галерее дивана пока показан изумрудный вариант.":"Для этого цвета пока нет полного комплекта фотографий. Показаны фотографии изумрудной версии.";
-  }
+  const status=root.querySelector("#fabric-gallery-status");
+  if(status)status.textContent="Выбран оттенок "+selected.tone+". В галерее показаны базовые фотографии изумрудного Nord.";
  });
 
 }
