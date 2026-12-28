@@ -11,7 +11,7 @@ const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteB
       '<div class="header-utility" aria-label="Ссылки и контакты">' +
         '<a href="' + siteHref("designers-architects.html") + '">Дизайнерам</a>' +
         '<a href="' + siteHref("catalog.html") + '">Покупателям</a>' +
-        '<a href="' + siteHref("index.html#contacts") + '">Контакты</a>' +
+        '<a href="' + siteHref("contacts.html") + '">Контакты</a>' +
         '<a class="nav-phone" href="tel:+79229446670"><span aria-hidden="true">☎ </span>8 922 944-66-70</a>' +
       '</div>' +
       '<div class="header-top">' +
