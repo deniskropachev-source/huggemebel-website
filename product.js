@@ -42,7 +42,64 @@ if(base&&(!model||validModel)){const canonicalUrl=new URL(routePath(id,validMode
 
 if(root&&base&&!validModel){
  document.title=base.title+' — модели HuggeMebel';
- root.innerHTML=`<section class="catalog-hero model-category-hero"><div class="container"><div class="catalog-breadcrumb"><a href="${new URL("index.html",documentsBase).href}">huggemebel.ru</a><span>/</span><b>${base.title}</b></div><h1 class="sr-only">${base.title}</h1></div></section><section class="section model-selection"><div class="container model-grid">${modelNames.map((name,i)=>`<article class="model-card"><a href="${routePath(id,i+1)}">${i===0?`<img src="${base.image}" alt="Иллюстрация категории: ${base.title}" decoding="async">`:'<div class="model-placeholder">Фото модели готовится</div>'}<div class="model-card-body">${i===2?'<span class="home-model-label">Для дома</span>':''}<h2>${base.title} ${name}</h2><p class="model-price">${formatPrice(base.modelPrices?.[String(i+1)]??base.price)}</p><span>Подробнее ↗</span></div></a></article>`).join('')}</div></section>`;
+ const escapeModelCardText=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+ const modelCards=modelNames.map((name,index)=>{
+  const modelNumber=String(index+1);
+  const modelTitle=id==="sofa-straight"&&index===0?"Прямой диван Nord":String(base.title||"")+" "+String(name||"");
+  const modelHref=routePath(id,index+1);
+  const modelPrice=base.modelPrices?.[modelNumber];
+  const modelImage=id==="sofa-straight"&&index===0
+   ?new URL("images/nord/nord-green-main.webp?v=nord-photo-gallery-20261228",documentsBase).href
+   :(index===0?base.image:"");
+  const modelDescription=modelDescriptions[id]?.[index]||base.description||base.subtitle||"";
+  const modelFeature=/обив/i.test((base.features||[]).join(" "))?"Обивка на выбор":"Материалы согласуются";
+  const imageMarkup=modelImage
+   ?'<img src="'+escapeModelCardText(modelImage)+'" alt="'+escapeModelCardText(modelTitle)+'" loading="lazy" decoding="async">'
+   :'<div class="model-placeholder"><span>Фото модели готовится</span></div>';
+  const priceMarkup=modelPrice
+   ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
+   :'<p class="model-card-price model-card-price-request">Цена по запросу</p>';
+  const homeLabel=index===2?'<span class="home-model-label">Для дома</span>':"";
+  return '<article class="model-card">'+
+   '<div class="model-card-media">'+
+    '<a class="model-card-image" href="'+escapeModelCardText(modelHref)+'" aria-label="Открыть '+escapeModelCardText(modelTitle)+'">'+imageMarkup+'</a>'+
+    '<button class="model-card-favorite" type="button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" aria-label="Добавить «'+escapeModelCardText(modelTitle)+'» в избранное" aria-pressed="false">♡</button>'+
+    homeLabel+
+   '</div>'+
+   '<div class="model-card-body">'+
+    priceMarkup+
+    '<h2><a href="'+escapeModelCardText(modelHref)+'">'+escapeModelCardText(modelTitle)+'</a></h2>'+
+    '<p class="model-card-description">'+escapeModelCardText(modelDescription)+'</p>'+
+    '<span class="model-card-feature">'+modelFeature+'</span>'+
+    '<a class="model-card-link" href="'+escapeModelCardText(modelHref)+'">Подробнее</a>'+
+   '</div>'+
+  '</article>';
+ }).join("");
+ const categoryHref=escapeModelCardText(new URL("index.html",documentsBase).href);
+ root.innerHTML=
+  '<section class="catalog-hero model-category-hero"><div class="container">'+
+   '<div class="catalog-breadcrumb"><a href="'+categoryHref+'">huggemebel.ru</a><span>/</span><b>'+escapeModelCardText(base.title)+'</b></div>'+
+   '<div class="model-category-heading"><h1>'+escapeModelCardText(base.title)+' <em>HuggeMebel.</em></h1><p>Выберите модель</p></div>'+
+  '</div></section>'+
+  '<section class="section model-selection"><div class="container">'+
+   '<div class="model-selection-heading"><p>Модели в категории: '+modelNames.length+'</p></div>'+
+   '<div class="model-grid">'+modelCards+'</div>'+
+  '</div></section>';
+ const syncModelFavorite=button=>{
+  const modelNumber=button.dataset.modelNumber||"";
+  const title=button.dataset.modelTitle||"модель";
+  const active=Boolean(window.HMFavorites&&window.HMFavorites.has(id,modelNumber));
+  button.setAttribute("aria-pressed",String(active));
+  button.setAttribute("aria-label",(active?"Убрать":"Добавить")+" «"+title+"» "+(active?"из избранного":"в избранное"));
+ };
+ root.querySelectorAll(".model-card-favorite").forEach(button=>{
+  syncModelFavorite(button);
+  button.addEventListener("click",()=>{
+   if(!window.HMFavorites)return;
+   window.HMFavorites.toggle(id,button.dataset.modelNumber);
+   syncModelFavorite(button);
+  });
+ });
  const categoryUrl='https://deniskropachev-source.github.io/huggemebel-website/'+routePath(id,null);
  const breadcrumbData={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"huggemebel.ru","item":"https://deniskropachev-source.github.io/huggemebel-website/"},{"@type":"ListItem","position":2,"name":base.title,"item":categoryUrl}]};
  let breadcrumbScript=document.getElementById('category-breadcrumb-jsonld');
