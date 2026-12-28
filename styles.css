@@ -5221,3 +5221,6 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 .account-content.buyer-single-page #panel-orders > .order-detail-card{display:none!important}
 
 .account-content.buyer-single-page #panel-documents .document-entry[data-document-type="quote"]{display:none!important}
+
+.account-content.buyer-single-page #panel-documents .document-entry[data-document-type="payment"],
+.account-content.buyer-single-page #panel-documents .document-entry[data-document-type="technical"]{display:none!important}
