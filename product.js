@@ -65,7 +65,6 @@ if(root&&base&&!validModel){
   const modelImage=id==="sofa-straight"&&index===0
    ?new URL("images/nord/nord-green-main.webp?v=nord-photo-gallery-20261228",documentsBase).href
    :(index===0?base.image:"");
-  const modelFeature=/обив/i.test((base.features||[]).join(" "))?"Обивка на выбор":"Материалы согласуются";
   const imageMarkup=modelImage
    ?'<img src="'+escapeModelCardText(modelImage)+'" alt="'+escapeModelCardText(modelTitle)+'" loading="lazy" decoding="async">'
    :'<div class="model-placeholder"><span>Фото модели готовится</span></div>';
@@ -82,8 +81,6 @@ if(root&&base&&!validModel){
    '<div class="model-card-body">'+
     priceMarkup+
     '<h2><a href="'+escapeModelCardText(modelHref)+'">'+escapeModelCardText(modelTitle)+'</a></h2>'+
-    '<span class="model-card-feature">'+modelFeature+'</span>'+
-    '<a class="model-card-link" href="'+escapeModelCardText(modelHref)+'">Подробнее</a>'+
    '</div>'+
   '</article>';
  }).join("");
