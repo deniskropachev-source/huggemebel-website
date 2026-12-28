@@ -2341,3 +2341,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  #product-root .compact-color-picker .fabric-open,
  #product-root .compact-color-picker .product-view-3d{width:100%}
 }
+
+#product-root .fabric-gallery-status{margin:8px 0 0;color:#6b756f;font-size:12px}
+#product-root .fabric-picker-dialog .fabric-gallery-status{padding-left:12px;border-left:2px solid #8a9b91}
