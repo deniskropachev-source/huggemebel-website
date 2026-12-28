@@ -300,7 +300,18 @@ function renderFabricChoices(){
  const collection=fabricCollections.find(f=>f.id===selectedCollectionId)||fabricCollections[0]||demoFabricCollections[0];
  if(details){const escFabric=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const photo=/^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/i.test(collection.photo||"")?'<img class="fabric-sample-photo" src="'+escFabric(collection.photo)+'" alt="Образец ткани '+escFabric(selected.tone)+'" loading="lazy">':"";details.innerHTML=photo+'<strong>'+escFabric(collection.name)+' · '+escFabric(selected.type)+' · '+escFabric(selected.tone)+'</strong><dl><div><dt>Артикул</dt><dd>'+escFabric(collection.article)+'</dd></div><div><dt>Состав</dt><dd>'+escFabric(collection.composition)+'</dd></div><div><dt>Плотность</dt><dd>'+escFabric(collection.density)+'</dd></div><div><dt>Износостойкость</dt><dd>'+escFabric(collection.abrasion)+'</dd></div><div><dt>Уход</dt><dd>'+escFabric(collection.care)+'</dd></div></dl><small>Характеристики отображаются по данным, внесённым в библиотеку тканей.</small>';}
 }
-if(fabricOpen&&fabricDialog){fabricOpen.addEventListener("click",()=>fabricDialog.showModal());fabricDialog.querySelector(".fabric-picker-close").addEventListener("click",()=>fabricDialog.close());fabricDialog.querySelector(".fabric-picker-done").addEventListener("click",()=>fabricDialog.close());fabricDialog.addEventListener("click",e=>{if(e.target===fabricDialog)fabricDialog.close();});}
+if(fabricOpen&&fabricDialog){
+ const openFabricDialog=event=>{event?.preventDefault?.();event?.stopPropagation?.();if(!fabricDialog.open){try{fabricDialog.showModal();}catch(_){fabricDialog.setAttribute("open","");}}};
+ fabricOpen.addEventListener("click",openFabricDialog,true);
+ fabricOpen.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){openFabricDialog(event);}},true);
+ fabricOpen.style.setProperty("pointer-events","auto","important");
+ fabricOpen.style.setProperty("position","relative","important");
+ fabricOpen.style.setProperty("z-index","5","important");
+ fabricDialog.querySelector(".fabric-picker-close")?.addEventListener("click",()=>fabricDialog.close());
+ fabricDialog.querySelector(".fabric-picker-done")?.addEventListener("click",()=>fabricDialog.close());
+ fabricDialog.addEventListener("click",event=>{if(event.target===fabricDialog)fabricDialog.close();});
+}
+
 if(typeOptions)typeOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-type]");if(!btn)return;selectedTypeId=btn.dataset.fabricType;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 if(swatches)swatches.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-color]");if(!btn)return;selectedColorId=btn.dataset.fabricColor;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
