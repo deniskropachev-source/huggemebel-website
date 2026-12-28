@@ -128,8 +128,7 @@ layout: null
     configuration:sessionStorage.getItem('nord-returned-configuration')||null,
     previewImage:sessionStorage.getItem('nord-returned-preview')||null
    });
-   say('Товар добавлен в корзину. ');
-   if(feedback){const link=document.createElement('a');link.href=new URL('cart.html',document.baseURI).href;link.textContent='Перейти в корзину';feedback.append(link);}
+   say('Товар добавлен в корзину.');
   }catch(error){say(error?.message||'Не удалось добавить товар в корзину.');}
   finally{button.disabled=false;}
  },true);
