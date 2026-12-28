@@ -4695,3 +4695,6 @@ html body .related-products .related-card > .related-favorite{display:none!impor
 @media(min-width:561px){
  #product-root .fabric-picker-dialog[open]{width:min(820px,calc(100vw - 32px));max-width:820px}
 }
+
+/* Rounded corners for the product 3D configurator button. */
+#product-root .compact-color-picker .product-color-row>.product-view-3d{border-radius:8px!important}
