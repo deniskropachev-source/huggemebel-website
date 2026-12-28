@@ -43,16 +43,70 @@ if(base&&(!model||validModel)){const canonicalUrl=new URL(routePath(id,validMode
 if(root&&base&&!validModel){
  document.title=base.title+' — модели HuggeMebel';
  const escapeModelCardText=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
- const modelCards=modelNames.map((name,index)=>{
+ const modelFilterDefinitions=[
+  {key:"price",label:"Цена, ₽",type:"price"},
+  {key:"configuration",label:"Конфигурация"},
+  {key:"mechanism",label:"Механизм"},
+  {key:"color",label:"Цвет"},
+  {key:"depth",label:"Глубина, см",unit:"см"},
+  {key:"width",label:"Ширина, см",unit:"см"},
+  {key:"height",label:"Высота, см",unit:"см"},
+  {key:"upholstery",label:"Тип обивки"},
+  {key:"frame",label:"Материал каркаса"},
+  {key:"filling",label:"Наполнение"},
+  {key:"armrests",label:"Подлокотники",type:"check"},
+  {key:"sleeping-width",label:"Ширина спального места, см",unit:"см"},
+  {key:"sleeping-depth",label:"Глубина спального места, см",unit:"см"},
+  {key:"foldable",label:"Раскладной",type:"check"},
+  {key:"style",label:"Стиль"},
+  {key:"linen-box",label:"Ящик для хранения белья",type:"check"},
+  {key:"series",label:"Серия"},
+  {key:"pillows",label:"Декоративные подушки"},
+  {key:"max-load",label:"Максимальная нагрузка, кг",unit:"кг"}
+ ];
+ const cleanFilterValue=value=>{if(value===null||value===undefined)return "";const text=String(value).trim();return !text||/^(уточняется|уточняются|не указано|не указана|—|-)$/i.test(text)?"":text;};
+ const getSpecValue=(spec,...keys)=>{for(const key of keys){const value=cleanFilterValue(spec?.[key]);if(value)return value;}return "";};
+ const parseFilterFlag=value=>{const text=cleanFilterValue(value).toLocaleLowerCase("ru");if(["да","есть","true","1","в наличии"].includes(text))return "Да";if(["нет","false","0","отсутствует"].includes(text))return "Нет";return "";};
+ const toCentimeters=(value,text)=>{if(!Number.isFinite(value))return "";const centimeters=/мм/i.test(text)?value/10:value;return String(Math.round(centimeters*10)/10);};
+ const categoryModelRecords=modelNames.map((name,index)=>{
   const modelNumber=String(index+1);
   const modelTitle=id==="sofa-straight"&&index===0?"Прямой диван Nord":String(base.title||"")+" "+String(name||"");
   const modelHref=routePath(id,index+1);
-  const modelPrice=base.modelPrices?.[modelNumber];
+  const modelPrice=base.modelPrices?.[modelNumber]??null;
   const modelSku=String(base.sku||"")+"-"+modelNumber;
-  const modelSpec=window.HUGGE_MODEL_SPECS?.[modelSku]?.["Габариты (Ш × Г × В)"];
+  const specs=window.HUGGE_MODEL_SPECS?.[modelSku]||{};
+  const modelSpec=specs["Габариты (Ш × Г × В)"];
   const dimensionNumbers=typeof modelSpec==="string"?(modelSpec.match(/\d+(?:[.,]\d+)?/g)||[]).slice(0,3).map(Number):[];
   const cardDimensions=dimensionNumbers.length===3&&dimensionNumbers.every(Number.isFinite)?dimensionNumbers:null;
-  const dimensionLabel=cardDimensions?modelSpec:(typeof modelSpec==="string"&&modelSpec.trim()?modelSpec:"уточняются");
+  const sleepingSpec=getSpecValue(specs,"Спальное место","Габариты спального места");
+  const sleepingNumbers=sleepingSpec?(sleepingSpec.match(/\d+(?:[.,]\d+)?/g)||[]).map(Number):[];
+  const booleanValue=(...keys)=>{for(const key of keys){const parsed=parseFilterFlag(specs[key]);if(parsed)return parsed;}return "";};
+  const filterValues={
+   price:modelPrice===null?"":String(modelPrice),
+   configuration:getSpecValue(specs,"Состав модулей","Конфигурация"),
+   mechanism:getSpecValue(specs,"Механизм трансформации"),
+   color:getSpecValue(specs,"Цвет"),
+   depth:cardDimensions?toCentimeters(cardDimensions[1],modelSpec):"",
+   width:cardDimensions?toCentimeters(cardDimensions[0],modelSpec):"",
+   height:cardDimensions?toCentimeters(cardDimensions[2],modelSpec):"",
+   upholstery:getSpecValue(specs,"Материал обивки"),
+   frame:getSpecValue(specs,"Материал каркаса"),
+   filling:getSpecValue(specs,"Наполнитель сиденья"),
+   armrests:booleanValue("Подлокотники")||(getSpecValue(specs,"Высота подлокотников")?"Да":""),
+   "sleeping-width":sleepingNumbers.length>=2?toCentimeters(sleepingNumbers[0],sleepingSpec):"",
+   "sleeping-depth":sleepingNumbers.length>=2?toCentimeters(sleepingNumbers[1],sleepingSpec):"",
+   foldable:booleanValue("Раскладной")||(getSpecValue(specs,"Механизм трансформации")?"Да":""),
+   style:getSpecValue(specs,"Стиль"),
+   "linen-box":booleanValue("Ящик для белья"),
+   series:getSpecValue(specs,"Серия"),
+   pillows:getSpecValue(specs,"Декоративные подушки"),
+   "max-load":getSpecValue(specs,"Максимальная нагрузка на посадочное место","Максимальная нагрузка на спальное место").replace(/\s*кг\s*$/i,"")
+  };
+  return {name,index,modelNumber,modelTitle,modelHref,modelPrice,modelSku,modelSpec,cardDimensions,filterValues};
+ });
+ const modelCards=categoryModelRecords.map(record=>{
+  const {index,modelNumber,modelTitle,modelHref,modelPrice,modelSku,cardDimensions}=record;
+  const filterDataAttrs=modelFilterDefinitions.map(field=>' data-model-filter-'+field.key+'="'+escapeModelCardText(record.filterValues[field.key]||"")+'"').join("");
   const constructorUrl=new URL("https://deniskropachev-source.github.io/soft-furniture-3d-configurator/");
   const constructorParams={v:"101",step:"1",source:"huggemebel",category:id,model:modelNumber,sku:modelSku,configuration:"standard",currency:"RUB",quantity:"1"};
   if(cardDimensions){constructorParams.widthMm=String(cardDimensions[0]);constructorParams.depthMm=String(cardDimensions[1]);constructorParams.heightMm=String(cardDimensions[2]);}
@@ -67,7 +121,7 @@ if(root&&base&&!validModel){
    ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
    :'<p class="model-card-price model-card-price-request">Цена по запросу</p>';
   const homeLabel=index===2?'<span class="home-model-label">Для дома</span>':"";
-  return '<article class="model-card">'+
+  return '<article class="model-card" data-model-number="'+modelNumber+'"'+filterDataAttrs+'>'+
    '<div class="model-card-media">'+
     '<a class="model-card-image" href="'+escapeModelCardText(modelHref)+'" aria-label="Открыть '+escapeModelCardText(modelTitle)+'">'+imageMarkup+'</a>'+
     '<button class="model-card-favorite" type="button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" aria-label="Добавить «'+escapeModelCardText(modelTitle)+'» в избранное" aria-pressed="false">♡</button>'+
@@ -83,15 +137,79 @@ if(root&&base&&!validModel){
    '</div>'+
   '</article>';
  }).join("");
- const categoryHref=escapeModelCardText(new URL("index.html",documentsBase).href);
+ const getFilterValues=field=>{
+  if(field.type==="price"){
+   const bounds=[{min:0,max:25000,label:"до 25 000 ₽"},{min:25000,max:50000,label:"25 000–50 000 ₽"},{min:50000,max:100000,label:"50 000–100 000 ₽"},{min:100000,max:Infinity,label:"от 100 000 ₽"}];
+   return bounds.filter(bound=>categoryModelRecords.some(record=>{const price=Number(record.filterValues.price);return Number.isFinite(price)&&price>=bound.min&&price<bound.max;})).map(bound=>({value:bound.min+":"+bound.max,label:bound.label}));
+  }
+  const values=[...new Set(categoryModelRecords.map(record=>cleanFilterValue(record.filterValues[field.key])).filter(Boolean))];
+  values.sort((a,b)=>{const left=Number(a.replace(",",".")),right=Number(b.replace(",","."));return Number.isFinite(left)&&Number.isFinite(right)?left-right:a.localeCompare(b,"ru");});
+  return values.map(value=>({value,label:value+(field.unit?" "+field.unit:"")}));
+ };
+ const filterControlsMarkup=modelFilterDefinitions.map(field=>{
+  const values=getFilterValues(field);
+  if(field.type==="check"){
+   const enabled=categoryModelRecords.some(record=>Boolean(cleanFilterValue(record.filterValues[field.key])));
+   return '<label class="category-filter-check'+(enabled?"":" is-disabled")+'"><input type="checkbox" data-category-filter="'+field.key+'"'+(enabled?"":" disabled")+'><span>'+field.label+'</span></label>';
+  }
+  const disabled=values.length?"":" disabled";
+  const options=values.length?values.map(option=>'<option value="'+escapeModelCardText(option.value)+'">'+escapeModelCardText(option.label)+'</option>').join(""):'<option value="">Параметр пока не заполнен</option>';
+  return '<label class="category-filter-select"><span class="sr-only">'+field.label+'</span><select data-category-filter="'+field.key+'"'+disabled+'><option value="">'+field.label+'</option>'+options+'</select><span class="category-filter-chevron" aria-hidden="true">⌄</span></label>';
+ }).join("");
+const categoryHref=escapeModelCardText(new URL("index.html",documentsBase).href);
  root.innerHTML=
   '<section class="catalog-hero model-category-hero"><div class="container">'+
    '<div class="catalog-breadcrumb"><a href="'+categoryHref+'">huggemebel.ru</a><span>/</span><b>'+escapeModelCardText(base.title)+'</b></div>'+
    '<h1 class="sr-only">'+escapeModelCardText(base.title)+'</h1>'+
   '</div></section>'+
   '<section class="section model-selection"><div class="container">'+
+   '<section class="category-advanced-filter" aria-label="Расширенный фильтр">'+
+    '<button type="button" class="category-filter-toggle" id="category-filter-toggle" aria-expanded="false" aria-controls="category-filter-panel"><span>Расширенный фильтр</span><span class="category-filter-toggle-arrow" aria-hidden="true">⌄</span></button>'+
+    '<div class="category-filter-panel" id="category-filter-panel" hidden><div class="category-filter-grid">'+filterControlsMarkup+'</div><div class="category-filter-footer"><p class="category-filter-status" id="category-filter-status" aria-live="polite"></p><p class="category-filter-note">Фильтры доступны по мере заполнения характеристик моделей.</p><button type="button" class="category-filter-reset" id="category-filter-reset">Сбросить</button></div></div>'+
+    '<p class="category-filter-empty" id="category-filter-empty" hidden>По выбранным параметрам моделей не найдено.</p>'+
+   '</section>'+
    '<div class="model-grid">'+modelCards+'</div>'+
   '</div></section>';
+ const categoryFilterToggle=root.querySelector("#category-filter-toggle");
+ const categoryFilterPanel=root.querySelector("#category-filter-panel");
+ const categoryFilterReset=root.querySelector("#category-filter-reset");
+ const categoryFilterStatus=root.querySelector("#category-filter-status");
+ const categoryFilterEmpty=root.querySelector("#category-filter-empty");
+ const categoryFilterInputs=[...root.querySelectorAll("[data-category-filter]")];
+ const categoryModelCards=[...root.querySelectorAll(".model-card")];
+ const categoryFilterValue=value=>String(value??"").toLocaleLowerCase("ru").replace(/ё/g,"е").trim();
+ const applyCategoryModelFilters=()=>{
+  let visible=0;
+  categoryModelCards.forEach(card=>{
+   const matches=categoryFilterInputs.every(input=>{
+    if(input.disabled)return true;
+    const value=input.type==="checkbox"?(input.checked?"Да":""):input.value;
+    if(!value)return true;
+    const actual=card.getAttribute("data-model-filter-"+input.dataset.categoryFilter)||"";
+    if(input.dataset.categoryFilter==="price"){
+     const [minText,maxText]=value.split(":");
+     const price=Number(actual),min=Number(minText),max=Number(maxText);
+     return Number.isFinite(price)&&price>=min&&price<max;
+    }
+    return categoryFilterValue(actual)===categoryFilterValue(value);
+   });
+   card.hidden=!matches;
+   if(matches)visible++;
+  });
+  if(categoryFilterStatus)categoryFilterStatus.textContent="Показано моделей: "+visible+" из "+categoryModelCards.length;
+  if(categoryFilterEmpty)categoryFilterEmpty.hidden=visible!==0;
+ };
+ categoryFilterToggle?.addEventListener("click",()=>{
+  const expanded=categoryFilterToggle.getAttribute("aria-expanded")==="true";
+  categoryFilterToggle.setAttribute("aria-expanded",String(!expanded));
+  if(categoryFilterPanel)categoryFilterPanel.hidden=expanded;
+ });
+ categoryFilterInputs.forEach(input=>input.addEventListener("change",applyCategoryModelFilters));
+ categoryFilterReset?.addEventListener("click",()=>{
+  categoryFilterInputs.forEach(input=>{if(input.type==="checkbox")input.checked=false;else input.value="";});
+  applyCategoryModelFilters();
+ });
+ applyCategoryModelFilters();
  const syncModelFavorite=button=>{
   const modelNumber=button.dataset.modelNumber||"";
   const title=button.dataset.modelTitle||"модель";
