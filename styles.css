@@ -5005,9 +5005,7 @@ html body #product-root .product-detail .product-visual .product-gallery .nord-3
  color:#fff!important;
  font:800 23px/1 Onest,Arial,sans-serif!important;
 }
-html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.gallery-thumb:not(.nord-3d-thumb){
- display:none!important;
-}
+
 html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.nord-3d-thumb{
  display:flex!important;
  flex-direction:column!important;
