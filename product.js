@@ -330,7 +330,7 @@ if(galleryOpen){
    nordGalleryManifestPromise=nordGalleryManifestPromise||fetch("/huggemebel-website/images/nord/gallery-manifest.json").then(response=>{if(!response.ok)throw new Error("manifest unavailable");return response.json();});
    const manifest=await nordGalleryManifestPromise;
    const fabric=manifest.fabrics.find(entry=>entry.id===root.querySelector(".fabric-swatch.selected")?.dataset.fabricColor);
-   if(!fabric||fabric.status!=="available"){rebuildGallery(nordGallery);const status=root.querySelector("#fabric-gallery-status");if(status&&!selected.samplePhoto)status.textContent="Фотографии выбранного цвета пока не загружены. Показана изумрудная версия.";return;}
+   if(!fabric||fabric.status!=="available"){rebuildGallery(nordGallery);const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.samplePhoto?"Образец "+selected.tone+" выбран; в галерее дивана пока показан изумрудный вариант.":"Фотографии выбранного цвета пока не загружены. Показана изумрудная версия.";return;}
    const order=manifest.galleryOrder||[];
    const labels={interior:"В интерьере",studio:"Без интерьера",front:"Спереди",top:"Сверху",side:"Сбоку",seams:"Швы",armrest:"Боковина",back:"Спинка"};
    const nextItems=order.filter(key=>fabric.images?.[key]).map(key=>({src:"/huggemebel-website/"+fabric.directory+"/"+fabric.images[key],label:labels[key]||key,alt:"Диван Nord, "+(labels[key]||key).toLowerCase()+" — "+fabric.name}));
@@ -339,9 +339,9 @@ if(galleryOpen){
    if(fabric.id!==root.querySelector(".fabric-swatch.selected")?.dataset.fabricColor)return;
    if(!checks.every(Boolean))throw new Error("photos not uploaded");
    rebuildGallery(nextItems);
-   const status=root.querySelector("#fabric-gallery-status");if(status&&!selected.samplePhoto)status.textContent="Фотографии переключены: "+fabric.name;
+   const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.samplePhoto?"Образец "+selected.tone+" выбран; в галерее дивана пока показан изумрудный вариант.":"Фотографии переключены: "+fabric.name;
   }catch(error){
-   const status=root.querySelector("#fabric-gallery-status");if(status&&!selected.samplePhoto)status.textContent="Для этого цвета пока нет полного комплекта фотографий. Показаны фотографии изумрудной версии.";
+   const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.samplePhoto?"Образец "+selected.tone+" выбран; в галерее дивана пока показан изумрудный вариант.":"Для этого цвета пока нет полного комплекта фотографий. Показаны фотографии изумрудной версии.";
   }
  });
 
