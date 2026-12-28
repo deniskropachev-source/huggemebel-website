@@ -3345,3 +3345,28 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  flex-shrink:0!important;
  margin:0!important;
 }
+
+/* Move the 3D interaction hint onto its own line below the viewer controls. */
+#product-root dialog.nord-3d-dialog .nord-3d-footer{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:8px!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-footer .nord-3d-controls{
+ order:1!important;
+ display:flex!important;
+ align-self:flex-end!important;
+ justify-content:flex-end!important;
+ width:auto!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-footer>span{
+ order:2!important;
+ display:block!important;
+ align-self:flex-start!important;
+ width:100%!important;
+ margin:0!important;
+ padding:0 0 2px!important;
+ text-align:left!important;
+}
