@@ -2430,3 +2430,12 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .product-lightbox-stage{overscroll-behavior:contain}
  .product-lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain}
 }
+/* Smooth transitions and eager high-priority loading for the product lightbox. */
+.product-lightbox-stage img.gallery-slide-next{animation:gallerySlideNext .28s cubic-bezier(.22,.7,.25,1) both}
+.product-lightbox-stage img.gallery-slide-prev{animation:gallerySlidePrev .28s cubic-bezier(.22,.7,.25,1) both}
+@keyframes gallerySlideNext{from{opacity:.35;transform:translateX(34px) scale(1)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes gallerySlidePrev{from{opacity:.35;transform:translateX(-34px) scale(1)}to{opacity:1;transform:translateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .product-lightbox-stage img.gallery-slide-next,.product-lightbox-stage img.gallery-slide-prev{animation:none}
+ .product-lightbox-stage img{transition:none}
+}
