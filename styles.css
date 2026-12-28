@@ -2545,3 +2545,13 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 #product-root .fabric-collection-option:hover{border-color:#9aafa3;transform:translateY(-1px)}
 #product-root .fabric-collection-option{transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
 @media(prefers-reduced-motion:reduce){#product-root .fabric-collection-option{transition:none}}
+
+
+/* Upholstery technical sample data panel */
+#product-root .fabric-sample-details{margin:12px 0;padding:12px 13px;border:1px solid #e0e5e0;border-radius:7px;background:#f7f8f6;color:#33413a}
+#product-root .fabric-sample-details>strong{display:block;margin-bottom:9px;font-size:12px}
+#product-root .fabric-sample-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0}
+#product-root .fabric-sample-details dl div{min-width:0}
+#product-root .fabric-sample-details dt{font-size:10px;color:#7a837d}
+#product-root .fabric-sample-details dd{margin:2px 0 0;font-size:12px;font-weight:600}
+#product-root .fabric-sample-details>small{display:block;margin-top:10px;color:#7a837d;font-size:10px;line-height:1.45}
