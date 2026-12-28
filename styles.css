@@ -3646,6 +3646,36 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  margin-top:0!important;
 }
 
+
+
+/* Dock the controls and viewer footer together at the bottom of the 3D dialog. */
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-bottom-dock{
+ display:flex!important;
+ flex:0 0 auto!important;
+ flex-direction:column!important;
+ width:100%!important;
+ margin-top:auto!important;
+ gap:0!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-bottom-dock>.nord-3d-control-panel{
+ margin-top:0!important;
+ padding-top:10px!important;
+ flex:0 0 auto!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-bottom-dock>.nord-3d-footer{
+ margin-top:0!important;
+ padding-top:10px!important;
+ flex:0 0 auto!important;
+}
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-bottom-dock>.nord-3d-footer>span{
+ order:2!important;
+}
+@media(max-height:650px){
+ #product-root dialog.nord-3d-dialog[open]>.nord-3d-bottom-dock{
+  margin-top:12px!important;
+ }
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
