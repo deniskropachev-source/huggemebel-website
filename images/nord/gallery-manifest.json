@@ -70,6 +70,7 @@
       "interior",
       "front",
       "side",
+      "side-angle",
       "fabric",
       "armrest",
       "back",
