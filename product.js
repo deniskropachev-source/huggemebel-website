@@ -158,11 +158,14 @@ if(galleryOpen){
  const stopPanning=()=>{isPanning=false;};
  dialogImage.addEventListener("pointerup",stopPanning);
  dialogImage.addEventListener("pointercancel",stopPanning);
- let touchStartDistance=0,touchStartZoom=1,touchStartCenterX=0,touchStartCenterY=0,touchStartPanX=0,touchStartPanY=0;
+ let touchStartDistance=0,touchStartZoom=1,touchStartCenterX=0,touchStartCenterY=0,touchStartPanX=0,touchStartPanY=0,touchSwipeStartX=0,touchSwipeStartY=0,touchSwipeStartTime=0,touchSwipeEligible=false;
  const touchDistance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
  const touchCenter=touches=>({x:(touches[0].clientX+touches[1].clientX)/2,y:(touches[0].clientY+touches[1].clientY)/2});
  dialogImage.addEventListener("touchstart",event=>{
+  touchSwipeEligible=event.touches.length===1&&zoomLevel===1;
+  if(touchSwipeEligible){touchSwipeStartX=event.touches[0].clientX;touchSwipeStartY=event.touches[0].clientY;touchSwipeStartTime=Date.now();}
   if(event.touches.length===2){
+   touchSwipeEligible=false;
    event.preventDefault();touchStartDistance=touchDistance(event.touches);touchStartZoom=zoomLevel;
    const center=touchCenter(event.touches);touchStartCenterX=center.x;touchStartCenterY=center.y;
    touchStartPanX=panX;touchStartPanY=panY;
@@ -181,8 +184,16 @@ if(galleryOpen){
    event.preventDefault();panX=touchStartPanX+event.touches[0].clientX-touchStartCenterX;panY=touchStartPanY+event.touches[0].clientY-touchStartCenterY;applyZoom();
   }
  },{passive:false});
- dialogImage.addEventListener("touchend",event=>{if(event.touches.length<2)touchStartDistance=0;if(zoomLevel<=1)resetZoom();},{passive:true});
- dialogImage.addEventListener("touchcancel",()=>{touchStartDistance=0;},{passive:true});
+ dialogImage.addEventListener("touchend",event=>{
+  if(event.touches.length<2)touchStartDistance=0;
+  if(touchSwipeEligible&&event.changedTouches.length){
+   const touch=event.changedTouches[0],dx=touch.clientX-touchSwipeStartX,dy=touch.clientY-touchSwipeStartY;
+   if(Math.abs(dx)>55&&Math.abs(dy)<85&&Date.now()-touchSwipeStartTime<900&&zoomLevel===1)moveGallery(dx<0?1:-1);
+  }
+  touchSwipeEligible=false;
+  if(zoomLevel<=1)resetZoom();
+ },{passive:true});
+ dialogImage.addEventListener("touchcancel",()=>{touchStartDistance=0;touchSwipeEligible=false;},{passive:true});
  galleryOpen.addEventListener("mousemove",event=>{
   const rect=galleryOpen.getBoundingClientRect();
   const x=((event.clientX-rect.left)/rect.width)*100;
