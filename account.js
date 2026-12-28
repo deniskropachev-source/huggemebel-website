@@ -349,15 +349,23 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   card.append(el('h4','saved-configuration-docs-title','Файлы конфигурации'));
   if(!docs.length){card.append(el('p','saved-configuration-no-docs','Для этой записи файлы не сохранены.'));return;}
   const list=el('div','saved-configuration-docs');
+  let hasPdf=false;
   docs.forEach(file=>{
    if(!(file.blob instanceof Blob))return;
    const url=URL.createObjectURL(file.blob);objectUrls.push(url);
+   const fileName=file.name||'configuration-file';
+   const isPdf=/\\.pdf$/i.test(fileName)||file.blob.type==='application/pdf';
+   if(isPdf)hasPdf=true;
    const link=el('a','saved-configuration-file',file.name||'Скачать файл');
-   link.href=url;link.download=file.name||'configuration-file';link.setAttribute('role','button');
+   link.dataset.fileType=isPdf?'pdf':'other';
+   link.href=url;link.download=fileName;link.setAttribute('role','button');
    list.append(link);
   });
   if(!list.childElementCount)card.append(el('p','saved-configuration-no-docs','Файлы недоступны в текущем браузере.'));
-  else card.append(list);
+  else{
+   if(hasPdf)card.classList.add('saved-configuration-has-pdf');
+   card.append(list);
+  }
  }
  async function deleteConfiguration(configurationId){
   const db=await openDatabase();
