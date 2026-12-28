@@ -133,6 +133,14 @@
       label.append(input);
       const del=document.createElement('button');del.type='button';del.textContent='Удалить';
       del.onclick=()=>{try{window.HMCart.remove(x.key);message('Товар удалён.');}catch{message('Не удалось удалить товар.');}};
+      if(x.configuration){
+        const edit=document.createElement('a');edit.className='button button-outline cart-edit-config';edit.textContent='Изменить в 3D-конструкторе';
+        const c=x.configuration,d=c.dimensions||{},u=c.upholstery||{};
+        const query=new URLSearchParams({source:'huggemebel',category:'sofa-straight',model:'1',widthMm:String(d.width||2000),depthMm:String(d.depth||800),fabricName:u.name||'',fabricColor:u.color||''});
+        edit.href='https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?'+query.toString();
+        edit.target='_blank';edit.rel='noopener';
+        info.append(edit);
+      }
       row.append(photo,info,label,del);root.append(row);
     });
     const panel=document.createElement('div');panel.className='cart-summary-panel';root.append(panel);const summary=document.createElement('p');summary.className='cart-summary';
