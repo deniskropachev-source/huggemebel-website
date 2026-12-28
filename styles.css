@@ -3034,3 +3034,37 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 .product-share-icon:hover{background:rgba(69,155,180,.10)}
 .product-share-icon:focus-visible{outline:2px solid #459bb4;outline-offset:3px}
 .product-share-status{font-size:11px;color:#536168;max-width:180px}
+
+/* Fix: keep the WebGL viewport visible when the 3D dialog contains many controls. */
+#product-root dialog.nord-3d-dialog[open]{
+  height:auto!important;
+  max-height:calc(100dvh - 24px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+#product-root dialog.nord-3d-dialog[open] .nord-3d-stage{
+  display:block!important;
+  flex:0 0 clamp(320px,48vh,480px)!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:320px!important;
+  height:clamp(320px,48vh,480px)!important;
+  max-height:none!important;
+  position:relative!important;
+  overflow:hidden!important;
+  background:#e9e7e2!important;
+}
+#product-root dialog.nord-3d-dialog[open] .nord-3d-stage canvas{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+}
+@media(max-width:600px){
+  #product-root dialog.nord-3d-dialog[open] .nord-3d-stage{
+    flex-basis:320px!important;
+    height:320px!important;
+    min-height:320px!important;
+  }
+}
