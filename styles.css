@@ -4716,3 +4716,23 @@ html body .related-products .related-card > .related-favorite{display:none!impor
  line-height:1!important;
  white-space:nowrap!important;
 }
+
+/* Tighten spacing around the service details in the product card. */
+#product-root .product-info #cart-feedback:empty,
+#product-root .product-info #favorite-feedback:empty{
+ display:none!important;
+ margin:0!important;
+ padding:0!important;
+}
+#product-root .product-info .product-service-inline{
+ margin:8px 0 0!important;
+ padding:10px 0 0!important;
+}
+#product-root .product-info .product-service-inline .product-service-grid{
+ gap:10px 18px!important;
+}
+@media(max-width:420px){
+ #product-root .product-info .product-service-inline .product-service-grid{
+  gap:10px!important;
+ }
+}
