@@ -2602,3 +2602,6 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 .nord-3d-texture-scale input{touch-action:pan-y}
 .nord-3d-texture-scale input:focus-visible{outline:2px solid #286b58;outline-offset:3px}
+
+.nord-3d-texture-scale input{display:block;max-width:100%;box-sizing:border-box}
+.nord-3d-texture-scale output{min-width:42px;text-align:right}
