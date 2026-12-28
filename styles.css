@@ -2424,3 +2424,9 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 .product-lightbox-stage img.is-zoomed:active{cursor:grabbing}
 .product-lightbox-stage.is-zoomed{overflow:hidden}
 @media(hover:none){#product-root .product-main-image .gallery-open:hover img{transform:none}}
+/* Touch zoom support for product photos on phones and tablets. */
+.product-lightbox-stage img{touch-action:none;-webkit-user-select:none;user-select:none}
+@media(max-width:700px){
+ .product-lightbox-stage{overscroll-behavior:contain}
+ .product-lightbox-stage img{max-width:100%;max-height:100%;object-fit:contain}
+}
