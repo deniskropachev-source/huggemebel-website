@@ -4598,3 +4598,9 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   font-size:11px!important;
  }
 }
+
+
+/* Clear confirmation after adding a product to the basket. */
+#cart-feedback.is-success{margin:12px 0 0;padding:12px 14px;border:1px solid #7fa891;border-radius:6px;background:#edf5ef;color:#214a37;line-height:1.45}
+#cart-feedback.is-success a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.product-info .product-purchase-row #add-to-cart.is-added{background:#356e57!important}
