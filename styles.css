@@ -2344,3 +2344,21 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 
 #product-root .fabric-gallery-status{margin:8px 0 0;color:#6b756f;font-size:12px}
 #product-root .fabric-picker-dialog .fabric-gallery-status{padding-left:12px;border-left:2px solid #8a9b91}
+
+
+/* Nord: returned 3D configuration summary */
+#product-root .nord-config-summary{
+ margin:18px 0 8px;padding:20px 22px;border:1px solid #dfe4df;border-radius:8px;
+ background:#f7f8f5;color:#24312e
+}
+#product-root .nord-config-summary[hidden]{display:none}
+#product-root .nord-config-summary-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#product-root .nord-config-summary-head .eyebrow{margin:0 0 4px;color:#78837c;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+#product-root .nord-config-summary-head h3{margin:0;font:500 22px/1.2 'Literata',Georgia,serif}
+#product-root .nord-config-summary-status{padding:5px 9px;border-radius:20px;background:#e5eee7;color:#386047;font-size:11px;font-weight:650}
+#product-root .nord-config-summary dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:0}
+#product-root .nord-config-summary dl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e3e7e2}
+#product-root .nord-config-summary dt{color:#78817b;font-size:12px}
+#product-root .nord-config-summary dd{margin:0;text-align:right;font-size:12px;font-weight:650;color:#293832}
+#product-root .nord-config-summary-note{margin:14px 0 0;color:#7a817c;font-size:11px;line-height:1.5}
+@media(max-width:520px){#product-root .nord-config-summary{padding:16px}#product-root .nord-config-summary dl{grid-template-columns:1fr}}
