@@ -3752,3 +3752,82 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
     padding:0!important;
   }
 }
+
+
+/* Recovery: explicitly restore the product content area and its two columns. */
+html body #product-root > .product-detail{
+  display:block!important;
+  visibility:visible!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:420px!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+html body #product-root > .product-detail > .container.product-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr)!important;
+  align-items:start!important;
+  gap:clamp(24px,3vw,44px)!important;
+  width:min(1200px,calc(100% - 64px))!important;
+  height:auto!important;
+  min-height:0!important;
+  visibility:visible!important;
+}
+html body #product-root .product-detail .product-visual,
+html body #product-root .product-detail .product-info,
+html body #product-root .product-detail .product-gallery,
+html body #product-root .product-detail .product-main-image{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+html body #product-root .product-detail .product-gallery{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:12px!important;
+}
+html body #product-root .product-detail .product-main-image{
+  position:relative!important;
+  aspect-ratio:4/3!important;
+  overflow:hidden!important;
+  background:#f4f3ef!important;
+}
+html body #product-root .product-detail .product-main-image .gallery-open{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+}
+html body #product-root .product-detail .product-main-image .gallery-open img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+html body #product-root .product-detail .product-gallery .gallery-thumbs{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  height:auto!important;
+  min-height:88px!important;
+  overflow-x:auto!important;
+}
+html body #product-root .product-detail .product-info{
+  display:block!important;
+  min-width:0!important;
+  color:#17252b!important;
+}
+@media(max-width:850px){
+ html body #product-root > .product-detail > .container.product-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  width:calc(100% - 32px)!important;
+ }
+}
