@@ -538,7 +538,6 @@ if(addToCartButton)addToCartButton.addEventListener("click",()=>{
   addToCartButton.textContent="Добавлено ✓";addToCartButton.classList.add("is-added");
   clearTimeout(addToCartFeedbackTimer);
   addToCartFeedbackTimer=setTimeout(()=>{addToCartButton.textContent=addToCartButton.dataset.defaultLabel;addToCartButton.classList.remove("is-added");},2400);
-  if(feedback){feedback.classList.add("is-success");feedback.textContent="Товар добавлен в корзину.";}
  }catch(error){if(feedback)feedback.textContent="Не удалось добавить товар. Проверьте свободное место в браузере и попробуйте ещё раз.";}
  finally{addToCartButton.disabled=false;addToCartButton.removeAttribute("aria-busy");}
 });
