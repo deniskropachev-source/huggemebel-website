@@ -147,17 +147,42 @@ if(galleryOpen){
   else changeZoom(1.5,event.clientX,event.clientY);
  });
  dialogImage.addEventListener("pointerdown",event=>{
-  if(zoomLevel<=1)return;
+  if(event.pointerType==="touch"||zoomLevel<=1)return;
   isPanning=true;panStartX=event.clientX;panStartY=event.clientY;
   panOriginX=panX;panOriginY=panY;dialogImage.setPointerCapture(event.pointerId);
  });
  dialogImage.addEventListener("pointermove",event=>{
-  if(!isPanning)return;
+  if(event.pointerType==="touch"||!isPanning)return;
   panX=panOriginX+event.clientX-panStartX;panY=panOriginY+event.clientY-panStartY;applyZoom();
  });
  const stopPanning=()=>{isPanning=false;};
  dialogImage.addEventListener("pointerup",stopPanning);
  dialogImage.addEventListener("pointercancel",stopPanning);
+ let touchStartDistance=0,touchStartZoom=1,touchStartCenterX=0,touchStartCenterY=0,touchStartPanX=0,touchStartPanY=0;
+ const touchDistance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+ const touchCenter=touches=>({x:(touches[0].clientX+touches[1].clientX)/2,y:(touches[0].clientY+touches[1].clientY)/2});
+ dialogImage.addEventListener("touchstart",event=>{
+  if(event.touches.length===2){
+   event.preventDefault();touchStartDistance=touchDistance(event.touches);touchStartZoom=zoomLevel;
+   const center=touchCenter(event.touches);touchStartCenterX=center.x;touchStartCenterY=center.y;
+   touchStartPanX=panX;touchStartPanY=panY;
+  }else if(event.touches.length===1&&zoomLevel>1){
+   touchStartCenterX=event.touches[0].clientX;touchStartCenterY=event.touches[0].clientY;
+   touchStartPanX=panX;touchStartPanY=panY;
+  }
+ },{passive:false});
+ dialogImage.addEventListener("touchmove",event=>{
+  if(event.touches.length===2&&touchStartDistance>0){
+   event.preventDefault();const center=touchCenter(event.touches);
+   zoomLevel=Math.max(1,Math.min(4,touchStartZoom*touchDistance(event.touches)/touchStartDistance));
+   if(zoomLevel<=1){panX=0;panY=0;}else{panX=touchStartPanX+center.x-touchStartCenterX;panY=touchStartPanY+center.y-touchStartCenterY;}
+   applyZoom();
+  }else if(event.touches.length===1&&zoomLevel>1){
+   event.preventDefault();panX=touchStartPanX+event.touches[0].clientX-touchStartCenterX;panY=touchStartPanY+event.touches[0].clientY-touchStartCenterY;applyZoom();
+  }
+ },{passive:false});
+ dialogImage.addEventListener("touchend",event=>{if(event.touches.length<2)touchStartDistance=0;if(zoomLevel<=1)resetZoom();},{passive:true});
+ dialogImage.addEventListener("touchcancel",()=>{touchStartDistance=0;},{passive:true});
  galleryOpen.addEventListener("mousemove",event=>{
   const rect=galleryOpen.getBoundingClientRect();
   const x=((event.clientX-rect.left)/rect.width)*100;
