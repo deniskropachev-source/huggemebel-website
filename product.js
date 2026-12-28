@@ -101,7 +101,7 @@ let fabricCollections=demoFabricCollections;
 function getFabricCollections(typeId,colorId){
  const type=fabricTypes.find(x=>x.id===typeId),color=fabricColors.find(x=>x.id===colorId);
  const libraryRows=fabricLibrary.filter(x=>x.type===type?.name&&x.color===color?.tone).map(x=>({id:String(x.id),name:x.collection,article:x.article||"Не указан",composition:x.composition||"Не указан",density:x.density||"Не указана",abrasion:x.abrasion||"Не указана",care:x.care||"По инструкции производителя",photo:x.photo||"",hex:x.hex||color?.hex,recordId:x.id,source:x.source||""}));
- return libraryRows.length?libraryRows:(demoFabricCollectionsByType[typeId]||demoFabricCollections);
+ const defaults=demoFabricCollectionsByType[typeId]||demoFabricCollections;return [...libraryRows,...defaults.filter(item=>!libraryRows.some(row=>row.name===item.name))];
 }
 function makeFabricSelection(typeId,colorId,collectionId){
  const type=fabricTypes.find(x=>x.id===typeId)||fabricTypes[0],color=fabricColors.find(x=>x.id===colorId)||fabricColors[0];
