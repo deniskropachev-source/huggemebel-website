@@ -4174,3 +4174,28 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   height:100%;
   object-fit:contain;
 }
+
+
+/* Fabric collection and sample photos use the requested 4:3 frame. */
+#product-root .fabric-collection-texture{
+  position:relative;
+  width:100%;
+  height:auto!important;
+  aspect-ratio:4/3;
+  overflow:hidden;
+}
+#product-root .fabric-collection-texture>img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#product-root .fabric-sample-photo{
+  width:100%;
+  height:auto;
+  max-height:none;
+  aspect-ratio:4/3;
+  object-fit:cover;
+}
