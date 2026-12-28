@@ -4639,7 +4639,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 #product-root .fabric-type-option{min-height:24px;padding:3px 6px;font-size:10px;line-height:1.15}
 #product-root .fabric-collection-options{gap:7px}
 #product-root .fabric-collection-option{gap:3px;padding:4px}
-#product-root .fabric-collection-texture{height:clamp(100px,24vh,180px)}
+#product-root .fabric-collection-texture{height:clamp(72px,12vh,120px)}
 #product-root .fabric-collection-option strong{font-size:11px}
 #product-root .fabric-collection-option small{font-size:9px;line-height:1.15}
 #product-root .fabric-variants-host:empty{display:none}
@@ -4662,7 +4662,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  #product-root .fabric-picker-intro{font-size:9px}
  #product-root .fabric-collection-options{gap:4px}
  #product-root .fabric-collection-option{padding:3px}
- #product-root .fabric-collection-texture{height:clamp(84px,24vh,140px)}
+ #product-root .fabric-collection-texture{height:clamp(64px,12vh,96px)}
  #product-root .fabric-variants-host .fabric-variant-grid{gap:3px}
  #product-root .fabric-variants-host .fabric-variant-option{padding:2px}
 }
@@ -4672,7 +4672,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  #product-root .fabric-picker-dialog>.fabric-choice-section:nth-of-type(2){grid-column:1/-1}
  #product-root .fabric-variants-host .fabric-variant-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
  #product-root .fabric-variants-host .fabric-variant-photo{height:42px}
- #product-root .fabric-collection-texture{height:92px}
+ #product-root .fabric-collection-texture{height:72px}
 }
 @media(max-height:620px){
  #product-root .fabric-picker-dialog{max-height:calc(100dvh - 12px);overflow-y:auto}
