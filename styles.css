@@ -2919,3 +2919,14 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   flex-basis:30vw!important;width:30vw!important;min-width:104px!important;max-width:150px!important;
  }
 }
+
+
+/* Ensure the upholstery picker control remains above decorative layers and clickable. */
+#product-root .compact-color-picker,
+#product-root .compact-color-picker .product-color-row{position:relative;z-index:4}
+#product-root .compact-color-picker .fabric-open{
+ position:relative!important;z-index:6!important;pointer-events:auto!important;
+ cursor:pointer!important;touch-action:manipulation!important;
+}
+#product-root .fabric-picker-dialog{z-index:10000}
+#product-root .fabric-picker-dialog::backdrop{background:rgba(20,30,29,.58)}
