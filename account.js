@@ -1,67 +1,19 @@
-const tabs=[...document.querySelectorAll('.account-tab')];const panels=[...document.querySelectorAll('.account-panel')];let activeAccountRole='buyer';
+const tabs=[...document.querySelectorAll('.account-tab')];
+const panels=[...document.querySelectorAll('.account-panel')];
+const visibleTabs=new Set(['overview','orders','configurations','documents']);
+document.querySelector('.account-content')?.classList.add('buyer-single-page');
+document.querySelector('.account-layout')?.classList.add('buyer-single-page');
+tabs.forEach(tab=>{tab.hidden=!visibleTabs.has(tab.dataset.tab);tab.style.display=tab.hidden?'none':'';});
+panels.forEach(panel=>{panel.hidden=!visibleTabs.has(panel.id.replace('panel-',''));});
 function openTab(name){
- const selected=tabs.find(tab=>tab.dataset.tab===name);
- if(!selected||selected.hidden)return;
- if(activeAccountRole==='buyer'){
-  tabs.forEach(tab=>tab.classList.toggle('active',tab===selected));
-  document.getElementById('panel-'+name)?.scrollIntoView({behavior:'smooth',block:'start'});
-  return;
- }
- tabs.forEach(tab=>tab.classList.toggle('active',tab===selected));
- panels.forEach(panel=>panel.classList.toggle('active',panel.id==='panel-'+name));
+ if(!visibleTabs.has(name))return;
+ tabs.forEach(tab=>tab.classList.toggle('active',tab.dataset.tab===name));
+ document.getElementById('panel-'+name)?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 tabs.forEach(tab=>tab.addEventListener('click',()=>openTab(tab.dataset.tab)));
 document.querySelectorAll('[data-open-tab]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();openTab(button.dataset.openTab);}));
-
-const roleButtons=[...document.querySelectorAll('.account-role')];
-const roleTitle=document.getElementById('role-workspace-title');
-const roleDescription=document.getElementById('role-workspace-description');
-const roleLinks=document.getElementById('role-workspace-links');
-const roleContent={
- buyer:{
-  title:'Покупки и персональные подборки',
-  description:'Сохраняйте понравившиеся модели, конфигурации и следите за заказами в одном месте.',
-  links:[['Избранное','favorites.html'],['Подбор обивки','materials.html'],['Каталог мебели','catalog.html']]
- },
- designer:{
-  title:'Проекты и инструменты дизайнера',
-  description:'Собирайте мебельные решения для объектов, запрашивайте расчёты и используйте материалы для подготовки проекта.',
-  links:[['Сотрудничество с дизайнерами','designers-architects.html'],['Техническая информация и материалы','materials.html'],['Запросить расчёт проекта','commercial-offer.html']]
- },
- business:{
-  title:'Корпоративные заказы и снабжение',
-  description:'Работайте с заказами организации, коммерческими предложениями, документами и несколькими контактными лицами.',
-  links:[['Заказы организации','#panel-orders'],['Коммерческие предложения','#panel-quotes'],['Запросить условия для компании','commercial-offer.html']]
- }
-};
-const buyerHiddenTabs=new Set(['quotes','profile']);
-function setAccountRole(role){
- activeAccountRole=role;
- const buyerMode=role==='buyer';
- document.querySelector('.account-content')?.classList.toggle('buyer-single-page',buyerMode);
- document.querySelector('.account-layout')?.classList.toggle('buyer-single-page',buyerMode);
- const data=roleContent[role]||roleContent.buyer;
- tabs.forEach(tab=>{const hidden=buyerMode&&buyerHiddenTabs.has(tab.dataset.tab);tab.hidden=hidden;tab.style.display=hidden?'none':'';});
- panels.forEach(panel=>{const hidden=buyerMode&&buyerHiddenTabs.has(panel.id.replace('panel-',''));panel.hidden=hidden;panel.style.display=hidden?'none':'';});
- roleButtons.forEach(button=>{
-  const active=button.dataset.role===role;
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
- if(roleTitle) roleTitle.textContent=data.title;
- if(roleDescription) roleDescription.textContent=data.description;
- if(roleLinks) roleLinks.innerHTML=data.links.map(([label,href])=>'<a href="'+href+'">'+label+' ↗</a>').join('');
- openTab('overview');
-}
-roleButtons.forEach(button=>button.addEventListener('click',()=>setAccountRole(button.dataset.role)));
-setAccountRole(roleButtons.find(button=>button.classList.contains('active'))?.dataset.role||'buyer');
-roleLinks?.addEventListener('click',event=>{
- const link=event.target.closest('a[href^="#panel-"]');
- if(!link)return;
- event.preventDefault();
- openTab(link.getAttribute('href').replace('#panel-',''));
-});
-
+const initialTab=location.hash.replace(/^#panel-/,'');
+if(visibleTabs.has(initialTab))tabs.forEach(tab=>tab.classList.toggle('active',tab.dataset.tab===initialTab));
 
 /* Expandable order cards and their status timelines */
 document.querySelectorAll('.order-detail-toggle').forEach(button=>{
@@ -166,6 +118,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  };
  let active='HM-DEMO-001', messages={};
  try{messages=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(_){messages={};}
+ if(typeof messages!=='object'||Array.isArray(messages))messages={};
  Object.keys(threads).forEach(id=>{if(!Array.isArray(messages[id]))messages[id]=[];});
  const stream=document.getElementById('message-stream');
  const form=document.getElementById('message-composer');
@@ -255,6 +208,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  const list=root.querySelector('#checkout-items'), form=root.querySelector('#checkout-form');
  const saved=root.querySelector('#checkout-saved'), feedback=root.querySelector('#checkout-feedback');
  const delivery=root.querySelector('#checkout-delivery');
+ if(!cart||!list||!form||!saved||!feedback||!delivery){if(feedback)feedback.textContent='Не удалось загрузить корзину. Обновите страницу.';return;}
  function show(target,rows){
   target.replaceChildren();
   for(const x of rows){
@@ -330,7 +284,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
   'sofa-straight':'divany','sofa-corner':'uglovye-divany',
   armchair:'kresla',pouf:'pufy',modular:'modulnye-divany',banquette:'banketki'
  };
- function read(){return window.HMFavorites.read().filter(x=>window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]);}
+ function read(){return (window.HMFavorites?.read?.()||[]).filter(x=>window.HUGGE_PRODUCTS?.[x.id]&&routes[x.id]);}
  function render(){
   const items=read();
   summary.textContent=items.length
