@@ -5297,3 +5297,80 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 html body #product-root .product-detail .compact-color-picker .product-color-row>a.product-view-3d{
  border-radius:10px!important;
 }
+
+
+/* Mobile layout safeguards: product detail, gallery and buyer account. */
+@media(max-width:850px){
+ html body #product-root .product-detail .product-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:22px!important;
+  align-items:start!important;
+ }
+ html body #product-root .product-detail .product-visual,
+ html body #product-root .product-detail .product-info{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery{
+  width:100%!important;
+  min-width:0!important;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  scroll-snap-type:x proximity;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>*{
+  flex:0 0 92px!important;
+  min-width:92px!important;
+  scroll-snap-align:start;
+ }
+ html body #product-root .product-detail .product-info{
+  overflow-wrap:anywhere;
+ }
+ .account-layout.buyer-single-page,
+ .account-content.buyer-single-page{
+  min-width:0!important;
+  width:100%!important;
+ }
+ .account-content.buyer-single-page .account-panel{
+  min-width:0!important;
+ }
+ .account-content.buyer-single-page #panel-configurations,
+ .account-content.buyer-single-page #panel-overview,
+ .account-content.buyer-single-page #panel-orders,
+ .account-content.buyer-single-page #panel-documents{
+  grid-column:1/-1!important;
+ }
+}
+@media(max-width:480px){
+ html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>*{
+  flex-basis:78px!important;
+  min-width:78px!important;
+ }
+ html body #product-root .product-detail .compact-color-picker .product-color-row{
+  min-width:0!important;
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ html body #product-root .product-detail .compact-color-picker .product-color-row>*{
+  min-width:0!important;
+  max-width:100%!important;
+ }
+ .account-content.buyer-single-page .saved-configuration-details{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ .account-content.buyer-single-page .saved-configuration-detail{
+  min-width:0!important;
+  flex-wrap:wrap;
+ }
+ .account-content.buyer-single-page .saved-configuration-detail b{
+  overflow-wrap:anywhere;
+ }
+}
