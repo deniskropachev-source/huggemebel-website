@@ -2411,3 +2411,16 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
  .product-lightbox .gallery-next{right:5px}
  .product-lightbox .gallery-counter{right:10px;bottom:8px;font-size:10px}
 }
+
+/* Product photo zoom: hover preview and wheel-controlled lightbox magnification. */
+#product-root .product-main-image .gallery-open{cursor:zoom-in}
+#product-root .product-main-image .gallery-open img{transition:transform .28s ease;will-change:transform}
+@media(hover:hover) and (pointer:fine){
+ #product-root .product-main-image .gallery-open:hover img{transform:scale(1.42)}
+}
+.product-lightbox-stage{touch-action:pan-y}
+.product-lightbox-stage img{transform:translate(0,0) scale(1);transform-origin:center;transition:transform .16s ease;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.product-lightbox-stage img.is-zoomed{cursor:grab;transition:none}
+.product-lightbox-stage img.is-zoomed:active{cursor:grabbing}
+.product-lightbox-stage.is-zoomed{overflow:hidden}
+@media(hover:none){#product-root .product-main-image .gallery-open:hover img{transform:none}}
