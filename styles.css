@@ -5199,3 +5199,8 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
   margin-bottom:0!important;
  }
 }
+
+.account-content.buyer-single-page #panel-overview > .panel-heading,
+.account-content.buyer-single-page #panel-overview > .account-section-title,
+.account-content.buyer-single-page #panel-overview > .order-row,
+.account-content.buyer-single-page #panel-overview > .quick-actions{display:none!important}
