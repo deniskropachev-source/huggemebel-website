@@ -147,9 +147,9 @@ p,li{font-family:var(--font-body)}
 /* Header search positioned beside the brand mark */
 .header-top{justify-content:flex-start}
 .header-top .brand{flex:0 0 auto}
-.header-top>.site-search{display:flex;flex:0 1 220px;margin-left:30px;margin-right:0;width:220px;min-width:150px}
+.header-top>.site-search{display:flex;flex:0 1 280px;margin-left:30px;margin-right:0;width:280px;min-width:180px}
 .header-top .nav-actions,.header-top .catalog-nav-actions{margin-left:auto}
-@media(max-width:1100px) and (min-width:801px){.header-top>.site-search{margin-left:18px;flex-basis:175px;width:175px;min-width:130px}}
+@media(max-width:1100px) and (min-width:801px){.header-top>.site-search{margin-left:18px;flex-basis:210px;width:210px;min-width:160px}}
 @media(max-width:800px){.header-top>.site-search{display:none}}
 
 /* B2C product configuration and mixed-price explanation */
