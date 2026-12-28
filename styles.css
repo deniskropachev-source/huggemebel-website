@@ -4909,12 +4909,31 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
  }
 }
 
-/* Raise the product service block toward the 3D constructor. */
-@media(min-width:851px){
- html body #product-root .product-detail .product-info .product-service-inline{
-  transform:translateY(-24px)!important;
- }
-}
+
 /* Category advanced filters */
 .category-advanced-filter{margin:0 0 22px}.category-filter-toggle{display:inline-flex;align-items:center;gap:10px;padding:5px 0;border:0;background:transparent;color:#737777;font:500 14px/1.4 var(--font-body,Onest,Arial,sans-serif);cursor:pointer}.category-filter-toggle:hover{color:var(--ink,#17252b)}.category-filter-toggle-arrow{font-size:18px;line-height:1;transition:transform .2s ease}.category-filter-toggle[aria-expanded="true"] .category-filter-toggle-arrow{transform:rotate(180deg)}.category-filter-panel{margin-top:13px;padding:16px;background:#efefed;border-radius:11px}.category-filter-panel[hidden]{display:none!important}.category-filter-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.category-filter-select,.category-filter-check{position:relative;display:flex;min-width:0;min-height:48px;align-items:center;border:1px solid transparent;border-radius:10px;background:#f5f5f3;color:#62676a}.category-filter-select select{width:100%;height:48px;appearance:none;border:0;border-radius:10px;background:transparent;padding:0 36px 0 18px;color:inherit;font:400 12px/1.35 var(--font-body,Onest,Arial,sans-serif);outline:none;cursor:pointer}.category-filter-select:focus-within,.category-filter-check:focus-within{border-color:#78919a}.category-filter-select select:disabled,.category-filter-check.is-disabled{color:#93999b;cursor:not-allowed}.category-filter-chevron{position:absolute;right:15px;top:50%;transform:translateY(-50%);pointer-events:none;color:#62676a;font-size:17px}.category-filter-check{gap:13px;padding:0 17px;font-size:12px;cursor:pointer}.category-filter-check input{width:15px;height:15px;margin:0;accent-color:#17252b}.category-filter-check.is-disabled{opacity:.7}.category-filter-footer{display:flex;align-items:center;gap:18px;margin-top:14px}.category-filter-status,.category-filter-note{margin:0;color:#737777;font-size:11px}.category-filter-note{flex:1}.category-filter-reset{padding:7px 13px;border:1px solid #c8cbca;border-radius:7px;background:#f5f5f3;color:#505658;font:500 11px var(--font-body,Onest,Arial,sans-serif);cursor:pointer}.category-filter-reset:hover{border-color:#17252b;color:#17252b}.category-filter-empty{margin:14px 0 0;color:#777;font-size:13px}.category-filter-empty[hidden]{display:none!important}.model-card[hidden]{display:none!important}@media(max-width:1000px){.category-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.category-filter-panel{padding:12px}.category-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.category-filter-select,.category-filter-check{min-height:44px}.category-filter-select select{height:44px;padding-left:12px;font-size:11px}.category-filter-check{gap:8px;padding:0 10px;font-size:11px}.category-filter-footer{align-items:flex-start;flex-wrap:wrap;gap:9px 14px}.category-filter-note{order:3;flex-basis:100%}}@media(max-width:420px){.category-filter-grid{grid-template-columns:1fr}}
 
+
+
+/* Distribute the Nord product info down to the 3D constructor block end. */
+@media(min-width:851px){
+ html body #product-root .product-detail .product-info{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  gap:0!important;
+ }
+ html body #product-root .product-detail .product-info>.product-meta-row,
+ html body #product-root .product-detail .product-info>h1,
+ html body #product-root .product-detail .product-info>.product-price-note,
+ html body #product-root .product-detail .product-info>.product-size-summary,
+ html body #product-root .product-detail .product-info>.product-purchase-row,
+ html body #product-root .product-detail .product-info>.product-checkout-now,
+ html body #product-root .product-detail .product-info>.product-service-inline{
+  margin:0!important;
+ }
+ html body #product-root .product-detail .product-info>.product-service-inline{
+  transform:none!important;
+  padding:0!important;
+ }
+}
