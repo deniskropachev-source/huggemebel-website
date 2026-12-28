@@ -4,7 +4,7 @@
   const formatPrice = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
   const validPrice = price => typeof price === 'number' && Number.isFinite(price) && price >= 0 && price <= Number.MAX_SAFE_INTEGER;
   const validAmount = (price, quantity) => Number.isSafeInteger(quantity) && quantity > 0 && Number.isFinite(price * quantity) && price * quantity <= Number.MAX_SAFE_INTEGER;
-  const itemKey = item => JSON.stringify([item.sku,item.category,item.model,item.purpose,item.custom,item.width,item.depth,item.height,item.fabric,item.price]);
+  const itemKey = item => JSON.stringify([item.sku,item.category,item.model,item.purpose,item.custom,item.width,item.depth,item.height,item.fabric,item.price,item.configurationKey||null]);
   const normalizeItem = value => {
     if (!value || typeof value.title !== 'string' || !value.title.trim()) return null;
     const price = validPrice(value.price) ? value.price : BASE_PRICE;
@@ -12,6 +12,14 @@
     const custom = value.custom === true;
     const item = {...value, price, custom, model:String(value.model ?? ''), purpose:typeof value.purpose === 'string' && value.purpose.trim() ? value.purpose : 'Для дома',
       width:Number.isFinite(value.width)&&value.width>0?value.width:null, depth:Number.isFinite(value.depth)&&value.depth>0?value.depth:null, height:Number.isFinite(value.height)&&value.height>0?value.height:null, fabric:typeof value.fabric === 'string' ? value.fabric : null};
+    let configuration=value.configuration;
+    if(typeof configuration==='string'){try{configuration=JSON.parse(configuration);}catch{configuration=null;}}
+    if(configuration&&typeof configuration==='object'&&!Array.isArray(configuration)&&configuration.product?.id==='HM-NORD'){
+      const d=configuration.dimensions||{},u=configuration.upholstery||{},m=configuration.modules||{};
+      const validHex=typeof u.color==='string'&&/^#[0-9a-f]{6}$/i.test(u.color);
+      item.configuration={product:{id:'HM-NORD',name:String(configuration.product.name||'Nord').slice(0,80)},dimensions:{width:Number.isFinite(d.width)?d.width:null,depth:Number.isFinite(d.depth)?d.depth:null,height:Number.isFinite(d.height)?d.height:null},upholstery:{name:String(u.name||'').slice(0,80),color:validHex?u.color:null},modules:{back:String(m.back||'').slice(0,100),arms:String(m.arms||'').slice(0,100),seat:String(m.seat||'').slice(0,100)}};
+      item.configurationKey=JSON.stringify(item.configuration);
+    }else{item.configuration=null;item.configurationKey=null;}
     item.key = itemKey(item);
     return item;
   };
@@ -103,6 +111,14 @@
       const title = document.createElement('h2'); title.textContent=x.title; info.append(title);
       const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная комплектация':'Стандартная комплектация')+(x.fabric?' · '+x.fabric:''); info.append(detail);const dims=document.createElement('p');dims.textContent=[['Ширина',x.width],['Глубина',x.depth],['Высота',x.height]].map(([label,v])=>label+': '+(v?v+' мм':'уточняется')).join(' · ');info.append(dims);
       const price=document.createElement('p'); price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity); info.append(price);
+      if(x.configuration){
+        const cfg=document.createElement('section');cfg.className='cart-config-details';
+        const heading=document.createElement('h3');heading.textContent='Комплектация Nord';cfg.append(heading);
+        const rows=[['Размеры',[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].every(Number.isFinite)?[x.configuration.dimensions.width,x.configuration.dimensions.depth,x.configuration.dimensions.height].join(' × ')+' мм':'Уточняются'],['Обивка',x.configuration.upholstery.name||x.fabric||'Не выбрана'],['Спинка',x.configuration.modules.back||'Не выбрана'],['Боковины',x.configuration.modules.arms||'Не выбраны'],['Сиденье',x.configuration.modules.seat||'Не выбрано']];
+        rows.forEach(([label,value])=>{const line=document.createElement('p');const strong=document.createElement('strong');strong.textContent=label+': ';line.append(strong,document.createTextNode(value));cfg.append(line);});
+        if(x.configuration.upholstery.color){const swatch=document.createElement('span');swatch.className='cart-config-color';swatch.style.backgroundColor=x.configuration.upholstery.color;swatch.setAttribute('aria-label','Цвет обивки '+x.configuration.upholstery.name);cfg.append(swatch);}
+        info.append(cfg);
+      }
       const purpose=document.createElement('p'); purpose.textContent='Назначение: '+x.purpose;info.append(purpose);
       const label=document.createElement('label');label.className='cart-quantity';label.textContent='Количество ';
       const input=document.createElement('input');input.type='number';input.min='1';input.step='1';input.value=x.quantity;
