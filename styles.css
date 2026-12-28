@@ -2707,3 +2707,50 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 #product-root #add-to-cart[aria-busy="true"]{pointer-events:none}
 #product-root #cart-feedback,#product-root #favorite-feedback{min-height:1.2em;line-height:1.5}
 #product-root .product-price-note .standard-model-price{display:block}
+
+
+/* Final gallery correction: keep the main image visible above its thumbnail rail. */
+html body #product-root .product-detail .product-visual .product-gallery{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+ gap:12px!important;overflow:visible!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.product-main-image{
+ position:relative!important;display:block!important;flex:0 0 auto!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:4/3!important;overflow:hidden!important;order:0!important;background:#f4f3ef!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.product-main-image>.gallery-open{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.product-main-image>.gallery-open img{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs{
+ position:static!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;
+ flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;
+ width:100%!important;height:84px!important;min-height:84px!important;max-height:84px!important;
+ margin:0!important;padding:0 0 6px!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.gallery-thumb{
+ position:relative!important;inset:auto!important;display:block!important;flex:0 0 104px!important;
+ width:104px!important;min-width:104px!important;max-width:104px!important;height:78px!important;
+ min-height:78px!important;max-height:78px!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.gallery-thumb img{
+ position:static!important;display:block!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+}
+/* Suppress a stale dimensions editor if an older cached script still inserts it. */
+html body #product-root .product-info .product-customizer,
+html body #product-root .product-info [aria-labelledby="custom-size-title"],
+html body #product-root .product-info>div:has(#custom-width),
+html body #product-root .product-info>section:has(#custom-width),
+html body #product-root .product-info>div:has(#custom-depth),
+html body #product-root .product-info>section:has(#custom-depth){display:none!important}
+@media(max-width:700px){
+ html body #product-root .product-detail .product-visual .product-gallery>.product-main-image{aspect-ratio:4/3!important}
+ html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.gallery-thumb{flex-basis:30vw!important;width:30vw!important;min-width:104px!important;max-width:150px!important}
+}
