@@ -3572,3 +3572,14 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  object-fit:cover!important;
  object-position:center!important;
 }
+
+/* Shift the Nord 3D viewer's text and action rows slightly lower without moving the model stage. */
+#product-root dialog.nord-3d-dialog[open] > .nord-3d-header,
+#product-root dialog.nord-3d-dialog[open] > .nord-3d-save-button,
+#product-root dialog.nord-3d-dialog[open] > .nord-3d-views,
+#product-root dialog.nord-3d-dialog[open] > .nord-3d-exports,
+#product-root dialog.nord-3d-dialog[open] > .nord-3d-next,
+#product-root dialog.nord-3d-dialog[open] > .nord-3d-footer{
+ position:relative!important;
+ top:12px!important;
+}
