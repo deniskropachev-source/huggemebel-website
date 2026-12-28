@@ -3710,6 +3710,35 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  }
 }
 
+
+/* Make the 3D viewer close control proportionally square. */
+#product-root dialog.nord-3d-dialog[open]>.nord-3d-header>.nord-3d-close{
+ box-sizing:border-box!important;
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 46px!important;
+ width:46px!important;
+ min-width:46px!important;
+ max-width:46px!important;
+ height:46px!important;
+ min-height:46px!important;
+ max-height:46px!important;
+ padding:0!important;
+ line-height:1!important;
+ aspect-ratio:1/1!important;
+}
+@media(max-width:600px){
+ #product-root dialog.nord-3d-dialog[open]>.nord-3d-header>.nord-3d-close{
+  flex-basis:40px!important;
+  width:40px!important;
+  min-width:40px!important;
+  max-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  max-height:40px!important;
+ }
+}
+
 /* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
 @media(max-width:700px){
   #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
