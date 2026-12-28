@@ -172,6 +172,8 @@ if(galleryOpen){
  thumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(nordGallery?Number(button.dataset.galleryIndex):i)));
  lightboxThumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(i)));
  galleryOpen.addEventListener("click",()=>{selectImage(activeIndex,true);preloadNearbyImages(activeIndex);});
+ // Initialize the hero image from the same source as the first thumbnail.
+ selectImage(0);
  dialog.querySelector(".gallery-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
  lightboxStage.addEventListener("wheel",event=>{
