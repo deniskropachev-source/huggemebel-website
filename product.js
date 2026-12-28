@@ -183,7 +183,7 @@ window.addEventListener("message",event=>{
  root.dispatchEvent(new CustomEvent("nord-configuration-returned",{detail:config}));
 });
 function renderNordConfigurationSummary(config){
- const panel=root.querySelector("#nord-config-summary");if(!panel||!config)return;
+ const panel=root.querySelector("#nord-config-summary");if(!panel||!config)return;if(typeof config.previewImage==="string"&&config.previewImage.startsWith("data:image/jpeg;base64,")&&config.previewImage.length<2500000){panel.dataset.previewImage=config.previewImage;try{sessionStorage.setItem("nord-returned-preview",config.previewImage);}catch(_){}}
  const dims=config.dimensions||{};
  const put=(id,value)=>{const el=root.querySelector("#"+id);if(el)el.textContent=value||"Не выбрано";};
  put("nord-summary-model",config.product?.name||"Nord");
@@ -200,7 +200,7 @@ root.querySelectorAll("[name=configuration]").forEach(el=>el.addEventListener("c
 root.querySelectorAll(".product-dimensions input").forEach(el=>el.addEventListener("input",updateRequest));
 root.querySelectorAll("[data-dimension]").forEach(b=>b.addEventListener("click",()=>{const el=root.querySelector("#custom-"+b.dataset.dimension);if(!el.value){el.focus();return;}el.value=String(Math.max(100,Math.round(Number(el.value)/100)*100+Number(b.dataset.delta)));updateRequest();}));
 
-root.querySelector("#add-to-cart").addEventListener("click",()=>{const custom=isCustom();const w=root.querySelector("#custom-width");const d=root.querySelector("#custom-depth");if(custom){for(const el of [w,d]){if(!el.value||!el.checkValidity()){el.reportValidity();return;}}}const quantity=1;const feedback=root.querySelector("#cart-feedback");try{window.HMCart.add({image:new URL(p.image,document.baseURI).href,title:p.title,sku:p.sku,price:p.price,category:id,model,custom,quantity,width:custom?Number(w.value):(nordDimensions?.width??null),depth:custom?Number(d.value):(nordDimensions?.depth??null),height:nordDimensions?.height??null,fabric:selected.name+" — "+selected.tone+" ("+selected.id+")",purpose:"Для дома",configuration:sessionStorage.getItem("nord-returned-configuration")||null});feedback.replaceChildren(document.createTextNode("Добавлено. "));const a=document.createElement("a");a.href="cart.html";a.textContent="Перейти в корзину";feedback.append(a);}catch{feedback.textContent="Не удалось сохранить корзину. Проверьте настройки браузера.";}});
+root.querySelector("#add-to-cart").addEventListener("click",()=>{const custom=isCustom();const w=root.querySelector("#custom-width");const d=root.querySelector("#custom-depth");if(custom){for(const el of [w,d]){if(!el.value||!el.checkValidity()){el.reportValidity();return;}}}const quantity=1;const feedback=root.querySelector("#cart-feedback");try{window.HMCart.add({image:new URL(p.image,document.baseURI).href,title:p.title,sku:p.sku,price:p.price,category:id,model,custom,quantity,width:custom?Number(w.value):(nordDimensions?.width??null),depth:custom?Number(d.value):(nordDimensions?.depth??null),height:nordDimensions?.height??null,fabric:selected.name+" — "+selected.tone+" ("+selected.id+")",purpose:"Для дома",configuration:sessionStorage.getItem("nord-returned-configuration")||null,previewImage:sessionStorage.getItem("nord-returned-preview")||null});feedback.replaceChildren(document.createTextNode("Добавлено. "));const a=document.createElement("a");a.href="cart.html";a.textContent="Перейти в корзину";feedback.append(a);}catch{feedback.textContent="Не удалось сохранить корзину. Проверьте настройки браузера.";}});
 syncConfiguration();
 updateRequest();
 }
