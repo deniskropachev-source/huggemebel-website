@@ -3583,3 +3583,55 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  position:relative!important;
  top:12px!important;
 }
+
+
+/* Gallery polish: one active outline, more breathing room, and a visible 3D badge. */
+@media(max-width:700px){
+  #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
+    margin-top:18px;
+  }
+}
+#product-root .gallery-thumbs .gallery-thumb.active{
+  border:1px solid #78c7df!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#product-root .gallery-thumbs .gallery-thumb:focus-visible{
+  outline:2px solid #78c7df!important;
+  outline-offset:2px;
+}
+#product-root .nord-3d-thumb{
+  position:relative;
+  isolation:isolate;
+  border:1px solid #c8d0d0;
+  margin-top:8px;
+}
+#product-root .nord-3d-thumb .nord-3d-badge{
+  position:absolute;
+  z-index:3;
+  top:8px;
+  left:8px;
+  bottom:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 8px;
+  border:0;
+  border-radius:4px;
+  background:rgba(23,37,43,.92);
+  color:#fff;
+  font-size:12px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:.03em;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+#product-root .nord-3d-thumb .nord-3d-badge svg{
+  display:block;
+  width:16px;
+  height:16px;
+  flex:0 0 16px;
+}
+@media(min-width:701px){
+  #product-root .nord-3d-thumb{margin-top:0;margin-bottom:8px}
+}
