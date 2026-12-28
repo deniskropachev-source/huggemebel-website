@@ -3004,3 +3004,22 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
   scroll-snap-align:none!important;
  }
 }
+
+
+/* Final override: prevent the thumbnail rail from snapping back on release. */
+#product-root .product-detail .product-gallery>.gallery-thumbs,
+#product-root .product-detail .product-visual .product-gallery>.gallery-thumbs{
+ scroll-snap-type:none!important;
+ scroll-behavior:auto!important;
+ overscroll-behavior-x:contain!important;
+}
+#product-root .product-detail .product-gallery>.gallery-thumbs>*,
+#product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>*{
+ scroll-snap-align:none!important;
+ scroll-snap-stop:normal!important;
+}
+#product-root .product-purchase-row,
+#product-root .product-purchase-row #add-to-cart,
+#product-root .product-purchase-row #favorite-model{
+ pointer-events:auto!important;
+}
