@@ -2754,3 +2754,114 @@ html body #product-root .product-info>section:has(#custom-depth){display:none!im
  html body #product-root .product-detail .product-visual .product-gallery>.product-main-image{aspect-ratio:4/3!important}
  html body #product-root .product-detail .product-visual .product-gallery>.gallery-thumbs>.gallery-thumb{flex-basis:30vw!important;width:30vw!important;min-width:104px!important;max-width:150px!important}
 }
+
+
+/* Nord gallery: use normal document flow for the hero image.
+   Avoid absolute positioning/aspect-ratio interactions that collapsed the image
+   while leaving the thumbnail strip visible. */
+html body #product-root .product-detail .product-visual .product-gallery{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:12px!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ overflow:visible!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .product-main-image{
+ display:block!important;
+ position:relative!important;
+ order:0!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ aspect-ratio:4/3!important;
+ overflow:hidden!important;
+ background:#f4f3ef!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .product-main-image > .gallery-open{
+ display:block!important;
+ position:relative!important;
+ inset:auto!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ aspect-ratio:4/3!important;
+ padding:0!important;
+ margin:0!important;
+ border:0!important;
+ overflow:hidden!important;
+ background:transparent!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .product-main-image > .gallery-open > img{
+ display:block!important;
+ position:static!important;
+ inset:auto!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ aspect-ratio:4/3!important;
+ object-fit:contain!important;
+ object-position:center!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs{
+ display:flex!important;
+ position:static!important;
+ order:1!important;
+ flex:0 0 auto!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:stretch!important;
+ width:100%!important;
+ height:84px!important;
+ min-height:84px!important;
+ max-height:84px!important;
+ margin:0!important;
+ padding:0 0 6px!important;
+ gap:10px!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb{
+ display:block!important;
+ position:relative!important;
+ flex:0 0 104px!important;
+ width:104px!important;
+ min-width:104px!important;
+ max-width:104px!important;
+ height:78px!important;
+ min-height:78px!important;
+ max-height:78px!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb > img{
+ display:block!important;
+ position:static!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:none!important;
+ object-fit:contain!important;
+ object-position:center!important;
+}
+@media(max-width:700px){
+ html body #product-root .product-detail .product-visual .product-gallery > .product-main-image,
+ html body #product-root .product-detail .product-visual .product-gallery > .product-main-image > .gallery-open,
+ html body #product-root .product-detail .product-visual .product-gallery > .product-main-image > .gallery-open > img{
+  aspect-ratio:4/3!important;
+ }
+ html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb{
+  flex-basis:30vw!important;
+  width:30vw!important;
+  min-width:104px!important;
+  max-width:150px!important;
+ }
+}
