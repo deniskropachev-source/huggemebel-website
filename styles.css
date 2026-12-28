@@ -3167,3 +3167,41 @@ dialog.nord-3d-dialog[open]>.nord-3d-stage canvas{
 #product-root .nord-3d-dialog .nord-3d-texture-scale{
  display:none!important;
 }
+
+/* Compact Nord 3D preview: remove redundant save/promo panels and reduce dialog size. */
+#product-root dialog.nord-3d-dialog[open]{
+ width:min(1040px,94vw)!important;
+ max-width:1040px!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:calc(100dvh - 32px)!important;
+ padding:12px!important;
+ gap:0!important;
+ overflow:auto!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-save-button,
+#product-root dialog.nord-3d-dialog .nord-3d-presets,
+#product-root dialog.nord-3d-dialog .nord-3d-next{
+ display:none!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-header{
+ flex:0 0 auto!important;min-height:32px!important;margin:0 0 8px!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-header h2{
+ margin:0!important;font-size:19px!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-stage{
+ flex:0 0 clamp(240px,34vh,320px)!important;
+ height:clamp(240px,34vh,320px)!important;
+ min-height:240px!important;max-height:320px!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-exports{
+ padding:6px 0!important;margin:0!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-footer{
+ padding-top:6px!important;min-height:32px!important;
+}
+@media(max-height:650px){
+ #product-root dialog.nord-3d-dialog[open]{max-height:calc(100dvh - 20px)!important;padding:8px!important;}
+ #product-root dialog.nord-3d-dialog .nord-3d-stage{flex-basis:240px!important;height:240px!important;min-height:240px!important;}
+}
