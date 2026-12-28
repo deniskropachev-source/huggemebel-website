@@ -3289,3 +3289,33 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  color:#17252b!important;
  cursor:pointer!important;
 }
+
+/* Restore the requested save and handoff actions in the Nord 3D dialog. */
+#product-root dialog.nord-3d-dialog .nord-3d-save-button{
+ display:inline-flex!important;
+ align-self:stretch!important;
+ width:100%!important;
+ min-height:36px!important;
+ margin:6px 0!important;
+ padding:8px 14px!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-next{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-end!important;
+ gap:10px!important;
+ min-height:44px!important;
+ margin:4px 0!important;
+ padding:6px 0!important;
+ border-bottom:0!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-next>div{
+ display:none!important;
+}
+#product-root dialog.nord-3d-dialog .nord-3d-config{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-height:36px!important;
+ padding:8px 16px!important;
+}
