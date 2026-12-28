@@ -2511,3 +2511,37 @@ a:hover,.text-link:hover,.menu a:hover{color:var(--hm-blue)}
 }
 
 #product-root .fabric-type-option{font-family:inherit;font-weight:600;font-size:13px}
+
+
+/* Distinct illustrative textile patterns for the three demo collections.
+   These are CSS previews, not photographs or claims about real fabric composition. */
+#product-root .fabric-collection-texture{
+ position:relative;overflow:hidden;border:1px solid rgba(30,40,35,.12);
+ box-shadow:inset 0 1px 5px rgba(0,0,0,.12),inset 0 -7px 12px rgba(0,0,0,.08)
+}
+#product-root .fabric-collection-texture.texture-01{
+ background-image:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.24) 0 1px,transparent 1px 4px),
+ repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px),
+ linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.12));
+}
+#product-root .fabric-collection-texture.texture-02{
+ background-image:
+ repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 2px,transparent 2px 5px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px),
+ radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.2),transparent 55%);
+}
+#product-root .fabric-collection-texture.texture-03{
+ background-image:
+ radial-gradient(ellipse,rgba(255,255,255,.30) 0 1.1px,transparent 1.8px),
+ radial-gradient(ellipse,rgba(0,0,0,.19) 0 1.2px,transparent 2px),
+ linear-gradient(135deg,rgba(255,255,255,.13),rgba(0,0,0,.12));
+ background-size:7px 7px,9px 9px,100% 100%;
+ background-position:0 0,3px 4px,0 0;
+}
+#product-root .fabric-collection-option:focus-visible,
+#product-root .fabric-type-option:focus-visible,
+#product-root .fabric-swatch:focus-visible{outline:2px solid #397d68;outline-offset:3px}
+#product-root .fabric-collection-option:hover{border-color:#9aafa3;transform:translateY(-1px)}
+#product-root .fabric-collection-option{transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+@media(prefers-reduced-motion:reduce){#product-root .fabric-collection-option{transition:none}}
