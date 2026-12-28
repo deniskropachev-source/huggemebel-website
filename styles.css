@@ -4632,14 +4632,14 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 #product-root .fabric-choice-section{min-width:0;margin:0}
 #product-root .fabric-choice-section>h3{margin:0 0 3px;font-size:12px;line-height:1.15}
 #product-root .fabric-picker-dialog .fabric-swatches{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-#product-root .fabric-picker-dialog .fabric-swatch{min-height:36px;padding:3px 1px;gap:2px}
-#product-root .fabric-picker-dialog .fabric-swatch i{width:18px;height:18px}
-#product-root .fabric-picker-dialog .fabric-swatch span{font-size:8px;line-height:1.05}
+#product-root .fabric-picker-dialog .fabric-swatch{min-height:30px;padding:2px 1px;gap:2px}
+#product-root .fabric-picker-dialog .fabric-swatch i{width:16px;height:16px}
+#product-root .fabric-picker-dialog .fabric-swatch span{font-size:7.5px;line-height:1.05;white-space:nowrap}
 #product-root .fabric-type-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #product-root .fabric-type-option{min-height:24px;padding:3px 6px;font-size:10px;line-height:1.15}
 #product-root .fabric-collection-options{gap:7px}
 #product-root .fabric-collection-option{gap:3px;padding:4px}
-#product-root .fabric-collection-texture{height:clamp(112px,28vh,180px)}
+#product-root .fabric-collection-texture{height:clamp(100px,24vh,180px)}
 #product-root .fabric-collection-option strong{font-size:11px}
 #product-root .fabric-collection-option small{font-size:9px;line-height:1.15}
 #product-root .fabric-variants-host:empty{display:none}
@@ -4648,7 +4648,7 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 #product-root .fabric-variants-help{margin:0 0 4px;font-size:9px;line-height:1.15}
 #product-root .fabric-variants-host .fabric-variant-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 #product-root .fabric-variants-host .fabric-variant-option{padding:2px 3px 3px}
-#product-root .fabric-variants-host .fabric-variant-photo{height:clamp(36px,7vh,48px);aspect-ratio:auto}
+#product-root .fabric-variants-host .fabric-variant-photo{height:clamp(36px,6vh,52px);aspect-ratio:auto}
 #product-root .fabric-variants-host .fabric-variant-option strong{margin:3px 1px 0;font-size:9px;line-height:1.1}
 #product-root .fabric-variants-host .fabric-variant-option small{font-size:8px;line-height:1.1}
 #product-root .fabric-picker-note{margin:0;padding:6px 8px;font-size:9px;line-height:1.25}
