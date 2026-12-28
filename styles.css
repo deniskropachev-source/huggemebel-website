@@ -4871,3 +4871,8 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
  html body #product-root .product-detail .product-info{display:flex!important;flex-direction:column!important;min-height:0!important}
  html body #product-root .product-detail .product-info .product-service-inline{margin-top:auto!important}
 }
+
+
+/* Larger price on model cards */
+#product-root .model-selection .model-card-price:not(.model-card-price-request){font-size:28px!important;line-height:1.15!important}
+@media(max-width:600px){#product-root .model-selection .model-card-price:not(.model-card-price-request){font-size:26px!important}}
