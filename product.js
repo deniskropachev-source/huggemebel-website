@@ -48,6 +48,15 @@ if(root&&base&&!validModel){
   const modelTitle=id==="sofa-straight"&&index===0?"Прямой диван Nord":String(base.title||"")+" "+String(name||"");
   const modelHref=routePath(id,index+1);
   const modelPrice=base.modelPrices?.[modelNumber];
+  const modelSku=String(base.sku||"")+"-"+modelNumber;
+  const modelSpec=window.HUGGE_MODEL_SPECS?.[modelSku]?.["Габариты (Ш × Г × В)"];
+  const dimensionNumbers=typeof modelSpec==="string"?(modelSpec.match(/\d+(?:[.,]\d+)?/g)||[]).slice(0,3).map(Number):[];
+  const cardDimensions=dimensionNumbers.length===3&&dimensionNumbers.every(Number.isFinite)?dimensionNumbers:null;
+  const dimensionLabel=cardDimensions?modelSpec:(typeof modelSpec==="string"&&modelSpec.trim()?modelSpec:"уточняются");
+  const constructorUrl=new URL("https://deniskropachev-source.github.io/soft-furniture-3d-configurator/");
+  const constructorParams={v:"101",step:"1",source:"huggemebel",category:id,model:modelNumber,sku:modelSku,configuration:"standard",currency:"RUB",quantity:"1"};
+  if(cardDimensions){constructorParams.widthMm=String(cardDimensions[0]);constructorParams.depthMm=String(cardDimensions[1]);constructorParams.heightMm=String(cardDimensions[2]);}
+  constructorUrl.search=new URLSearchParams(constructorParams).toString();
   const modelImage=id==="sofa-straight"&&index===0
    ?new URL("images/nord/nord-green-main.webp?v=nord-photo-gallery-20261228",documentsBase).href
    :(index===0?base.image:"");
@@ -59,10 +68,19 @@ if(root&&base&&!validModel){
    ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
    :'<p class="model-card-price model-card-price-request">Цена по запросу</p>';
   const homeLabel=index===2?'<span class="home-model-label">Для дома</span>':"";
+  const hoverMarkup='<div class="model-card-hover-panel">'+
+   '<p class="model-card-dimensions">Габариты <b>'+escapeModelCardText(dimensionLabel)+'</b></p>'+
+   '<div class="model-card-hover-actions">'+
+    '<button type="button" class="model-card-cart-button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" data-model-sku="'+escapeModelCardText(modelSku)+'" data-model-price="'+escapeModelCardText(modelPrice??base.price??10000)+'" data-model-width="'+(cardDimensions?cardDimensions[0]:"")+'" data-model-depth="'+(cardDimensions?cardDimensions[1]:"")+'" data-model-height="'+(cardDimensions?cardDimensions[2]:"")+'">В корзину</button>'+
+    '<a class="model-card-config-link" href="'+escapeModelCardText(constructorUrl.href)+'" target="_blank" rel="noopener">3D-конструктор ↗</a>'+
+   '</div>'+
+   '<span class="model-card-action-status" role="status" aria-live="polite"></span>'+
+  '</div>';
   return '<article class="model-card">'+
    '<div class="model-card-media">'+
     '<a class="model-card-image" href="'+escapeModelCardText(modelHref)+'" aria-label="Открыть '+escapeModelCardText(modelTitle)+'">'+imageMarkup+'</a>'+
     '<button class="model-card-favorite" type="button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" aria-label="Добавить «'+escapeModelCardText(modelTitle)+'» в избранное" aria-pressed="false">♡</button>'+
+    hoverMarkup+
     homeLabel+
    '</div>'+
    '<div class="model-card-body">'+
@@ -96,6 +114,30 @@ if(root&&base&&!validModel){
    if(!window.HMFavorites)return;
    window.HMFavorites.toggle(id,button.dataset.modelNumber);
    syncModelFavorite(button);
+  });
+ });
+ root.querySelectorAll(".model-card-cart-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const status=button.closest(".model-card-hover-panel")?.querySelector(".model-card-action-status");
+   if(!window.HMCart||typeof window.HMCart.add!=="function"){if(status)status.textContent="Корзина временно недоступна.";return;}
+   const card=button.closest(".model-card");
+   const image=card?.querySelector(".model-card-image img")?.src||base.image||"";
+   const amount=value=>{const parsed=Number(value);return Number.isFinite(parsed)&&parsed>0?parsed:null;};
+   try{
+    window.HMCart.add({
+     title:button.dataset.modelTitle||base.title,
+     sku:button.dataset.modelSku||String(base.sku||"")+"-"+String(button.dataset.modelNumber||""),
+     price:Number(button.dataset.modelPrice)||Number(base.price)||10000,
+     image,category:id,model:button.dataset.modelNumber||"",custom:false,quantity:1,
+     width:amount(button.dataset.modelWidth),depth:amount(button.dataset.modelDepth),height:amount(button.dataset.modelHeight),
+     purpose:"Для дома",fabric:null
+    });
+    button.disabled=true;
+    const label=button.textContent;
+    button.textContent="Добавлено ✓";
+    if(status)status.textContent="Товар добавлен в корзину.";
+    window.setTimeout(()=>{button.textContent=label;button.disabled=false;if(status)status.textContent="";},1400);
+   }catch(error){if(status)status.textContent="Не удалось добавить товар. Попробуйте ещё раз.";}
   });
  });
  const categoryUrl='https://deniskropachev-source.github.io/huggemebel-website/'+routePath(id,null);
