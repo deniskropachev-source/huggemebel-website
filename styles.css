@@ -3068,3 +3068,23 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
     min-height:320px!important;
   }
 }
+
+/* Nord gallery: prevent the top edge of thumbnails from being clipped. */
+@media(min-width:701px){
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs{
+  box-sizing:border-box!important;
+  padding:4px 2px 8px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  align-items:flex-start!important;
+ }
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs>.gallery-thumb{
+  box-sizing:border-box!important;
+  margin-top:1px!important;
+  box-shadow:inset 0 0 0 1px #d9dedb!important;
+ }
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs>.gallery-thumb.active,
+ #product-root .product-gallery:has(.gallery-thumb)>.gallery-thumbs>.gallery-thumb[aria-current="true"]{
+  box-shadow:inset 0 0 0 2px #78c7df!important;
+ }
+}
