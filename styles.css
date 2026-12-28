@@ -4737,49 +4737,6 @@ html body .related-products .related-card > .related-favorite{display:none!impor
  }
 }
 
-/* Reveal model dimensions and quick actions over the preview image. */
-.model-card-hover-panel{
- position:absolute;inset:auto 0 0;z-index:1;
- display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:9px;
- min-height:62%;padding:28px 16px 14px;
- color:#fff;background:linear-gradient(180deg,rgba(23,37,43,0),rgba(23,37,43,.9) 36%);
- opacity:0;visibility:hidden;transform:translateY(5px);
- transition:opacity .2s ease,visibility .2s ease,transform .2s ease;
- pointer-events:none
-}
-.model-card:hover .model-card-hover-panel,
-.model-card:focus-within .model-card-hover-panel{
- opacity:1;visibility:visible;transform:none;pointer-events:auto
-}
-.model-card-dimensions{
- display:grid;gap:3px;margin:0;
- color:#e4ecea;font-size:11px;line-height:1.25
-}
-.model-card-dimensions b{font-size:15px;line-height:1.2;color:#fff}
-.model-card-hover-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-.model-card-cart-button,.model-card-config-link{
- box-sizing:border-box;display:flex;align-items:center;justify-content:center;
- min-width:0;min-height:40px;padding:7px 8px;border:1px solid #fff;
- border-radius:4px;text-align:center;text-decoration:none;
- font:700 10px/1.2 var(--font-body);cursor:pointer
-}
-.model-card-cart-button{background:var(--blue);border-color:var(--blue);color:var(--ink)}
-.model-card-cart-button:hover{background:#a2e0f0;border-color:#a2e0f0}
-.model-card-cart-button:disabled{opacity:.72;cursor:wait}
-.model-card-config-link{background:rgba(23,37,43,.35);color:#fff}
-.model-card-config-link:hover{background:#fff;color:var(--ink)}
-.model-card-action-status{display:block;min-height:0;color:#e4ecea;font-size:9px;line-height:1.2}
-.model-card-action-status:empty{display:none}
-@media(hover:none){
- .model-card-hover-panel{
-  min-height:74%;padding:20px 10px 10px;
-  opacity:1;visibility:visible;transform:none;pointer-events:auto;
-  background:linear-gradient(180deg,rgba(23,37,43,0),rgba(23,37,43,.94) 27%)
- }
- .model-card-hover-actions{gap:6px}
- .model-card-cart-button,.model-card-config-link{min-height:38px;padding:6px}
-}
-
 /* Match the selected fabric preview card height to the 3D configurator button. */
 #product-root .compact-color-picker .product-color-row>.fabric-selected-swatch{
  height:52px!important;
@@ -4840,15 +4797,4 @@ html body .related-products .related-card > .related-favorite{display:none!impor
  #product-root .product-visual>.compact-color-picker{margin:auto 0 0!important}
  #product-root .product-info{display:flex;flex-direction:column;min-height:0}
  #product-root .product-info .product-service-inline{margin-top:auto!important}
-}
-
-/* Reveal quick actions over every model preview area. */
-.model-card-media:hover>.model-card-hover-panel,
-.model-card-media:focus-within>.model-card-hover-panel,
-.model-card:hover>.model-card-hover-panel,
-.model-card:focus-within>.model-card-hover-panel{
- opacity:1!important;
- visibility:visible!important;
- transform:none!important;
- pointer-events:auto!important;
 }
