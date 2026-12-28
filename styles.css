@@ -4482,3 +4482,14 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
 /* Bring the model category breadcrumb closer to the site header. */
 .model-category-hero{padding-top:32px}
 @media(max-width:600px){.model-category-hero{padding-top:20px}}
+
+
+/* Increase the four-level breadcrumb on product pages. */
+.product-compact-hero .product-breadcrumb{
+  font-size:14px;
+  line-height:1.5;
+  gap:10px
+}
+@media(max-width:700px){
+  .product-compact-hero .product-breadcrumb{font-size:13px;gap:8px}
+}
