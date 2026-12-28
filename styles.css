@@ -5224,3 +5224,5 @@ html body #product-root .product-detail .product-visual .product-gallery>.galler
 
 .account-content.buyer-single-page #panel-documents .document-entry[data-document-type="payment"],
 .account-content.buyer-single-page #panel-documents .document-entry[data-document-type="technical"]{display:none!important}
+
+.account-role-options-standalone{justify-content:flex-end;margin:0 0 22px}
