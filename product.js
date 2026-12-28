@@ -114,9 +114,23 @@ if(galleryOpen){
   lightboxThumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(i)));
   selectImage(0);return true;
  }
- function selectImage(index,open=false){
+ const imagePreloadCache=new Map();
+ function preloadGalleryImage(item){
+  if(!item?.src||imagePreloadCache.has(item.src))return imagePreloadCache.get(item?.src);
+  const image=new Image();image.decoding="async";image.fetchPriority="high";
+  const promise=new Promise(resolve=>{image.onload=()=>resolve(true);image.onerror=()=>resolve(false);});
+  image.src=item.src;imagePreloadCache.set(item.src,promise);return promise;
+ }
+ function preloadNearbyImages(index){[1,2].forEach(offset=>preloadGalleryImage(items[(index+offset)%items.length]));}
+ function selectImage(index,open=false,direction=0){
   activeIndex=Math.max(0,Math.min(index,items.length-1));const item=items[activeIndex];
-  mainImage.src=item.src;mainImage.alt=item.alt;dialogImage.src=item.src;dialogImage.alt=item.alt;
+  mainImage.src=item.src;mainImage.alt=item.alt;
+  dialogImage.loading="eager";dialogImage.decoding="async";dialogImage.fetchPriority="high";
+  dialogImage.src=item.src;dialogImage.alt=item.alt;
+  dialogImage.classList.remove("gallery-slide-next","gallery-slide-prev");
+  void dialogImage.offsetWidth;
+  if(direction)dialogImage.classList.add(direction>0?"gallery-slide-next":"gallery-slide-prev");
+  preloadNearbyImages(activeIndex);
   resetZoom();
   setPhotoBackdrop(galleryOpen,item.src);
   thumbs.forEach((button,i)=>{button.classList.toggle("active",i===activeIndex);button.setAttribute("aria-pressed",String(i===activeIndex));});
@@ -126,7 +140,7 @@ if(galleryOpen){
   dialog.querySelector(".gallery-next").disabled=items.length<2;
   if(open&&!dialog.open)dialog.showModal();
  }
- const moveGallery=step=>selectImage((activeIndex+step+items.length)%items.length);
+ const moveGallery=step=>selectImage((activeIndex+step+items.length)%items.length,false,step);
  dialog.querySelector(".gallery-prev").addEventListener("click",()=>moveGallery(-1));
  dialog.querySelector(".gallery-next").addEventListener("click",()=>moveGallery(1));
  dialog.addEventListener("keydown",event=>{
@@ -135,7 +149,7 @@ if(galleryOpen){
  });
  thumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(nordGallery?Number(button.dataset.galleryIndex):i)));
  lightboxThumbs.forEach((button,i)=>button.addEventListener("click",()=>selectImage(i)));
- galleryOpen.addEventListener("click",()=>selectImage(activeIndex,true));
+ galleryOpen.addEventListener("click",()=>{selectImage(activeIndex,true);preloadNearbyImages(activeIndex);});
  dialog.querySelector(".gallery-close").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
  lightboxStage.addEventListener("wheel",event=>{
