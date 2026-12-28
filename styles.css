@@ -3394,3 +3394,32 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  box-shadow:none!important;
  transform:translateX(-50%)!important;
 }
+
+/* Product favorite action: place the heart inside a subtle circular outline. */
+#product-root .product-info .product-purchase-row #favorite-model{
+ display:grid!important;
+ place-items:center!important;
+ box-sizing:border-box!important;
+ flex:0 0 44px!important;
+ width:44px!important;
+ min-width:44px!important;
+ height:44px!important;
+ min-height:44px!important;
+ padding:0!important;
+ border:1px solid #c9cfcc!important;
+ border-radius:50%!important;
+ background:transparent!important;
+ color:#17252b!important;
+ box-shadow:none!important;
+}
+#product-root .product-info .product-purchase-row #favorite-model svg{
+ width:22px!important;height:22px!important;
+}
+#product-root .product-info .product-purchase-row #favorite-model:hover{
+ border-color:#17252b!important;
+ background:#fff!important;
+}
+#product-root .product-info .product-purchase-row #favorite-model:focus-visible{
+ outline:2px solid #459bb4!important;
+ outline-offset:3px!important;
+}
