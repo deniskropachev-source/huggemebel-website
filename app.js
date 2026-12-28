@@ -37,7 +37,7 @@ const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteB
           '<a href="' + siteHref("pufy/") + '">Пуфы</a>' +
           '<a href="' + siteHref("banketki/") + '">Банкетки</a>' +
           '<a href="' + siteHref("mebel-dlya-doma/") + '">Для дома</a>' +
-          '<a href="' + siteHref("index.html#horeca") + '">HoReCa</a>' +
+          '<a href="' + siteHref("business-horeca.html") + '">HoReCa</a>' +
           '<a class="menu-custom-order-link" href="' + siteHref("custom-furniture.html") + '">Мебель на заказ</a>' +
           '<a class="menu-promo-link" href="' + siteHref("catalog.html") + '">Акции <span class="menu-promo-icon" aria-hidden="true">%</span></a>' +
           '<a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конструктор</a>' +
