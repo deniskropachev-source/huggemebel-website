@@ -167,6 +167,21 @@ function updateRequest(){syncConfiguratorLink();const drawing=root.querySelector
 swatches.forEach(btn=>btn.addEventListener('click',()=>{selected=fabricOptions.find(f=>f.id===btn.dataset.fabricId)||fabricOptions[0];swatches.forEach(b=>{const active=b.dataset.fabricId===selected.id;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});renderFabric();updateRequest();root.dispatchEvent(new Event('nord-fabric-change'));}));
 function renderFabric(){current.textContent='Выбран цвет: '+selected.tone;if(fabricOpen)fabricOpen.textContent='Выбрать цвет: '+selected.tone;const note=root.querySelector("#fabric-picker-note");if(note)note.textContent=selected.galleryStatus==="available"?"Фотографии Nord в изумрудной обивке доступны в галерее.":"Фотографии Nord в цвете «"+selected.tone+"» ещё не загружены. После добавления полного комплекта ракурсов галерея будет переключаться автоматически.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selected.galleryStatus==="available"?"Фотографии доступны":"Фотографии готовятся"; }
 renderFabric();
+window.addEventListener("message",event=>{
+ if(event.origin!=="https://deniskropachev-source.github.io"||event.data?.type!=="HUGGEMEBEL_NORD_CONFIG")return;
+ const config=event.data.payload;if(!config||config.product?.id!=="HM-NORD"||!config.dimensions||!config.upholstery)return;
+ const hex=String(config.upholstery.color||"");if(!/^#[0-9a-f]{6}$/i.test(hex))return;
+ selected={...selected,id:selected.id,tone:config.upholstery.name||selected.tone,hex};
+ current.textContent="Выбран цвет: "+selected.tone;
+ if(fabricOpen)fabricOpen.textContent="Выбрать цвет: "+selected.tone;
+ const w=root.querySelector("#custom-width"),d=root.querySelector("#custom-depth");
+ if(w&&Number(config.dimensions.width)>=1600&&Number(config.dimensions.width)<=2600&&Number(config.dimensions.width)%100===0)w.value=config.dimensions.width;
+ if(d&&Number(config.dimensions.depth)>=800&&Number(config.dimensions.depth)<=1100&&Number(config.dimensions.depth)%100===0)d.value=config.dimensions.depth;
+ const note=root.querySelector("#fabric-gallery-status");if(note)note.textContent="Конфигурация из 3D-конструктора получена. Цвет: "+selected.tone+"; модули: "+[config.modules?.back,config.modules?.arms,config.modules?.seat].filter(Boolean).join(", ");
+ updateRequest();
+ try{sessionStorage.setItem("nord-returned-configuration",JSON.stringify(config));}catch(_){}
+ root.dispatchEvent(new CustomEvent("nord-configuration-returned",{detail:config}));
+});
 function syncConfiguration(){const custom=isCustom();root.querySelector(".product-customizer").hidden=!custom;root.querySelector(".fabric-picker").hidden=false;updateRequest();}
 root.querySelectorAll("[name=configuration]").forEach(el=>el.addEventListener("change",syncConfiguration));
 root.querySelectorAll(".product-dimensions input").forEach(el=>el.addEventListener("input",updateRequest));
