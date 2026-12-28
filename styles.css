@@ -3531,3 +3531,44 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  object-fit:cover!important;object-position:center!important;
  border:0!important;border-radius:inherit!important;
 }
+
+/* Final Nord gallery thumbnail alignment: fill the preview area and keep the active blue frame fully inside the rail. */
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs{
+ box-sizing:border-box!important;
+ display:flex!important;
+ align-items:center!important;
+ height:96px!important;
+ min-height:96px!important;
+ max-height:96px!important;
+ padding:6px 7px 10px!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb,
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb{
+ box-sizing:border-box!important;
+ flex-shrink:0!important;
+ height:78px!important;
+ min-height:78px!important;
+ max-height:78px!important;
+ margin:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb.active{
+ box-sizing:border-box!important;
+ border:2px solid #78c7df!important;
+}
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .gallery-thumb > img,
+html body #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb > img{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:100%!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin:0!important;
+ padding:0!important;
+ object-fit:cover!important;
+ object-position:center!important;
+}
