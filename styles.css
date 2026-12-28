@@ -4876,3 +4876,35 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
 /* Larger price on model cards */
 #product-root .model-selection .model-card-price:not(.model-card-price-request){font-size:28px!important;line-height:1.15!important}
 @media(max-width:600px){#product-root .model-selection .model-card-price:not(.model-card-price-request){font-size:26px!important}}
+
+
+/* Align the product service block bottom with the 3D constructor button. */
+@media(min-width:851px){
+ html body #product-root .product-detail .product-info .product-service-inline{
+  box-sizing:border-box!important;
+  height:52px!important;
+  min-height:52px!important;
+  max-height:52px!important;
+  margin: auto 0 0!important;
+  padding:0!important;
+  overflow:hidden!important;
+ }
+ html body #product-root .product-detail .product-info .product-service-inline .product-service-grid{
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  align-content:stretch!important;
+  align-items:center!important;
+  height:100%!important;
+  gap:0 18px!important;
+ }
+ html body #product-root .product-detail .product-info .product-service-inline .product-service-item{
+  align-items:center!important;
+  gap:9px!important;
+ }
+ html body #product-root .product-detail .product-info .product-service-inline .product-service-item h3{
+  margin:0!important;
+  line-height:1.1!important;
+ }
+}
