@@ -285,3 +285,80 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  window.addEventListener('pageshow',render);
  render();
 })();
+
+/* Saved configurator projects and their generated documents, shared by this site's origin. */
+(() => {
+ const root=document.getElementById('saved-configurations');
+ if(!root)return;
+ const databaseName='huggemebel-cabinet-v1';
+ let objectUrls=[];
+ function openDatabase(){
+  return new Promise((resolve,reject)=>{
+   if(!window.indexedDB){reject(new Error('IndexedDB недоступен'));return;}
+   const request=indexedDB.open(databaseName,1);
+   request.onupgradeneeded=()=>{
+    const db=request.result;
+    if(!db.objectStoreNames.contains('configurations'))db.createObjectStore('configurations',{keyPath:'configurationId'});
+   };
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error||new Error('Не удалось открыть хранилище'));
+  });
+ }
+ async function loadConfigurations(){
+  const db=await openDatabase();
+  return new Promise((resolve,reject)=>{
+   const request=db.transaction('configurations','readonly').objectStore('configurations').getAll();
+   request.onsuccess=()=>{db.close();resolve(request.result||[]);};
+   request.onerror=()=>{const error=request.error||new Error('Не удалось прочитать конфигурации');db.close();reject(error);};
+  });
+ }
+ function el(tag,className,text){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!==undefined)node.textContent=text;
+  return node;
+ }
+ function formatDate(value){
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?'Дата не указана':date.toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'});
+ }
+ function addDocuments(card,record){
+  const docs=Array.isArray(record.documents)?record.documents:[];
+  card.append(el('h4','saved-configuration-docs-title','Файлы конфигурации'));
+  if(!docs.length){card.append(el('p','saved-configuration-no-docs','Для этой записи файлы не сохранены.'));return;}
+  const list=el('div','saved-configuration-docs');
+  docs.forEach(file=>{
+   if(!(file.blob instanceof Blob))return;
+   const url=URL.createObjectURL(file.blob);objectUrls.push(url);
+   const link=el('a','saved-configuration-file',file.name||'Скачать файл');
+   link.href=url;link.download=file.name||'configuration-file';link.setAttribute('role','button');
+   list.append(link);
+  });
+  if(!list.childElementCount)card.append(el('p','saved-configuration-no-docs','Файлы недоступны в текущем браузере.'));
+  else card.append(list);
+ }
+ function render(records){
+  objectUrls.forEach(url=>URL.revokeObjectURL(url));objectUrls=[];
+  root.replaceChildren();
+  if(!records.length){root.append(el('div','saved-configurations-empty','Пока нет сохранённых конфигураций. Откройте 3D-конфигуратор и нажмите «Сохранить конфигурацию».'));return;}
+  records.sort((a,b)=>new Date(b.savedAt||0)-new Date(a.savedAt||0));
+  records.forEach(record=>{
+   const config=record.config||record;
+   const card=el('article','saved-configuration-card');
+   const header=el('div','saved-configuration-header');
+   header.append(el('h3','',record.title||record.productName||config.product?.name||'Конфигурация мебели'),el('time','saved-configuration-date',formatDate(record.savedAt||config.savedAt)));
+   card.append(header,el('p','saved-configuration-product',(config.product?.name||record.productName||'Модель')+' · '+(config.product?.category||'')));
+   const dimensions=config.dimensions||{};
+   const grid=el('div','saved-configuration-details');
+   [['Габариты',(dimensions.width??'—')+' × '+(dimensions.depth??'—')+' × '+(dimensions.height??'—')+' мм'],['Обивка',[config.upholstery?.material,config.upholstery?.color,config.upholstery?.name].filter(Boolean).join(' · ')||'—'],['Спинка',config.modules?.back||'—'],['Боковины',config.modules?.arms||'—'],['Сиденье',config.modules?.seat||'—'],['Опоры',config.modules?.supports||'—']].forEach(([label,value])=>{const item=el('div','saved-configuration-detail');item.append(el('span','',label),el('b','',String(value)));grid.append(item);});
+   card.append(grid);addDocuments(card,record);root.append(card);
+  });
+ }
+ async function refresh(){
+  try{render(await loadConfigurations());}
+  catch(_){root.replaceChildren(el('div','saved-configurations-empty','Не удалось открыть сохранённые конфигурации. Они доступны в браузере, в котором нажали «Сохранить конфигурацию».'));}
+ }
+ document.querySelectorAll('.account-tab[data-tab="configurations"]').forEach(tab=>tab.addEventListener('click',refresh));
+ window.addEventListener('pageshow',refresh);
+ refresh();
+})();
