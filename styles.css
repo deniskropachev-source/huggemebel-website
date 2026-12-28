@@ -4106,6 +4106,28 @@ html body #product-root .product-detail .product-visual .product-gallery > .gall
  }
 }
 
+
+
+/* Final alignment: start the displayed main photo at the same top line as the left thumbnails. */
+.product-lightbox[open] .product-lightbox-stage{
+ display:grid!important;
+ align-content:start!important;
+ align-items:start!important;
+ justify-items:center!important;
+ padding-top:0!important;
+ margin-top:0!important;
+}
+.product-lightbox[open] .product-lightbox-stage img{
+ align-self:start!important;
+ margin-top:0!important;
+}
+@media(max-width:700px){
+ .product-lightbox[open] .product-lightbox-stage{
+  align-content:center!important;
+  align-items:center!important;
+ }
+}
+
 /* Keep the 3D label inside the gallery thumbnail, in its lower-left corner. */
 #product-root .product-detail .product-visual .product-gallery > .gallery-thumbs > .nord-3d-thumb > .nord-3d-badge{
   position:absolute!important;
