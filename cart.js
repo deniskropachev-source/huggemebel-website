@@ -18,6 +18,9 @@
       const d=configuration.dimensions||{},u=configuration.upholstery||{},m=configuration.modules||{};
       const validHex=typeof u.color==='string'&&/^#[0-9a-f]{6}$/i.test(u.color);
       item.configuration={product:{id:'HM-NORD',name:String(configuration.product.name||'Nord').slice(0,80)},dimensions:{width:Number.isFinite(d.width)?d.width:null,depth:Number.isFinite(d.depth)?d.depth:null,height:Number.isFinite(d.height)?d.height:null},upholstery:{name:String(u.name||'').slice(0,80),color:validHex?u.color:null},modules:{back:String(m.back||'').slice(0,100),arms:String(m.arms||'').slice(0,100),seat:String(m.seat||'').slice(0,100)}};
+      const preview=typeof value.previewImage==="string"&&value.previewImage.startsWith("data:image/jpeg;base64,")&&value.previewImage.length<2500000?value.previewImage:null;
+      item.previewImage=preview;
+      item.configuration.previewImage=preview;
       item.configurationKey=JSON.stringify(item.configuration);
     }else{item.configuration=null;item.configurationKey=null;}
     item.key = itemKey(item);
@@ -107,7 +110,7 @@
     items.forEach(x => {
       const row = document.createElement('article'); row.className='cart-item';
       const info = document.createElement('div'); info.className='cart-item-info';
-      const photo=document.createElement('div');photo.className='cart-item-photo';if(typeof x.image==='string'){try{const u=new URL(x.image,location.origin);if(u.origin===location.origin){const img=document.createElement('img');img.src=u.href;img.alt=x.title;photo.append(img);}}catch{}}if(!photo.childNodes.length)photo.textContent='Фото модели';
+      const photo=document.createElement('div');photo.className='cart-item-photo';if(typeof x.previewImage==='string'&&x.previewImage.startsWith('data:image/jpeg;base64,')&&x.previewImage.length<2500000){const img=document.createElement('img');img.src=x.previewImage;img.alt=x.title+' — предварительный просмотр 3D-конфигурации';photo.append(img);}else if(typeof x.image==='string'){try{const u=new URL(x.image,location.origin);if(u.origin===location.origin){const img=document.createElement('img');img.src=u.href;img.alt=x.title;photo.append(img);}}catch{}}if(!photo.childNodes.length)photo.textContent='Фото модели';
       const title = document.createElement('h2'); title.textContent=x.title; info.append(title);
       const detail = document.createElement('p'); detail.textContent=x.sku+' · '+(x.custom?'Индивидуальная комплектация':'Стандартная комплектация')+(x.fabric?' · '+x.fabric:''); info.append(detail);const dims=document.createElement('p');dims.textContent=[['Ширина',x.width],['Глубина',x.depth],['Высота',x.height]].map(([label,v])=>label+': '+(v?v+' мм':'уточняется')).join(' · ');info.append(dims);
       const price=document.createElement('p'); price.textContent='Цена: '+formatPrice(x.price)+' · Итого: '+formatPrice(x.price*x.quantity); info.append(price);
