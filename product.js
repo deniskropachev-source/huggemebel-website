@@ -140,7 +140,7 @@ if(root&&base&&!validModel){
  const getFilterValues=field=>{
   if(field.type==="price"){
    const bounds=[{min:0,max:25000,label:"до 25 000 ₽"},{min:25000,max:50000,label:"25 000–50 000 ₽"},{min:50000,max:100000,label:"50 000–100 000 ₽"},{min:100000,max:Infinity,label:"от 100 000 ₽"}];
-   return bounds.filter(bound=>categoryModelRecords.some(record=>{const price=Number(record.filterValues.price);return Number.isFinite(price)&&price>=bound.min&&price<bound.max;})).map(bound=>({value:bound.min+":"+bound.max,label:bound.label}));
+   return bounds.filter(bound=>categoryModelRecords.some(record=>{const rawPrice=record.filterValues.price;if(!rawPrice)return false;const price=Number(rawPrice);return Number.isFinite(price)&&price>=bound.min&&price<bound.max;})).map(bound=>({value:bound.min+":"+bound.max,label:bound.label}));
   }
   const values=[...new Set(categoryModelRecords.map(record=>cleanFilterValue(record.filterValues[field.key])).filter(Boolean))];
   values.sort((a,b)=>{const left=Number(a.replace(",",".")),right=Number(b.replace(",","."));return Number.isFinite(left)&&Number.isFinite(right)?left-right:a.localeCompare(b,"ru");});
@@ -188,6 +188,7 @@ const categoryHref=escapeModelCardText(new URL("index.html",documentsBase).href)
     const actual=card.getAttribute("data-model-filter-"+input.dataset.categoryFilter)||"";
     if(input.dataset.categoryFilter==="price"){
      const [minText,maxText]=value.split(":");
+     if(!actual)return false;
      const price=Number(actual),min=Number(minText),max=Number(maxText);
      return Number.isFinite(price)&&price>=min&&price<max;
     }
