@@ -4779,3 +4779,27 @@ html body .related-products .related-card > .related-favorite{display:none!impor
  .model-card-hover-actions{gap:6px}
  .model-card-cart-button,.model-card-config-link{min-height:38px;padding:6px}
 }
+
+/* Match the selected fabric preview card height to the 3D configurator button. */
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch{
+ height:52px!important;
+ min-height:52px!important;
+ max-height:52px!important;
+ padding:3px!important;
+ gap:2px!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch>i{
+ height:28px!important;
+ aspect-ratio:auto!important;
+}
+#product-root .compact-color-picker .product-color-row>.fabric-selected-swatch>span{
+ font-size:10px!important;
+ line-height:1!important;
+}
+@media(max-width:600px){
+ #product-root .compact-color-picker .product-color-row>.fabric-selected-swatch{
+  height:52px!important;
+  min-height:52px!important;
+  max-height:52px!important;
+ }
+}
