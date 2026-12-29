@@ -5403,3 +5403,5 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
  .model-card-body h2{font-size:23px}
  .model-card-dimensions{font-size:12px}
 }
+
+.model-card-title-prefix{font-size:.7em;font-weight:500;margin-right:.25em;}
