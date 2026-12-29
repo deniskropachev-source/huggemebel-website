@@ -5463,6 +5463,7 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
  font-size:.62em;
  font-weight:600;
 }
+.model-card-heading .model-card-title-main{display:inline;padding:0;border:0;color:inherit;font:inherit;}
 .model-card-heading .model-card-price{
  flex:none;
  margin:0;
