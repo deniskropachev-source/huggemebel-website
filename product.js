@@ -116,7 +116,11 @@ if(root&&base&&!validModel){
    ?'<img src="'+escapeModelCardText(modelImage)+'" alt="'+escapeModelCardText(modelTitle)+'" loading="lazy" decoding="async">'
    :'<div class="model-placeholder model-card-placeholder"><span class="model-placeholder-icon" aria-hidden="true">⌂</span><span>Фотография скоро появится</span></div>';
   const dimensionsMarkup=cardDimensions
-   ?'<p class="model-card-dimensions"><span>Ширина: '+cardDimensions[0]+' мм</span><span>Глубина: '+cardDimensions[1]+' мм</span><span>Высота: '+cardDimensions[2]+' мм</span></p>'
+   ?'<div class="model-card-dimensions" role="group" aria-label="Габариты дивана">'+
+    '<span class="model-card-dimension"><span class="model-card-dimension-icon" aria-hidden="true">↔</span><span class="model-card-dimension-label">Ширина</span><strong>'+cardDimensions[0]+' мм</strong></span>'+
+    '<span class="model-card-dimension"><span class="model-card-dimension-icon" aria-hidden="true">↗</span><span class="model-card-dimension-label">Глубина</span><strong>'+cardDimensions[1]+' мм</strong></span>'+
+    '<span class="model-card-dimension"><span class="model-card-dimension-icon" aria-hidden="true">↕</span><span class="model-card-dimension-label">Высота</span><strong>'+cardDimensions[2]+' мм</strong></span>'+
+    '</div>'
    :'<p class="model-card-dimensions model-card-dimensions-pending">Размеры уточняются</p>';
   const priceMarkup=modelPrice
    ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
@@ -130,11 +134,10 @@ if(root&&base&&!validModel){
     homeLabel+
    '</div>'+
    '<div class="model-card-body">'+
-    priceMarkup+
-    '<h2><a href="'+escapeModelCardText(modelHref)+'">'+cardTitleMarkup+'</a></h2>'+
+    '<div class="model-card-heading"><h2><a href="'+escapeModelCardText(modelHref)+'">'+cardTitleMarkup+'</a></h2>'+priceMarkup+'</div>'+
     dimensionsMarkup+
     '<div class="model-card-actions">'+
-     '<button type="button" class="model-card-cart-button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" data-model-sku="'+escapeModelCardText(modelSku)+'" data-model-price="'+escapeModelCardText(modelPrice??base.price??10000)+'" data-model-width="'+(cardDimensions?cardDimensions[0]:"")+'" data-model-depth="'+(cardDimensions?cardDimensions[1]:"")+'" data-model-height="'+(cardDimensions?cardDimensions[2]:"")+'">В корзину</button>'+
+     '<button type="button" class="model-card-cart-button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" data-model-sku="'+escapeModelCardText(modelSku)+'" data-model-price="'+escapeModelCardText(modelPrice??base.price??10000)+'" data-model-width="'+(cardDimensions?cardDimensions[0]:"")+'" data-model-depth="'+(cardDimensions?cardDimensions[1]:"")+'" data-model-height="'+(cardDimensions?cardDimensions[2]:"")+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.2l2.1 11.1a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6l1.5-7.2H5.4"></path><circle cx="9.5" cy="20" r="1.1"></circle><circle cx="17.5" cy="20" r="1.1"></circle></svg><span>В корзину</span></button>'+
     '</div>'+
    '</div>'+
   '</article>';
