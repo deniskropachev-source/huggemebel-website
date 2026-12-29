@@ -5800,29 +5800,3 @@ html body .model-card .model-card-media > .model-card-favorite[aria-pressed="tru
  font-size:21px!important;
  line-height:1!important;
 }
-
-
-/* Typography option 5: geometric sans headings with quiet serif accents. */
-:root{
-  --font-display:"Onest",Arial,sans-serif;
-  --hm-font-editorial:"Onest",Arial,sans-serif;
-}
-html body :is(h1,h2,h3,h4,.display){
-  font-family:"Onest",Arial,sans-serif!important;
-  font-weight:700!important;
-  letter-spacing:-.035em!important;
-}
-html body :is(h1,.display){letter-spacing:-.045em!important}
-html body :is(h1,h2,h3,h4,.display) em,
-html body .editorial-heading em,
-html body .product-title em{
-  font-family:"Literata",Georgia,serif!important;
-  font-weight:400!important;
-}
-html body #product-root .product-info>h1,
-html body .model-card-heading h2 .model-card-title-main,
-html body .home-slider-card h3 a,
-html body .related-card h3 a{
-  text-transform:uppercase!important;
-  letter-spacing:.015em!important;
-}
