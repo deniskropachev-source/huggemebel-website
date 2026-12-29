@@ -261,10 +261,76 @@ layout: null
   .account-content.buyer-single-page #panel-orders>.buyer-order-timeline{margin-top:16px}
 }
 </style>
+<style id="buyer-dashboard-reference">
+.account-page{padding:34px 0 70px;background:#faf8f6}
+.buyer-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 24px;padding:0 4px}
+.buyer-dashboard-heading h1{margin:0 0 4px;font:500 clamp(32px,3vw,42px)/1.15 var(--font-display);letter-spacing:-.04em;color:#171918}
+.buyer-dashboard-heading p{margin:0;font-size:17px;color:#444}
+.buyer-dashboard-heading>a{display:flex;align-items:center;gap:10px;color:#174b36;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.buyer-dashboard-heading>a span{font-size:23px}
+.account-layout.buyer-single-page{display:block!important}
+.account-layout.buyer-single-page .account-sidebar{display:none!important}
+.account-layout.buyer-single-page .account-content{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important;min-height:0!important;padding:0!important;border:0!important;background:transparent!important}
+.account-content.buyer-single-page .buyer-page-nav{display:none!important}
+.account-content.buyer-single-page .account-panel{display:block!important;grid-column:auto!important;grid-row:auto!important;min-width:0;min-height:325px;margin:0!important;padding:20px 22px!important;overflow:hidden;background:#fff!important;border:1px solid #d8d6d2!important;border-radius:12px;scroll-margin-top:100px}
+.account-content.buyer-single-page .account-panel[hidden],.account-content.buyer-single-page #panel-quotes,.account-content.buyer-single-page #panel-profile,.account-content.buyer-single-page #panel-messages{display:none!important}
+.account-content.buyer-single-page #panel-orders{display:block!important;grid-column:1!important;grid-row:1!important}
+.account-content.buyer-single-page #panel-documents{grid-column:2!important;grid-row:1!important}
+.account-content.buyer-single-page #panel-overview{grid-column:1!important;grid-row:2!important}
+.account-content.buyer-single-page #panel-configurations{grid-column:2!important;grid-row:2!important}
+.account-content.buyer-single-page #panel-orders>.panel-heading,.account-content.buyer-single-page #panel-overview>.panel-heading,.account-content.buyer-single-page #panel-overview>.account-section-title,.account-content.buyer-single-page #panel-overview>.order-row,.account-content.buyer-single-page #panel-overview>.quick-actions{display:none!important}
+.account-content.buyer-single-page .account-panel>.panel-heading{margin:0 0 13px;padding:0 0 12px;border-bottom:1px solid #e6e3df}
+.account-content.buyer-single-page .panel-heading h2,.account-content.buyer-single-page #account-favorites-title{display:flex;align-items:center;gap:12px;margin:0;font:500 24px/1.2 var(--font-display);letter-spacing:-.03em;color:#171918}
+.account-content.buyer-single-page .panel-heading h2:before,.account-content.buyer-single-page #account-favorites-title:before{content:"";display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#e8eee7;color:#164b36;font:600 22px/1 var(--font-body)}
+.account-content.buyer-single-page #panel-orders .panel-heading h2:before{content:"▣"}.account-content.buyer-single-page #panel-documents .panel-heading h2:before{content:"▤"}.account-content.buyer-single-page #panel-configurations .panel-heading h2:before{content:"◇"}
+.account-content.buyer-single-page #panel-overview>.account-favorites-widget{margin:0;padding:0;border:0;background:transparent}
+.account-content.buyer-single-page #account-favorites-title:before{content:"♡"}
+.account-content.buyer-single-page .account-favorites-widget .account-section-title{justify-content:flex-start;gap:12px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #e6e3df}
+.account-content.buyer-single-page .account-favorites-widget .account-section-title>a{margin-left:auto;font-size:11px}
+.account-content.buyer-single-page .account-favorites-summary{margin:0 0 10px;font-size:12px}
+.account-content.buyer-single-page .account-favorites-preview{grid-template-columns:1fr;gap:8px}
+.account-content.buyer-single-page .account-favorite-chip{min-height:175px;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:12px;background:#f8f7f3;border:0;border-radius:8px;font-size:16px}
+.account-content.buyer-single-page .account-favorite-chip img{width:100%;height:125px;object-fit:contain;flex:0 0 125px}
+.account-content.buyer-single-page .account-favorites-link{margin-top:10px;font-size:12px}
+.account-content.buyer-single-page .buyer-order-timeline{margin:0;padding:0;border:0;background:transparent}
+.account-content.buyer-single-page .buyer-order-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.account-content.buyer-single-page .buyer-order-summary h3{margin:0;font:500 18px/1.3 var(--font-body);color:#171918}
+.account-content.buyer-single-page .buyer-order-summary p{margin:12px 0 0;font-size:14px}
+.account-content.buyer-single-page .buyer-order-summary .status-pill{padding:7px 12px;border-radius:8px;background:#e3ecd5;color:#164b36;font-size:12px}
+.account-content.buyer-single-page .buyer-order-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 20px;padding:0;list-style:none}
+.account-content.buyer-single-page .buyer-order-steps:before{content:"";position:absolute;left:8%;right:8%;top:12px;height:2px;background:#d9dad6}
+.account-content.buyer-single-page .buyer-order-steps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.account-content.buyer-single-page .buyer-order-steps li>span{display:grid;place-items:center;width:25px;height:25px;border:2px solid #d4d4d0;border-radius:50%;background:#fff;color:#6b6d69;font-size:12px}
+.account-content.buyer-single-page .buyer-order-steps li.is-current>span{border-color:#17533c;background:#17533c;color:#fff}
+.account-content.buyer-single-page .buyer-order-steps li b{font-size:11px;line-height:1.35;font-weight:500}
+.account-content.buyer-single-page .buyer-next-button{min-height:44px;width:100%;justify-content:center;margin:0;border-radius:8px;background:#164b36;color:#fff;font-size:15px}
+.account-content.buyer-single-page #panel-documents .document-register{grid-template-columns:1fr!important;gap:0}
+.account-content.buyer-single-page #panel-documents .document-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px 4px;border:0;border-top:1px solid #e5e3df}
+.account-content.buyer-single-page #panel-documents .document-entry[data-document-type="quote"],.account-content.buyer-single-page #panel-documents .document-entry[data-document-type="payment"],.account-content.buyer-single-page #panel-documents .document-entry[data-document-type="technical"]{display:grid!important}
+.account-content.buyer-single-page #panel-documents .doc-entry-head{display:flex;align-items:center;gap:12px;min-width:0}
+.account-content.buyer-single-page #panel-documents .doc-symbol{display:grid;place-items:center;width:40px;height:42px;flex:none;border-radius:8px;background:#f4f3ef;font-size:17px}
+.account-content.buyer-single-page #panel-documents .doc-entry-head h3{margin:0;font:500 15px/1.35 var(--font-body)}
+.account-content.buyer-single-page #panel-documents .doc-entry-head small{font-size:11px}
+.account-content.buyer-single-page #panel-documents .doc-download{justify-self:end;padding:7px 10px;border-radius:7px;background:#e9eee7;color:#243b2c;font-size:11px}
+.account-content.buyer-single-page #panel-documents .document-preview,.account-content.buyer-single-page #panel-documents .doc-unavailable{display:none}
+.account-content.buyer-single-page #panel-configurations .panel-heading .button{display:none}
+.account-content.buyer-single-page .saved-configuration-list{max-height:225px;overflow:auto}
+.account-content.buyer-single-page .saved-configuration-card{padding:0;border:0;background:transparent}
+.account-content.buyer-single-page .saved-configuration-header{margin-bottom:8px}
+.account-content.buyer-single-page .saved-configuration-header h3{font:500 17px/1.35 var(--font-body)}
+.account-content.buyer-single-page .saved-configuration-product{display:none}
+.account-content.buyer-single-page .saved-configuration-preview{display:block;width:100%;height:130px;object-fit:contain;margin:0 0 7px;background:#f8f7f3;border-radius:8px}
+.account-content.buyer-single-page .saved-configuration-details{padding:0;background:transparent}
+.account-content.buyer-single-page .saved-configuration-detail{font-size:12px}
+.account-content.buyer-single-page #panel-orders .local-checkout{grid-column:1/-1;margin:0;padding:16px;border:1px solid #d8d6d2;border-radius:10px;background:#fff}
+@media(max-width:760px){.account-page{padding:24px 0 45px}.buyer-dashboard-heading{align-items:flex-start;flex-direction:column;gap:12px}.buyer-dashboard-heading h1{font-size:34px}.buyer-dashboard-heading p{font-size:15px}.account-layout.buyer-single-page .account-content{grid-template-columns:1fr!important;gap:12px!important}.account-content.buyer-single-page .account-panel{grid-column:1!important;grid-row:auto!important;min-height:0;padding:17px!important}.account-content.buyer-single-page .buyer-order-steps{gap:4px}.account-content.buyer-single-page .buyer-order-steps li b{font-size:10px}.account-content.buyer-single-page #panel-documents .document-entry{grid-template-columns:1fr auto}.account-content.buyer-single-page .account-panel>.panel-heading{margin-bottom:10px}}
+</style>
 </head>
 <body id="top"><div class="topline"><div class="container topline-inner"><span>HuggeMebel · пространство заказчика</span><a href="index.html#contacts">Связаться с менеджером ↗</a></div></div>
 <header class="header"><div class="container header-inner"><div class="header-top"><a class="brand" href="index.html" aria-label="HuggeMebel — главная"><span class="brand-mark">H</span><span>Hugge<span class="brand-light">Mebel</span></span></a><div class="nav-actions"><a class="nav-phone" href="tel:+79229446670"><span aria-hidden="true">☎ </span>8 922 944-66-70</a><a class="nav-account" href="designers-architects.html">Дизайнерам</a><a class="nav-account" href="catalog.html">Покупателям</a><a class="nav-account" href="account.html">Кабинет</a></div></div><div class="header-bottom"><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu">☰</button><nav class="menu" id="main-menu" aria-label="Основная навигация"><a href="catalog.html">Каталог</a><a href="catalog.html">Акции</a><a href="mebel-dlya-doma/">Для дома</a><a href="index.html#horeca">HoReCa</a><a class="menu-custom-order-link" href="custom-furniture.html">Мебель на заказ</a><a class="mobile-account-link" href="account.html">Кабинет</a><a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конфигуратор</a></nav></div></div></header>
 <main class="account-page"><div class="container">
+
+<div class="buyer-dashboard-heading"><div><h1>Личный кабинет</h1><p>Здравствуйте, Денис</p></div><a href="index.html#contacts"><span aria-hidden="true">☏</span> Сообщения менеджеру</a></div>
 
 <div class="account-layout"><aside class="account-sidebar"><div class="account-profile"><div class="profile-avatar">К</div><div><b>Кабинет заказчика</b><small>Демонстрационный профиль</small></div></div><nav class="account-tabs" aria-label="Разделы личного кабинета"><button class="account-tab active" data-tab="overview">Обзор <span>01</span></button><button class="account-tab" data-tab="orders">Мои заказы <span>02</span></button><button class="account-tab" data-tab="configurations">Сохранённые конфигурации <span>03</span></button><button class="account-tab" data-tab="quotes">Коммерческие предложения <span>04</span></button><button class="account-tab" data-tab="documents">Документы <span>05</span></button><button class="account-tab" data-tab="messages">Сообщения <span>06</span></button><button class="account-tab" data-tab="profile">Профиль и реквизиты <span>07</span></button></nav><a class="account-help" href="index.html#contacts">Нужна помощь менеджера? ↗</a></aside>
 <div class="account-content"><nav class="buyer-page-nav" aria-label="Быстрый переход по кабинету"><a href="#panel-overview">Обзор</a><a href="#panel-orders">Мои заказы</a><a href="#panel-configurations">Сохранённые конфигурации</a><a href="#panel-documents">Документы</a><a href="#panel-messages">Сообщения</a></nav>
@@ -277,17 +343,14 @@ layout: null
 <section class="account-panel" id="panel-configurations"><div class="panel-heading"><div><span class="panel-kicker">ЛИЧНЫЙ КАБИНЕТ</span><h2>Сохранённые конфигурации</h2><p>Параметры мебели и подготовленные файлы конфигурации, карточки заказа и 3D-модели.</p></div><a class="button button-primary" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/" target="_blank" rel="noopener">Открыть 3D-конфигуратор ↗</a></div><div class="saved-configuration-list" id="saved-configurations" aria-live="polite"><div class="saved-configurations-empty">Загружаем сохранённые конфигурации…</div></div></section>
 <section class="account-panel" id="panel-orders"><div class="panel-heading"><div><span class="panel-kicker">ПРОЕКТЫ И ЗАКАЗЫ</span><h2>Мои заказы</h2><p>Статусы, согласования и документы по каждому проекту в одном месте.</p></div></div>
 <section class="buyer-order-timeline" aria-labelledby="buyer-order-timeline-title">
- <div class="buyer-order-timeline-head"><div><span class="buyer-next-kicker">СЛЕДУЮЩИЙ ШАГ</span><h3 id="buyer-order-timeline-title">Что дальше?</h3></div><span class="status-pill">Черновик</span></div>
- <p class="buyer-next-copy">Проверьте состав заказа и выберите способ получения. Затем можно перейти к документам и оплате.</p>
- <a class="button button-primary buyer-next-button" href="#local-checkout">Перейти к черновику ↓</a>
+ <div class="buyer-order-summary"><div><h3 id="buyer-order-timeline-title">Nord · HM-SF-001-1</h3><p>Этапы оформления</p></div><span class="status-pill">Черновик</span></div>
  <ol class="buyer-order-steps">
-  <li class="is-current"><span>1</span><div><b>Черновик</b><small>Состав и способ получения</small></div></li>
-  <li><span>2</span><div><b>Договор и карточка заказа</b><small>Подготовка и согласование</small></div></li>
-  <li><span>3</span><div><b>Оплата</b><small>По условиям договора</small></div></li>
-  <li><span>4</span><div><b>Производство</b><small>После выполнения условий заказа</small></div></li>
+  <li class="is-current"><span>✓</span><div><b>Комплектация</b></div></li>
+  <li class="is-current"><span>2</span><div><b>Данные заказа</b></div></li>
+  <li><span>3</span><div><b>Согласование</b></div></li>
+  <li><span>4</span><div><b>Оплата</b></div></li>
  </ol>
- <p class="buyer-order-note">Заказ передаётся в производство после подписания договора, приложения карточки заказа и поступления предусмотренной договором оплаты.</p>
- <nav class="buyer-order-links" aria-label="Следующие разделы"><a href="#panel-documents">Документы ↗</a><a href="index.html#contacts">Связаться с менеджером ↗</a></nav>
+ <a class="button button-primary buyer-next-button" href="#local-checkout">Продолжить оформление <span aria-hidden="true">→</span></a>
 </section><section id="local-checkout" class="local-checkout"><h3>Черновик заказа из корзины</h3><p>Только тестовые данные. Черновик не отправляется менеджеру и не является договором.</p><div id="checkout-items"></div><form id="checkout-form" hidden><label>Способ получения<select id="checkout-delivery" required><option value="">Выберите способ</option><option>Самовывоз</option><option>Доставка — условия согласовываются</option></select></label><button class="button button-dark" type="submit">Сохранить черновик</button></form><p id="checkout-feedback" role="status"></p><div id="checkout-saved"></div><a href="cart.html">Вернуться в корзину</a></section><div class="account-demo-notice order-demo-notice"><b>Демонстрационные заказы.</b> Статусы и даты ниже приведены для показа интерфейса и не отражают реальные производственные данные.</div>
 <article class="order-detail-card"><div class="order-row"><div class="order-icon">HM</div><div class="order-main"><b>Оснащение ресторанной зоны</b><small>HM-DEMO-001 · 10 условных изделий · дата примера 12.12.2026</small></div><span class="status-pill status-blue">На согласовании</span><button class="order-detail-toggle" type="button" aria-expanded="false" aria-controls="order-detail-demo-1">Подробнее <span>＋</span></button></div>
 <div class="order-detail-content" id="order-detail-demo-1" hidden><div class="order-detail-summary"><div><span>Ответственный</span><b>Менеджер проекта</b></div><div><span>Текущий этап</span><b>Согласование комплектации</b></div><div><span>Следующее действие</span><b>Утвердить материалы и спецификацию</b></div></div>

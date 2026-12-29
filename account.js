@@ -419,6 +419,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    });
    header.append(el('h3','',title),actions);
    card.append(header,el('p','saved-configuration-product',(config.product?.name||record.productName||'Модель')+' · '+(config.product?.category||'')));
+   if(/nord/i.test(String(title)+' '+String(config.product?.name||record.productName||''))){const preview=el('img','saved-configuration-preview');preview.src='images/nord/nord-green-main.webp';preview.alt='Диван Nord в зелёной обивке';preview.loading='lazy';card.append(preview);}
    const dimensions=config.dimensions||{};
    const grid=el('div','saved-configuration-details');
    [['Габариты',(dimensions.width??'—')+' × '+(dimensions.depth??'—')+' × '+(dimensions.height??'—')+' мм'],['Обивка',[config.upholstery?.material,config.upholstery?.color,config.upholstery?.name].filter(Boolean).join(' · ')||'—'],['Спинка',config.modules?.back||'—'],['Боковины',config.modules?.arms||'—'],['Сиденье',config.modules?.seat||'—'],['Опоры',config.modules?.supports||'—'],['Высота опор',config.modules?.supportHeight??'—']].forEach(([label,value])=>{const item=el('div','saved-configuration-detail');item.append(el('span','',label),el('b','',String(value)));grid.append(item);});
