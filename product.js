@@ -122,6 +122,7 @@ if(root&&base&&!validModel){
    ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
    :'<p class="model-card-price model-card-price-request">Цена по запросу</p>';
   const homeLabel=index===2?'<span class="home-model-label">Для дома</span>':"";
+  const cardTitleMarkup=id==="sofa-straight"&&index===0?'<span class="model-card-title-prefix">Прямой диван</span><span class="model-card-title-main">Nord</span>':escapeModelCardText(modelTitle);
   return '<article class="model-card" data-model-number="'+modelNumber+'"'+filterDataAttrs+'>'+
    '<div class="model-card-media">'+
     '<a class="model-card-image" href="'+escapeModelCardText(modelHref)+'" aria-label="Открыть '+escapeModelCardText(modelTitle)+'">'+imageMarkup+'</a>'+
@@ -130,7 +131,7 @@ if(root&&base&&!validModel){
    '</div>'+
    '<div class="model-card-body">'+
     priceMarkup+
-    '<h2><a href="'+escapeModelCardText(modelHref)+'">'+escapeModelCardText(modelTitle)+'</a></h2>'+
+    '<h2><a href="'+escapeModelCardText(modelHref)+'">'+cardTitleMarkup+'</a></h2>'+
     dimensionsMarkup+
     '<div class="model-card-actions">'+
      '<button type="button" class="model-card-cart-button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" data-model-sku="'+escapeModelCardText(modelSku)+'" data-model-price="'+escapeModelCardText(modelPrice??base.price??10000)+'" data-model-width="'+(cardDimensions?cardDimensions[0]:"")+'" data-model-depth="'+(cardDimensions?cardDimensions[1]:"")+'" data-model-height="'+(cardDimensions?cardDimensions[2]:"")+'">В корзину</button>'+
