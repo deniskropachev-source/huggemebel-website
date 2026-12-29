@@ -399,6 +399,7 @@ if(validModel){
   }
  }
   productInfo?.querySelector(".product-service-inline")?.remove();
+  root.querySelector(".product-specs")?.remove();
 }
 const shareButton=root.querySelector(".product-share-icon");
 if(shareButton){
