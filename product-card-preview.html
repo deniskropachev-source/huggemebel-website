@@ -14,7 +14,7 @@ layout: null
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=nord-reference-layout-20261229-v17">
-  <link rel="stylesheet" href="product-card-preview.css?v=preview-20261229-15">
+  <link rel="stylesheet" href="product-card-preview.css?v=preview-20261229-16">
 </head>
 <body>
   <header class="header"><div class="container header-inner"><div class="header-top"><a class="brand" href="index.html" aria-label="HuggeMebel — главная"><span class="brand-mark">H</span><span>Hugge<span class="brand-light">Mebel</span></span></a><div class="nav-actions"><a class="nav-phone" href="tel:+79229446670"><span aria-hidden="true">☎ </span>8 922 944-66-70</a><a class="nav-account" href="designers-architects.html">Дизайнерам</a><a class="nav-account" href="catalog.html">Покупателям</a><a class="nav-account" href="account.html">Кабинет</a></div></div><div class="header-bottom"><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-menu">☰</button><nav class="menu" id="main-menu" aria-label="Основная навигация"><a href="catalog.html">Каталог</a><a href="catalog.html">Акции</a><a href="mebel-dlya-doma/">Для дома</a><a href="index.html#horeca">HoReCa</a><a class="menu-custom-order-link" href="custom-furniture.html">Мебель на заказ</a><a class="mobile-account-link" href="account.html">Кабинет</a><a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конфигуратор</a></nav></div></div></header>
@@ -27,11 +27,10 @@ layout: null
     <section class="pc-product" aria-labelledby="pc-product-title">
       <div class="pc-gallery">
         <div class="pc-main-photo"><div class="pc-gallery-track" id="pc-gallery-track" tabindex="0" role="region" aria-label="Фотографии дивана Nord"><figure class="pc-gallery-slide"><img id="pc-main-image" src="images/nord/nord-primary-living-v2.png" alt="Диван Nord в изумрудной обивке в светлом интерьере"></figure></div><button class="pc-gallery-arrow pc-gallery-prev" type="button" aria-label="Предыдущее фото">‹</button><button class="pc-gallery-arrow pc-gallery-next" type="button" aria-label="Следующее фото">›</button></div>
-        <div class="pc-thumbnails" aria-label="Фотографии дивана Nord">
+        <div class="pc-thumbnails" aria-label="Фотографии дивана Nord"><a class="pc-3d-link" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=101&amp;step=1&amp;source=huggemebel&amp;category=sofa-straight&amp;model=1" target="_blank" rel="noopener" aria-label="Открыть 3D-конструктор дивана Nord"><img src="images/nord/nord-green-main.webp" alt=""><span aria-hidden="true">3D</span></a>
           <button class="is-active" type="button" data-image="images/nord/nord-primary-living-v2.png" data-alt="Диван Nord в изумрудной обивке в светлом интерьере" aria-label="Главное фото в интерьере"><img src="images/nord/nord-primary-living-v2.png" alt=""></button>
           <button type="button" data-image="images/nord/nord-side-v2.png" data-alt="Диван Nord, вид сбоку" aria-label="Вид сбоку"><img src="images/nord/nord-side-v2.png" alt=""></button>
           <button type="button" data-image="images/nord/nord-rear-v2.png" data-alt="Диван Nord, вид сзади" aria-label="Вид сзади"><img src="images/nord/nord-rear-v2.png" alt=""></button>
-          <button type="button" data-image="images/nord/nord-side-angle.webp" data-alt="Диван Nord, боковой ракурс" aria-label="Боковой ракурс"><img src="images/nord/nord-side-angle.webp" alt=""></button>
           <button type="button" data-image="images/nord/nord-top.webp" data-alt="Диван Nord, вид сверху" aria-label="Вид сверху"><img src="images/nord/nord-top.webp" alt=""></button>
           <button type="button" data-image="images/nord/nord-green-main.webp" data-alt="Диван Nord в изумрудной обивке" aria-label="В студии"><img src="images/nord/nord-green-main.webp" alt=""></button>
           <button type="button" data-image="images/nord/nord-green-fabric.webp" data-alt="Фактура ткани дивана Nord" aria-label="Фактура ткани"><img src="images/nord/nord-green-fabric.webp" alt=""></button>
@@ -51,7 +50,7 @@ layout: null
           <div><span>↗</span><small>Глубина</small><b>800 мм</b></div>
           <div><span>↕</span><small>Высота</small><b>800 мм</b></div>
         </div>
-        <div class="pc-fabric"><b>Выберите обивку</b><button type="button"><span class="pc-swatch"></span>Велюр · Изумрудный <span class="pc-chevron">⌄</span></button></div>
+        <div class="pc-fabric"><b>Выберите обивку</b><button class="pc-fabric-toggle" type="button" aria-expanded="false" aria-controls="pc-fabric-options"><span class="pc-swatch" style="background:#0d654a"></span><span class="pc-fabric-current">Велюр · Изумрудный</span><span class="pc-chevron" aria-hidden="true">⌄</span></button><div class="pc-fabric-panel" id="pc-fabric-options" hidden><div class="pc-fabric-panel-title">Выберите материал и цвет</div><div class="pc-fabric-options" role="group" aria-label="Варианты обивки"><button class="pc-fabric-option" type="button" aria-pressed="true" data-label="Велюр · Изумрудный" data-color="#0d654a"><span class="pc-fabric-option-swatch" style="--fabric-color:#0d654a"></span><span class="pc-fabric-option-copy"><b>Велюр</b><small>Изумрудный</small></span></button><button class="pc-fabric-option" type="button" aria-pressed="false" data-label="Велюр · Тёмно-синий" data-color="#243d60"><span class="pc-fabric-option-swatch" style="--fabric-color:#243d60"></span><span class="pc-fabric-option-copy"><b>Велюр</b><small>Тёмно-синий</small></span></button><button class="pc-fabric-option" type="button" aria-pressed="false" data-label="Велюр · Светло-серый" data-color="#aeb3b1"><span class="pc-fabric-option-swatch" style="--fabric-color:#aeb3b1"></span><span class="pc-fabric-option-copy"><b>Велюр</b><small>Светло-серый</small></span></button><button class="pc-fabric-option" type="button" aria-pressed="false" data-label="Велюр · Песочный" data-color="#c0aa86"><span class="pc-fabric-option-swatch" style="--fabric-color:#c0aa86"></span><span class="pc-fabric-option-copy"><b>Велюр</b><small>Песочный</small></span></button><button class="pc-fabric-option" type="button" aria-pressed="false" data-label="Рогожка · Бежевый" data-color="#b9aa8d"><span class="pc-fabric-option-swatch" style="--fabric-color:#b9aa8d"></span><span class="pc-fabric-option-copy"><b>Рогожка</b><small>Бежевый</small></span></button><button class="pc-fabric-option" type="button" aria-pressed="false" data-label="Велюр · Графитовый" data-color="#4b5352"><span class="pc-fabric-option-swatch" style="--fabric-color:#4b5352"></span><span class="pc-fabric-option-copy"><b>Велюр</b><small>Графитовый</small></span></button></div></div></div>
         <div class="pc-cart-row"><button class="pc-add-cart" type="button"><svg class="pc-cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>В корзину</span></button><button class="pc-favorite" type="button" aria-label="В избранное"><svg class="pc-favorite-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg></button></div>
         <div class="pc-action-row"><a href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=101&amp;step=1&amp;source=huggemebel&amp;category=sofa-straight&amp;model=1" target="_blank" rel="noopener">⬡ &nbsp; 3D-конструктор</a><a href="project-request.html">Оформить заказ</a></div>
       </div>
@@ -243,6 +242,29 @@ layout: null
         scrollPreviewTo(previewActiveIndex + (event.key === 'ArrowRight' ? 1 : -1));
       }
     });
-  </script>
+    const fabricToggle = document.querySelector('.pc-fabric-toggle');
+    const fabricPanel = document.querySelector('#pc-fabric-options');
+    const fabricCurrent = document.querySelector('.pc-fabric-current');
+    const fabricSwatch = document.querySelector('.pc-fabric-toggle .pc-swatch');
+    const setFabricPanelOpen = open => {
+      fabricPanel.hidden = !open;
+      fabricToggle.setAttribute('aria-expanded', String(open));
+    };
+    fabricToggle.addEventListener('click', () => setFabricPanelOpen(fabricPanel.hidden));
+    fabricPanel.querySelectorAll('.pc-fabric-option').forEach(option => option.addEventListener('click', () => {
+      fabricCurrent.textContent = option.dataset.label;
+      fabricSwatch.style.backgroundColor = option.dataset.color;
+      fabricPanel.querySelectorAll('.pc-fabric-option').forEach(item => item.setAttribute('aria-pressed', String(item === option)));
+      setFabricPanelOpen(false);
+    }));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.pc-fabric')) setFabricPanelOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !fabricPanel.hidden) {
+        setFabricPanelOpen(false);
+        fabricToggle.focus();
+      }
+    });  </script>
 </body>
 </html>
