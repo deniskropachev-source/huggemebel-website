@@ -5785,12 +5785,17 @@ html body .model-card .model-card-media > .model-card-favorite[aria-pressed="tru
  color:#ffffff!important;
 }
 
-/* Show exactly one heart in the active state. */
+/* Keep the active heart optically centered inside its circle. */
 html body .model-card .model-card-media > .model-card-favorite[aria-pressed="true"]{
  font-size:0!important;
 }
 html body .model-card .model-card-media > .model-card-favorite[aria-pressed="true"]::before{
  content:"♥"!important;
+ position:absolute!important;
+ inset:0!important;
+ display:grid!important;
+ place-items:center!important;
+ font-family:Arial,sans-serif!important;
  font-size:21px!important;
  line-height:1!important;
 }
