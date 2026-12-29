@@ -86,14 +86,14 @@ function getFabricCollections(typeId,colorId){
 const getFabricSampleOptions=collection=>{
  const samples=Array.isArray(collection?.samples)?collection.samples:[];
  const fallbackSamples=Object.values(demoFabricCollectionsByType).flat().find(item=>item.name===collection?.name)?.samples||[];
- if(samples.length)return samples.map(sample=>{const match=fallbackSamples.find(item=>String(item.id)===String(sample.id)||item.name===sample.name||item.ru===sample.ru);return {...match,...sample,photo:sample.photo||match?.photo||(collection?.name==="Romantica"?romanticaSwatchSprite:""),position:sample.position||match?.position||""}});
+ if(samples.length)return samples.map(sample=>{const match=fallbackSamples.find(item=>String(item.id)===String(sample.id)||item.name===sample.name||item.ru===sample.ru);return {...match,...sample,photo:sample.photo||match?.photo||collection?.photo||(collection?.name==="Romantica"?romanticaSwatchSprite:""),position:sample.position||match?.position||""}});
  return collection?.photo?[{id:"collection-photo",name:collection.name,ru:"Фото ткани",hex:"#aab4bc",photo:collection.photo}]:[];
 };
 function fabricSampleImageMarkup(sample){
  if(!sample?.photo)return "";
  const photo=escapeHtml(sample.photo);
  const alt=escapeHtml(sample.ru||sample.name||"Образец ткани");
- if(sample.position){const coordinates=sample.position.split(/\\s+/).map(value=>Number.parseFloat(value)||0);return '<img class="fabric-variant-photo-image" src="'+photo+'" alt="'+alt+'" loading="lazy" decoding="async" style="position:absolute;width:400%;height:200%;max-width:none;left:'+(-coordinates[0]*3)+'%;top:'+(-coordinates[1])+'%">'}
+ if(sample.position){const coordinates=sample.position.split(/\s+/).map(value=>Number.parseFloat(value)||0);return '<img class="fabric-variant-photo-image" src="'+photo+'" alt="'+alt+'" loading="lazy" decoding="async" style="position:absolute;width:400%;height:200%;max-width:none;left:'+(-coordinates[0]*3)+'%;top:'+(-coordinates[1])+'%">'}
  return '<img class="fabric-variant-photo-image" src="'+photo+'" alt="'+alt+'" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
 }
 function makeFabricSelection(typeId,colorId,collectionId){
