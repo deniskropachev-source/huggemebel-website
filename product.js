@@ -335,7 +335,12 @@ const demoFabricCollections=demoFabricCollectionsByType.velour;
 const fabricLibrary=(()=>{try{const rows=JSON.parse(localStorage.getItem("hm-fabric-library-v1")||"[]");return Array.isArray(rows)?rows.filter(x=>x&&x.status==="active"):[]}catch(e){return []}})();
 const slug=s=>String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g,"-").replace(/^-|-$/g,"");
 const fabricTypes=[...new Map([...demoFabricTypes,...fabricLibrary.map(x=>({id:slug(x.type),name:x.type}))].map(x=>[x.id,x])).values()];
-const fabricColors=fabricLibrary.length?[...new Map(fabricLibrary.map(x=>[x.color,{id:"LIB-"+slug(x.color),name:x.color,tone:x.color,hex:/^#[0-9a-f]{6}$/i.test(x.hex||"")?x.hex:"#aab4bc",galleryStatus:x.photo?"available":"awaiting_photos"}])).values()]:demoFabricColors;
+const libraryFabricColors=[...new Map(fabricLibrary.map(x=>[x.color,{id:"LIB-"+slug(x.color),name:x.color,tone:x.color,hex:/^#[0-9a-f]{6}$/i.test(x.hex||"")?x.hex:"#aab4bc",galleryStatus:x.photo?"available":"awaiting_photos"}])).values()];
+const normalizeFabricTone=value=>String(value||"").trim().toLocaleLowerCase("ru");
+const fabricColors=fabricLibrary.length?[
+ ...demoFabricColors.map(color=>libraryFabricColors.find(item=>normalizeFabricTone(item.tone)===normalizeFabricTone(color.tone))||color),
+ ...libraryFabricColors.filter(item=>!demoFabricColors.some(color=>normalizeFabricTone(color.tone)===normalizeFabricTone(item.tone)))
+]:demoFabricColors;
 let fabricCollections=demoFabricCollections;
 function getFabricCollections(typeId,colorId){
  const type=fabricTypes.find(x=>x.id===typeId),color=fabricColors.find(x=>x.id===colorId);
