@@ -75,7 +75,7 @@ if(root&&base&&!validModel){
   const specs=window.HUGGE_MODEL_SPECS?.[modelSku]||{};
   const modelSpec=specs["Габариты (Ш × Г × В)"];
   const dimensionNumbers=typeof modelSpec==="string"?(modelSpec.match(/\d+(?:[.,]\d+)?/g)||[]).slice(0,3).map(Number):[];
-  const cardDimensions=dimensionNumbers.length===3&&dimensionNumbers.every(Number.isFinite)?dimensionNumbers:null;
+  const cardDimensions=dimensionNumbers.length===3&&dimensionNumbers.every(Number.isFinite)?dimensionNumbers:(id==="sofa-straight"&&index===0?[2000,800,800]:null);
   const sleepingSpec=getSpecValue(specs,"Спальное место","Габариты спального места");
   const sleepingNumbers=sleepingSpec?(sleepingSpec.match(/\d+(?:[.,]\d+)?/g)||[]).map(Number):[];
   const booleanValue=(...keys)=>{for(const key of keys){const parsed=parseFilterFlag(specs[key]);if(parsed)return parsed;}return "";};
@@ -114,7 +114,11 @@ if(root&&base&&!validModel){
    :(index===0?base.image:"");
   const imageMarkup=modelImage
    ?'<img src="'+escapeModelCardText(modelImage)+'" alt="'+escapeModelCardText(modelTitle)+'" loading="lazy" decoding="async">'
-   :'<div class="model-placeholder"><span>Фото модели готовится</span></div>';
+   :'<div class="model-placeholder model-card-placeholder"><span class="model-placeholder-icon" aria-hidden="true">⌂</span><span>Фотография скоро появится</span></div>';
+  const categoryLabels={"sofa-straight":"Прямой диван","sofa-corner":"Угловой диван",modular:"Модульный диван",armchair:"Кресло",pouf:"Пуф",banquette:"Банкетка"};
+  const dimensionsMarkup=cardDimensions
+   ?'<p class="model-card-dimensions"><span>Ширина: '+cardDimensions[0]+' мм</span><span>Глубина: '+cardDimensions[1]+' мм</span><span>Высота: '+cardDimensions[2]+' мм</span></p>'
+   :'<p class="model-card-dimensions model-card-dimensions-pending">Размеры уточняются</p>';
   const priceMarkup=modelPrice
    ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
    :'<p class="model-card-price model-card-price-request">Цена по запросу</p>';
@@ -128,9 +132,10 @@ if(root&&base&&!validModel){
    '<div class="model-card-body">'+
     priceMarkup+
     '<h2><a href="'+escapeModelCardText(modelHref)+'">'+escapeModelCardText(modelTitle)+'</a></h2>'+
+    '<p class="model-card-category">'+escapeModelCardText(categoryLabels[id]||"Мягкая мебель")+'</p>'+
+    dimensionsMarkup+
     '<div class="model-card-actions">'+
      '<button type="button" class="model-card-cart-button" data-model-number="'+modelNumber+'" data-model-title="'+escapeModelCardText(modelTitle)+'" data-model-sku="'+escapeModelCardText(modelSku)+'" data-model-price="'+escapeModelCardText(modelPrice??base.price??10000)+'" data-model-width="'+(cardDimensions?cardDimensions[0]:"")+'" data-model-depth="'+(cardDimensions?cardDimensions[1]:"")+'" data-model-height="'+(cardDimensions?cardDimensions[2]:"")+'">В корзину</button>'+
-     '<a class="model-card-config-link" href="'+escapeModelCardText(constructorUrl.href)+'" target="_blank" rel="noopener">3D-конструктор ↗</a>'+
     '</div>'+
    '</div>'+
   '</article>';
