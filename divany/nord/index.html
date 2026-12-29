@@ -100,6 +100,17 @@ html body.nord-product-page #product-root .product-detail .product-info>.nord-co
 html body.nord-product-page #product-root .product-detail .product-info>.nord-constructor-action>.product-view-3d:hover{background:#263a42!important}
 html body.nord-product-page #product-root .product-detail .product-info>.product-service-inline{margin:0!important}
 
+
+/* Show the ten fabric choices in two rows of five. */
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatches{display:grid!important;grid-template-columns:repeat(5,42px)!important;align-items:center!important;justify-content:end!important;gap:5px!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch{box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:none!important;width:42px!important;min-width:42px!important;height:42px!important;padding:2px!important}
+@media(max-width:600px){
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch{width:100%!important;min-width:0!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatches{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important;gap:5px!important;width:100%!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch{width:100%!important;min-width:0!important;height:40px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch>i{width:32px!important;height:32px!important}
+}
 </style>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=hm-1">
 <meta property="og:type" content="website">
@@ -183,7 +194,7 @@ html body.nord-product-page #product-root .product-detail .product-info>.product
     <a class="footer-to-top" href="divany/nord/#top" aria-label="Наверх">↑</a>
   </div>
 </footer>
-<script src="app.js?v={{ site.github.build_revision }}"></script><script src="product-data.js?v={{ site.github.build_revision }}"></script><script src="cart.js?v={{ site.github.build_revision }}"></script><script src="product.js?v=nord-product-layout-20261229-v14"></script>
+<script src="app.js?v={{ site.github.build_revision }}"></script><script src="product-data.js?v={{ site.github.build_revision }}"></script><script src="cart.js?v={{ site.github.build_revision }}"></script><script src="product.js?v=nord-product-layout-20261229-v15"></script>
 <script>
 (function(){
  const root=document.getElementById('product-root');
