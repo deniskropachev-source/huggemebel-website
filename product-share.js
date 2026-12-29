@@ -11,7 +11,6 @@
   const shareUrls = {
     vk: `https://vk.com/share.php?url=${encodeURIComponent(pageUrl)}&title=${encodeURIComponent(title)}`,
     telegram: `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(title)}`,
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${title}\n${pageUrl}`)}`,
     max: `https://max.ru/:share?text=${encodeURIComponent(`${title}\n${pageUrl}`)}`
   };
 
