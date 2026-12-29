@@ -85,9 +85,17 @@ function getFabricCollections(typeId,colorId){
 }
 const getFabricSampleOptions=collection=>{
  const samples=Array.isArray(collection?.samples)?collection.samples:[];
- if(samples.length)return samples.map(sample=>sample.photo?sample:(collection?.name==="Romantica"?{...sample,photo:romanticaSwatchSprite}:sample));
+ const fallbackSamples=Object.values(demoFabricCollectionsByType).flat().find(item=>item.name===collection?.name)?.samples||[];
+ if(samples.length)return samples.map(sample=>{const match=fallbackSamples.find(item=>String(item.id)===String(sample.id)||item.name===sample.name||item.ru===sample.ru);return {...match,...sample,photo:sample.photo||match?.photo||(collection?.name==="Romantica"?romanticaSwatchSprite:""),position:sample.position||match?.position||""}});
  return collection?.photo?[{id:"collection-photo",name:collection.name,ru:"Фото ткани",hex:"#aab4bc",photo:collection.photo}]:[];
 };
+function fabricSampleImageMarkup(sample){
+ if(!sample?.photo)return "";
+ const photo=escapeHtml(sample.photo);
+ const alt=escapeHtml(sample.ru||sample.name||"Образец ткани");
+ if(sample.position){const coordinates=sample.position.split(/\\s+/).map(value=>Number.parseFloat(value)||0);return '<img class="fabric-variant-photo-image" src="'+photo+'" alt="'+alt+'" loading="lazy" decoding="async" style="position:absolute;width:400%;height:200%;max-width:none;left:'+(-coordinates[0]*3)+'%;top:'+(-coordinates[1])+'%">'}
+ return '<img class="fabric-variant-photo-image" src="'+photo+'" alt="'+alt+'" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">';
+}
 function makeFabricSelection(typeId,colorId,collectionId){
  const type=fabricTypes.find(x=>x.id===typeId)||fabricTypes[0],color=fabricColors.find(x=>x.id===colorId)||fabricColors[0];
  fabricCollections=getFabricCollections(type?.id,color?.id);
@@ -190,8 +198,8 @@ function renderFabricChoices() {
   collectionOptions.innerHTML = fabricCollections.map(item => '<button type="button" class="fabric-collection-option' + (item.id === collection.id ? ' selected' : '') + '" data-fabric-collection="' + escapeHtml(item.id) + '" aria-pressed="' + (item.id === collection.id) + '"><span class="fabric-collection-texture texture-' + escapeHtml(item.id) + '" style="--fabric-color:' + escapeHtml(selected.hex) + '">' + (item.photo ? '<img src="' + escapeHtml(item.photo) + '" alt="' + escapeHtml(item.name) + ' — образец ткани" loading="lazy" decoding="async">' : '') + '</span><strong>' + escapeHtml(item.name) + '</strong><small>' + escapeHtml(selected.type + ' · ' + selected.tone + ' · ' + (item.shades || 'палитра уточняется')) + '</small></button>').join('');
   collectionOptions.querySelectorAll('.fabric-collection-texture img').forEach(image => image.addEventListener('error', () => image.remove(), {once:true}));
   variantsHost.innerHTML = samples.length ? '<section class="fabric-variants"><h3>4. Выберите ткань</h3><p class="fabric-variants-help">Фотографии и оттенки образцов выбранной коллекции.</p><div class="fabric-variant-grid">' + samples.map(sample => {
-    const style = 'background-color:' + (sample.hex || selected.hex || '#aab4bc') + ';' + samplePhotoStyle(sample);
-    return '<button type="button" class="fabric-variant-option' + (sample.id === selectedFabricSampleId ? ' selected' : '') + '" data-fabric-sample="' + escapeHtml(sample.id) + '" aria-pressed="' + (sample.id === selectedFabricSampleId) + '"><span class="fabric-variant-photo" style="' + style + '"></span><strong>' + escapeHtml(sample.name || sample.ru || 'Образец') + '</strong><small>' + escapeHtml(sample.ru || sample.name || '') + '</small></button>';
+    const style = 'background-color:' + (sample.hex || selected.hex || '#aab4bc') + ';position:relative;overflow:hidden;';
+    return '<button type="button" class="fabric-variant-option' + (sample.id === selectedFabricSampleId ? ' selected' : '') + '" data-fabric-sample="' + escapeHtml(sample.id) + '" aria-pressed="' + (sample.id === selectedFabricSampleId) + '"><span class="fabric-variant-photo" style="' + style + '">' + fabricSampleImageMarkup(sample) + '</span><strong>' + escapeHtml(sample.name || sample.ru || 'Образец') + '</strong><small>' + escapeHtml(sample.ru || sample.name || '') + '</small></button>';
   }).join('') + '</div></section>' : '';
   updateCurrent();
 }
