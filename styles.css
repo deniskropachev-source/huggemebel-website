@@ -5696,6 +5696,7 @@ main,.section,.catalog-hero,.model-selection,.product-detail,.account-page,.cart
 .header .header-top .nav-config-cta{
  background:#5d8f73!important;
  border-color:#5d8f73!important;
+ border-radius:8px!important;
  color:#ffffff!important;
 }
 .header .header-top .nav-config-cta:hover{background:#4f8066!important;border-color:#4f8066!important}
