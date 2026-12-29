@@ -5757,3 +5757,30 @@ h3{
   font-weight:600;
   letter-spacing:.01em;
 }
+
+/* Show the favorite control on compact catalogue product previews. */
+.model-card .model-card-media>.model-card-favorite{
+ display:grid!important;
+ place-items:center!important;
+ position:absolute!important;
+ z-index:4!important;
+ top:10px!important;
+ right:10px!important;
+ width:36px!important;
+ height:36px!important;
+ padding:0!important;
+ border:1px solid rgba(43,51,54,.14)!important;
+ border-radius:50%!important;
+ background:rgba(255,255,255,.94)!important;
+ color:#2b3336!important;
+ font:400 23px/1 var(--font-body)!important;
+ opacity:1!important;
+ visibility:visible!important;
+ cursor:pointer;
+}
+.model-card .model-card-media>.model-card-favorite:hover,
+.model-card .model-card-media>.model-card-favorite[aria-pressed="true"]{
+ border-color:#5d8f73!important;
+ background:#5d8f73!important;
+ color:#ffffff!important;
+}
