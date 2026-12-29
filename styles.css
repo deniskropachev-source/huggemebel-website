@@ -5810,3 +5810,17 @@ html body #product-root .product-detail .product-info .product-service-inline .p
 html body #product-root .product-detail .product-info .product-service-inline .product-service-grid>.product-service-item p{margin:0!important;font-size:12px!important;line-height:1.25!important;font-weight:400!important;color:#536168!important}
 @media(max-width:600px){html body #product-root .product-detail .product-info .product-service-inline .product-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:360px){html body #product-root .product-detail .product-info .product-service-inline .product-service-grid>.product-service-item{min-height:100px!important;padding:10px 6px!important}.product-service-inline .product-service-grid>.product-service-item h3{font-size:14px!important}.product-service-inline .product-service-grid>.product-service-item p{font-size:11px!important}}
+
+/* Homepage category gallery */
+.catalog-gallery .catalog-grid{grid-template-columns:1.28fr 1fr 1fr;grid-template-rows:310px 310px;gap:16px}
+.catalog-gallery .product-card{border-radius:13px;box-shadow:0 6px 18px rgba(32,39,35,.12)}
+.catalog-gallery .product-card img{display:block;object-position:center;filter:brightness(1.09)}
+.catalog-gallery .product-card:after{inset:50% 0 0;background:linear-gradient(0deg,rgba(18,23,21,.78),rgba(18,23,21,0))}
+.catalog-gallery .card-large{grid-row:span 2;grid-column:auto}
+.catalog-gallery .card-caption{left:25px;right:20px;bottom:22px;gap:6px}
+.catalog-gallery .card-caption b{font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.catalog-gallery .card-caption small{font-size:12px;line-height:1.4;color:#fff}
+.catalog-gallery .card-large .card-caption b{font-size:clamp(28px,3vw,38px)}
+.catalog-gallery .product-card:focus-visible{outline:3px solid #6f9e82;outline-offset:3px}
+@media(max-width:800px){.catalog-gallery .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:280px 220px 220px;gap:12px}.catalog-gallery .card-large{grid-column:span 2;grid-row:auto}}
+@media(max-width:520px){.catalog-gallery .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:250px 190px 190px;gap:10px}.catalog-gallery .card-large{grid-column:span 2}.catalog-gallery .product-card:nth-child(4){grid-column:span 2}.catalog-gallery .card-caption{left:15px;right:12px;bottom:14px}.catalog-gallery .card-caption b{font-size:19px}.catalog-gallery .card-caption small{font-size:10px}.catalog-gallery .card-large .card-caption b{font-size:27px}}
