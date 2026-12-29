@@ -5784,3 +5784,13 @@ html body .model-card .model-card-media > .model-card-favorite[aria-pressed="tru
  background:#5d8f73!important;
  color:#ffffff!important;
 }
+
+/* Show exactly one heart in the active state. */
+html body .model-card .model-card-media > .model-card-favorite[aria-pressed="true"]{
+ font-size:0!important;
+}
+html body .model-card .model-card-media > .model-card-favorite[aria-pressed="true"]::before{
+ content:"♥"!important;
+ font-size:21px!important;
+ line-height:1!important;
+}
