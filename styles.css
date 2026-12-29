@@ -5707,3 +5707,53 @@ main,.section,.catalog-hero,.model-selection,.product-detail,.account-page,.cart
 .model-card-actions .model-card-config-link:hover{background:#edf3ef!important;border-color:#6f9e82!important}
 .config-visual{color:#2b3336!important}
 .config-visual .config-visual-label,.config-visual .config-visual-caption{color:#667175!important}
+
+
+/* HuggeMebel typography system: editorial headings, clear interface text. */
+:root{
+  --hm-font-sans:"Onest",Arial,sans-serif;
+  --hm-font-editorial:"Literata",Georgia,serif;
+  --hm-type-display:clamp(40px,5.2vw,68px);
+  --hm-type-section:clamp(29px,3.5vw,44px);
+  --hm-type-card:clamp(19px,2vw,25px);
+  --hm-type-body:15px;
+}
+body{
+  font-family:var(--hm-font-sans);
+  font-size:var(--hm-type-body);
+  line-height:1.6;
+}
+button,input,textarea,select{
+  font-family:var(--hm-font-sans);
+}
+h1,h2,h3,h4,.display,.serif{
+  font-family:var(--hm-font-editorial);
+  font-weight:500;
+}
+h1{
+  font-size:var(--hm-type-display);
+  line-height:1.08;
+  letter-spacing:-.045em;
+}
+h2{
+  font-size:var(--hm-type-section);
+  line-height:1.14;
+  letter-spacing:-.035em;
+}
+h3{
+  font-size:var(--hm-type-card);
+  line-height:1.22;
+  letter-spacing:-.025em;
+}
+.eyebrow{
+  font-family:var(--hm-font-sans);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+}
+.button{
+  font-family:var(--hm-font-sans);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
