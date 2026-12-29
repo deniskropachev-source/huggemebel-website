@@ -5759,7 +5759,7 @@ h3{
 }
 
 /* Show the favorite control on compact catalogue product previews. */
-.model-card .model-card-media>.model-card-favorite{
+html body .model-card .model-card-media > .model-card-favorite{
  display:grid!important;
  place-items:center!important;
  position:absolute!important;
@@ -5778,8 +5778,8 @@ h3{
  visibility:visible!important;
  cursor:pointer;
 }
-.model-card .model-card-media>.model-card-favorite:hover,
-.model-card .model-card-media>.model-card-favorite[aria-pressed="true"]{
+html body .model-card .model-card-media > .model-card-favorite:hover,
+html body .model-card .model-card-media > .model-card-favorite[aria-pressed="true"]{
  border-color:#5d8f73!important;
  background:#5d8f73!important;
  color:#ffffff!important;
