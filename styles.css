@@ -5829,3 +5829,26 @@ html body #product-root .product-detail .product-info .product-service-inline .p
 
 #product-root .fabric-variant-photo{position:relative;overflow:hidden}
 #product-root .fabric-variant-photo-image{display:block}
+
+/* Match the home header constructor CTA to the product card button. */
+.home-page .header .header-top .nav-config-cta,
+.home-page .header .header-bottom .nav-config-mobile{
+  gap:8px!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:#5d8f73!important;
+  color:#fff!important;
+  font-weight:800!important;
+}
+.home-page .header .header-top .nav-config-cta .product-constructor-icon,
+.home-page .header .header-bottom .nav-config-mobile .product-constructor-icon{
+  display:block!important;
+  width:15px!important;
+  height:15px!important;
+  flex:0 0 15px!important;
+}
+.home-page .header .header-top .nav-config-cta:hover,
+.home-page .header .header-bottom .nav-config-mobile:hover{
+  background:#4f8066!important;
+  border-color:#4f8066!important;
+}
