@@ -5834,3 +5834,47 @@ html body #product-root .product-detail .product-info .product-service-inline .p
 .hero-stat div span{color:#626b6b;font-size:11px;line-height:1.55}
 @media(max-width:1100px){.hero{height:auto;min-height:0;padding-bottom:54px}.hero-stats{position:relative;top:auto;right:auto;transform:none;width:calc(100% - 64px);max-width:1200px;margin:34px auto 0}.hero-index{bottom:20px}}
 @media(max-width:520px){.hero-stats{width:calc(100% - 40px);padding:19px 18px 15px;margin-top:27px}.hero-stat{grid-template-columns:56px 1fr;gap:9px;padding:12px 0}.hero-stat>strong{font-size:32px}.hero-stat b{font-size:13px}.hero-stat div span{font-size:10px}}
+
+/* Published product page layout: gallery, purchase panel, full-width description. */
+#product-root .product-detail{padding:22px 0 0!important}
+#product-root .product-layout{grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr)!important;gap:42px!important;align-items:start!important}
+#product-root .product-visual{min-width:0!important;display:block!important}
+#product-root .product-info{min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;padding:0!important}
+#product-root .product-info>.product-meta-row{margin:0 0 10px!important}
+#product-root .product-info>h1{margin:8px 0!important}
+#product-root .product-info>.product-price-note{margin:12px 0 15px!important;padding:0!important;background:transparent!important}
+#product-root .product-info>.product-price-note .standard-model-price{font-size:27px!important}
+#product-root .product-info>.product-size-summary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin:0 0 16px!important;padding:2px 0!important}
+#product-root .product-info>.product-size-summary>div{display:flex!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:0 8px!important;border:0!important;border-right:1px solid #d9dedb!important}
+#product-root .product-info>.product-size-summary>div:last-child{border-right:0!important}
+#product-root .product-info>.product-size-summary span{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;color:#657179!important;font-size:14px!important;line-height:1.25!important}
+#product-root .product-info>.product-size-summary span:before{display:block!important;color:#6f9e82!important;font-size:17px!important;line-height:1!important}
+#product-root .product-info>.product-size-summary>div:nth-child(1) span:before{content:"↔"}
+#product-root .product-info>.product-size-summary>div:nth-child(2) span:before{content:"↗"}
+#product-root .product-info>.product-size-summary>div:nth-child(3) span:before{content:"↕"}
+#product-root .product-info>.product-size-summary span:after{display:none!important;content:none!important}
+#product-root .product-info>.product-size-summary b{font-size:16px!important;font-weight:700!important;color:#202522!important}
+#product-root .product-info>.compact-color-picker{display:block!important;width:100%!important;margin:0 0 16px!important;padding:0!important;border:0!important;background:transparent!important}
+#product-root .product-info>.compact-color-picker .product-color-row{display:block!important;margin:0!important}
+#product-root .product-info .nord-fabric-selection{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important}
+#product-root .product-info .nord-fabric-selection>.fabric-open{display:flex!important;width:100%!important;min-height:42px!important;align-items:center!important;justify-content:space-between!important;margin:0!important;padding:0 13px!important;border:1px solid #d7d9d5!important;border-radius:8px!important;background:#fff!important;color:#26322c!important;text-align:left!important;font-size:13px!important}
+#product-root .product-info .nord-fabric-selection>.fabric-open:after{content:"⌄";margin-left:10px;color:#536168;font-size:17px}
+#product-root .product-info .nord-fabric-selection>.fabric-selected-swatch{display:flex!important;min-height:42px!important;align-items:center!important;gap:7px!important;padding:0 10px!important;border:1px solid #d7d9d5!important;border-radius:8px!important;background:#fff!important;font-size:11px!important;white-space:nowrap!important}
+#product-root .product-info .nord-inline-fabric-swatches{grid-column:1/-1!important}
+#product-root .product-info>.product-purchase-row{display:grid!important;grid-template-columns:minmax(0,1fr) 48px!important;gap:10px!important;margin:0!important}
+#product-root .product-info>.product-purchase-row>#add-to-cart{width:100%!important;min-height:50px!important;justify-content:center!important;border-radius:8px!important;background:#155638!important;color:#fff!important;font-size:15px!important}
+#product-root .product-info>.product-purchase-row>#favorite-model{width:48px!important;height:50px!important;min-height:50px!important;border:1px solid #d5d8d4!important;border-radius:9px!important;background:#fff!important}
+#product-root .product-info>.product-action-row.product-primary-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;margin:12px 0 0!important}
+#product-root .product-info>.product-primary-actions>.product-view-3d,#product-root .product-info>.product-primary-actions>.product-checkout-now{display:flex!important;width:100%!important;min-width:0!important;min-height:48px!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0 10px!important;border:1px solid #155638!important;border-radius:8px!important;background:#fff!important;color:#155638!important;font-size:13px!important;font-weight:700!important;text-align:center!important}
+#product-root .product-info>.product-primary-actions>.product-view-3d{gap:8px!important}
+#product-root .product-info>.product-primary-actions>.product-view-3d:hover,#product-root .product-info>.product-primary-actions>.product-checkout-now:hover{background:#edf3ef!important}
+#product-root .product-info>.product-service-inline,#product-root .product-specs{display:none!important}
+#product-root .product-detail{padding-bottom:0!important}
+#product-root .product-description-wide{width:100%!important;padding:26px 0 40px!important}
+#product-root .product-description-wide>.container{width:min(1200px,calc(100% - 64px))!important;margin-inline:auto!important}
+#product-root .product-description-wide .product-description-under-photos{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}
+#product-root .product-description-wide .model-description-title{margin:0 0 12px!important;font-size:28px!important}
+#product-root .product-description-wide .product-description-under-photos>p{max-width:none!important;margin:0 0 12px!important;text-align:justify!important;text-justify:inter-word!important}
+#product-root .product-description-wide .product-description-under-photos>ul{max-width:none!important;margin:0!important;padding-left:20px!important}
+@media(max-width:850px){#product-root .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}#product-root .product-info>.product-meta-row{margin-top:0!important}#product-root .product-description-wide>.container{width:calc(100% - 40px)!important}}
+@media(max-width:520px){#product-root .product-info .nord-fabric-selection{grid-template-columns:minmax(0,1fr)!important}#product-root .product-info .nord-fabric-selection>.fabric-selected-swatch{justify-self:start}#product-root .product-info>.product-primary-actions{grid-template-columns:minmax(0,1fr)!important}#product-root .product-description-wide{padding:22px 0 32px!important}#product-root .product-description-wide .product-description-under-photos>p{font-size:14px!important;line-height:1.65!important}}
