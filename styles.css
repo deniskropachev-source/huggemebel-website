@@ -5555,3 +5555,25 @@ body{background:#ffffff;color:#2b3336}
  .model-card-dimension strong{font-size:9px}
  .model-card-actions .model-card-cart-button{min-height:40px;font-size:10px}
 }
+
+
+/* Improve readability of dimensions and purchase action on model preview cards. */
+.model-card-dimension{
+ grid-template-rows:17px auto auto;
+ gap:3px;
+}
+.model-card-dimension-icon{font-size:14px!important}
+.model-card-dimension-label{font-size:11px!important;line-height:1.25!important}
+.model-card-dimension strong{font-size:12px!important;line-height:1.3}
+.model-card-actions .model-card-cart-button{
+ min-height:46px;
+ font-size:14px;
+}
+.model-card-actions .model-card-cart-button svg{width:19px;height:19px}
+@media(max-width:600px){
+ .model-card-dimension{grid-template-rows:16px auto auto;gap:2px}
+ .model-card-dimension-icon{font-size:13px!important}
+ .model-card-dimension-label{font-size:10px!important}
+ .model-card-dimension strong{font-size:11px!important}
+ .model-card-actions .model-card-cart-button{min-height:44px;font-size:12px}
+}
