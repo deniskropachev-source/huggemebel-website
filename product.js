@@ -677,7 +677,7 @@ if(inlineSwatches)inlineSwatches.addEventListener("click",event=>{
  const btn=event.target.closest("[data-fabric-color]");
  if(!btn||!swatches)return;
  const dialogSwatch=Array.from(swatches.querySelectorAll("[data-fabric-color]")).find(item=>item.dataset.fabricColor===btn.dataset.fabricColor);
- dialogSwatch?.click();
+ if(dialogSwatch){dialogSwatch.click();fabricOpen?.click();}
 });
 if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);const availableSamples=getFabricCollections(selectedTypeId,selectedColorId).find(item=>item.id===selectedCollectionId)?.samples||[];const activeCollectionName=getFabricCollections(selectedTypeId,selectedColorId).find(item=>item.id===selectedCollectionId)?.name;const preferredSampleByColor=getPreferredFabricSampleByColor(activeCollectionName);selectedFabricSampleId=availableSamples.find(sample=>sample.id===preferredSampleByColor[selectedColorId])?.id||availableSamples.find(sample=>sample.id==="Pine")?.id||availableSamples[0]?.id||"";renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 renderFabricChoices();
