@@ -7,7 +7,7 @@ body.pc-page .pc-breadcrumb{display:flex;align-items:center;gap:12px;padding:0!i
 body.pc-page .pc-breadcrumb span{color:#9ba5a1}
 body.pc-page .pc-breadcrumb b{color:var(--pc-ink);font-weight:600}
 body.pc-page .product-detail{padding:0 0 24px!important;margin:0!important;background:#fff!important}
-body.pc-page .product-layout.pc-product{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(340px,.85fr)!important;align-items:stretch!important;gap:44px!important;width:100%;margin:0 auto!important}
+body.pc-page .product-layout.pc-product{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(340px,.85fr)!important;align-items:stretch!important;gap:44px!important;margin:0 auto!important}
 body.pc-page .product-visual.pc-gallery{min-width:0;min-height:0;display:flex;flex-direction:column;gap:0;margin:0!important}
 body.pc-page .product-gallery{display:flex;flex:1;min-height:0;flex-direction:column;gap:0}
 body.pc-page .product-main-image.pc-main-photo{position:relative;width:100%;min-height:0;flex:1;aspect-ratio:1.45;overflow:hidden;border:0!important;border-radius:8px;background:#f0f0eb}
@@ -113,7 +113,7 @@ body.pc-page .pc-related-card .related-favorite[aria-pressed="true"]{color:var(-
 
 /* Retire the former product-page layout rules in the shared site stylesheet. */
 html body.pc-page #product-root .product-detail{padding:0 0 24px!important;margin:0!important}
-html body.pc-page #product-root .product-detail .product-layout.pc-product{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(340px,.85fr)!important;align-items:stretch!important;gap:44px!important;width:100%!important;margin:0 auto!important}
+html body.pc-page #product-root .product-detail .product-layout.pc-product{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(340px,.85fr)!important;align-items:stretch!important;gap:44px!important;margin:0 auto!important}
 html body.pc-page #product-root .product-detail .product-visual.pc-gallery,html body.pc-page #product-root .product-detail .product-info.pc-product-info{width:auto!important;min-width:0!important;max-width:none!important}
 html body.pc-page #product-root .product-detail .product-info.pc-product-info{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:13px!important;overflow:visible!important}
 html body.pc-page #product-root .product-detail .product-visual .product-gallery>.product-main-image.pc-main-photo{position:relative!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.45!important;overflow:hidden!important;border:0!important;border-radius:8px!important;background:#f0f0eb!important}
@@ -139,10 +139,10 @@ html body.pc-page #product-root .product-detail .product-info.pc-product-info .p
 html body.pc-page #product-root .product-detail .product-info.pc-product-info .pc-action-row>a.product-checkout-now{display:flex!important;min-height:50px!important;align-items:center!important;justify-content:center!important;margin:0!important;border:1px solid #5D8F73!important;border-radius:7px!important;background:#fff!important;color:#5D8F73!important;box-shadow:none!important}
 html body.pc-page #product-root .product-detail .product-info.pc-product-info .pc-action-row>a.product-view-3d:hover{background:#3a4447!important}
 html body.pc-page #product-root .product-detail .product-info.pc-product-info .pc-action-row>a.product-checkout-now:hover{background:#f0f5f1!important}
-html body.pc-page #product-root .product-detail .product-description-wide.pc-description{border:0!important}
-html body.pc-page #product-root .product-detail .product-description-wide.pc-description .product-description-under-photos{margin:0!important;padding:0!important;border:0!important}
-html body.pc-page #product-root .product-detail .product-description-wide.pc-description .model-description-title{margin:0 0 15px!important}
-html body.pc-page #product-root .product-detail .product-specs.pc-specs-section .dimension-drawing.pc-dimensions,html body.pc-page #product-root .product-detail .product-specs.pc-specs-section .product-specs-details.pc-specs{border:0!important}
-html body.pc-page #product-root .product-detail .product-documents-inline.pc-files .product-document-card.pc-file{display:flex!important;min-height:0!important;background:#fff!important;color:#17252b!important;box-shadow:none!important}
-html body.pc-page #product-root .product-detail .related-products.pc-related .related-card.pc-related-card{padding:0!important;background:#fff!important;box-shadow:none!important}
-html body.pc-page #product-root .product-detail .related-products.pc-related .related-card.pc-related-card .related-body{border:0!important;background:#fff!important}
+html body.pc-page #product-root .product-description-wide.pc-description{border:0!important}
+html body.pc-page #product-root .product-description-wide.pc-description .product-description-under-photos{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}
+html body.pc-page #product-root .product-description-wide.pc-description .model-description-title{margin:0 0 15px!important}
+html body.pc-page #product-root .product-specs.pc-specs-section .dimension-drawing.pc-dimensions,html body.pc-page #product-root .product-specs.pc-specs-section .product-specs-details.pc-specs{border:0!important}
+html body.pc-page #product-root .product-documents-inline.pc-files .product-document-card.pc-file{display:flex!important;min-height:0!important;background:#fff!important;color:#17252b!important;box-shadow:none!important}
+html body.pc-page #product-root .related-products.pc-related .related-card.pc-related-card{padding:0!important;background:#fff!important;box-shadow:none!important}
+html body.pc-page #product-root .related-products.pc-related .related-card.pc-related-card .related-body{border:0!important;background:#fff!important}

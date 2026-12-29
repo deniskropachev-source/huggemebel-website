@@ -455,7 +455,7 @@ if(validModel){
    colorRow.replaceChildren(fabricSelection);
     const checkoutButton=productInfo.querySelector(".product-checkout-now");
     const productActionRow=document.createElement("div");
-    productActionRow.className="product-action-row product-primary-actions";
+    productActionRow.className="product-action-row product-primary-actions pc-action-row";
     productActionRow.append(view3d);
     if(checkoutButton)productActionRow.append(checkoutButton);
     if(purchaseRow)purchaseRow.after(productActionRow);
@@ -761,12 +761,6 @@ const fabricVariants=root.querySelector("#fabric-variants");
 if(fabricVariants)fabricVariants.addEventListener("click",event=>{const button=event.target.closest("[data-fabric-sample]");if(!button)return;selectedFabricSampleId=button.dataset.fabricSample;renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 const isCustom=()=>false; // Размеры в карточке товара не редактируются; индивидуальные параметры задаются в 3D-конфигураторе.
 function syncConfiguratorLink(){
- if(nordGallery&&!nordDimensions){
-  const key=id==='sofa-straight'?(model==='2'?'luna':'straight-home'):id==='sofa-corner'?(model==='1'?'corner-01':model==='2'?'corner-02':'corner-home'):(model==='1'?'modular-01':model==='2'?'modular-02':'modular-home');
-  const link=root.querySelector('.product-view-3d');
-  if(link){link.href=new URL('sofa-3d.html?model='+key,documentsBase).href;link.querySelector('span').textContent='3D-модель';}
-  return;
- }
  const url=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');const params={v:'101',step:'1',source:'huggemebel',category:id,model,sku:p.sku,configuration:isCustom()?'custom':'standard',currency:'RUB',quantity:1};if(isCustom()){for(const k of ['width','depth']){const el=root.querySelector('#custom-'+k);if(el.value&&el.checkValidity())params[k+'Mm']=el.value;}}if(id==='sofa-straight'&&model==='1'){params.widthMm=params.widthMm||2000;params.depthMm=params.depthMm||800;params.heightMm=800;}params.fabricId=selected.id;params.fabricName=selected.tone;params.fabricColor=selected.hex;params.fabricType=selected.type;params.fabricCollection=selected.collection;params.fabricCollectionId=selected.collectionId;params.fabricArticle=selected.article||"";params.fabricComposition=selected.composition||"";params.fabricDensity=selected.density||"";url.search=new URLSearchParams(params).toString();root.querySelectorAll('.product-view-3d,.product-config-link').forEach(a=>a.href=url.href);}
 function updateRequest(){syncConfiguratorLink();}
 
