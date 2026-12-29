@@ -374,7 +374,9 @@ if(nordDimensions){
   if(colorRow&&fabricOpen&&selectedSwatch&&view3d){
    const fabricSelection=document.createElement("div");
    fabricSelection.className="nord-fabric-selection";
-   fabricSelection.append(fabricOpen,selectedSwatch);
+   const quickSwatches=document.createElement("div");
+   quickSwatches.className="nord-inline-fabric-swatches";
+   fabricSelection.append(fabricOpen,selectedSwatch,quickSwatches);
    const constructorAction=document.createElement("div");
    constructorAction.className="nord-constructor-action";
    constructorAction.append(view3d);
@@ -639,6 +641,13 @@ if(fabricOpen&&fabricDialog){
 
 if(typeOptions)typeOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-type]");if(!btn)return;selectedTypeId=btn.dataset.fabricType;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);selectedFabricSampleId="";renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 if(swatches)swatches.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-color]");if(!btn)return;selectedColorId=btn.dataset.fabricColor;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);selectedFabricSampleId="";renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
+const inlineSwatches=root.querySelector(".nord-inline-fabric-swatches");
+if(inlineSwatches)inlineSwatches.addEventListener("click",event=>{
+ const btn=event.target.closest("[data-fabric-color]");
+ if(!btn||!swatches)return;
+ const dialogSwatch=Array.from(swatches.querySelectorAll("[data-fabric-color]")).find(item=>item.dataset.fabricColor===btn.dataset.fabricColor);
+ dialogSwatch?.click();
+});
 if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);const availableSamples=getFabricCollections(selectedTypeId,selectedColorId).find(item=>item.id===selectedCollectionId)?.samples||[];const activeCollectionName=getFabricCollections(selectedTypeId,selectedColorId).find(item=>item.id===selectedCollectionId)?.name;const preferredSampleByColor=getPreferredFabricSampleByColor(activeCollectionName);selectedFabricSampleId=availableSamples.find(sample=>sample.id===preferredSampleByColor[selectedColorId])?.id||availableSamples.find(sample=>sample.id==="Pine")?.id||availableSamples[0]?.id||"";renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 renderFabricChoices();
 const fabricVariants=root.querySelector("#fabric-variants");
@@ -647,7 +656,14 @@ const isCustom=()=>false; // Размеры в карточке товара н�
 function syncConfiguratorLink(){const url=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');const params={v:'101',step:'1',source:'huggemebel',category:id,model,sku:p.sku,configuration:isCustom()?'custom':'standard',currency:'RUB',quantity:1};if(isCustom()){for(const k of ['width','depth']){const el=root.querySelector('#custom-'+k);if(el.value&&el.checkValidity())params[k+'Mm']=el.value;}}if(id==='sofa-straight'&&model==='1'){params.widthMm=params.widthMm||2000;params.depthMm=params.depthMm||800;params.heightMm=800;}params.fabricId=selected.id;params.fabricName=selected.tone;params.fabricColor=selected.hex;params.fabricType=selected.type;params.fabricCollection=selected.collection;params.fabricCollectionId=selected.collectionId;params.fabricArticle=selected.article||"";params.fabricComposition=selected.composition||"";params.fabricDensity=selected.density||"";url.search=new URLSearchParams(params).toString();root.querySelectorAll('.product-view-3d,.product-config-link').forEach(a=>a.href=url.href);}
 function updateRequest(){syncConfiguratorLink();}
 
-function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen)fabricOpen.textContent="Выбрать ткань: "+label;if(colorSwatch){colorSwatch.style.setProperty("--fabric-color",selected.hex||"#164b3c");colorSwatch.setAttribute("aria-label","Выбранный цвет ткани: "+selected.tone);colorSwatch.title=selected.tone;const colorPhoto=colorSwatch.querySelector("i");if(colorPhoto){const safePhoto=selected.samplePhoto?encodeURI(String(selected.samplePhoto)):"";colorPhoto.style.setProperty("background-image",safePhoto?`url("${safePhoto}")`:"none");colorPhoto.style.setProperty("background-position",selected.samplePosition||"center");colorPhoto.style.setProperty("background-size",selected.samplePosition?"400% 200%":"cover");}}if(colorSwatchName)colorSwatchName.textContent=selected.tone;const note=root.querySelector("#fabric-picker-note");if(note)note.textContent="Выбирайте оттенок по фотографиям образцов. Цвет на экране может немного отличаться от реального материала.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selectedFabricSampleId?"Выбран образец "+selected.tone+". Фактический оттенок подтверждается по физическому образцу.":selected.galleryStatus==="available"?"Выбран оттенок ткани.":"Фотографии выбранного исполнения ещё не загружены.";}
+function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen)fabricOpen.textContent="Выбрать ткань: "+label;if(colorSwatch){colorSwatch.style.setProperty("--fabric-color",selected.hex||"#164b3c");colorSwatch.setAttribute("aria-label","Выбранный цвет ткани: "+selected.tone);colorSwatch.title=selected.tone;const colorPhoto=colorSwatch.querySelector("i");if(colorPhoto){const safePhoto=selected.samplePhoto?encodeURI(String(selected.samplePhoto)):"";colorPhoto.style.setProperty("background-image",safePhoto?`url("${safePhoto}")`:"none");colorPhoto.style.setProperty("background-position",selected.samplePosition||"center");colorPhoto.style.setProperty("background-size",selected.samplePosition?"400% 200%":"cover");}}if(colorSwatchName)colorSwatchName.textContent=selected.tone;
+const quickSwatches=root.querySelector(".nord-inline-fabric-swatches");
+if(quickSwatches){
+ const activeColors=fabricColors.slice(0,4);
+ const currentColor=fabricColors.find(item=>item.id===selectedColorId);
+ if(currentColor&&!activeColors.some(item=>item.id===currentColor.id))activeColors[activeColors.length-1]=currentColor;
+ quickSwatches.innerHTML=activeColors.map(item=>'<button type="button" class="nord-inline-fabric-swatch'+(item.id===selectedColorId?' selected':'')+'" data-fabric-color="'+item.id+'" aria-label="'+String(item.tone).replace(/"/g,'&quot;')+'" title="'+String(item.tone).replace(/"/g,'&quot;')+'" aria-pressed="'+(item.id===selectedColorId)+'"><i style="--fabric-color:'+item.hex+'"></i></button>').join("");
+}const note=root.querySelector("#fabric-picker-note");if(note)note.textContent="Выбирайте оттенок по фотографиям образцов. Цвет на экране может немного отличаться от реального материала.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selectedFabricSampleId?"Выбран образец "+selected.tone+". Фактический оттенок подтверждается по физическому образцу.":selected.galleryStatus==="available"?"Выбран оттенок ткани.":"Фотографии выбранного исполнения ещё не загружены.";}
 renderFabric();
 function applyNordReturnedConfig(config){
  if(!config||config.product?.id!=="HM-NORD"||!config.dimensions||!config.upholstery)return false;
