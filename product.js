@@ -662,14 +662,16 @@ function renderFabricChoices(){
  }
 
 }
+const openFabricDialog=event=>{event?.preventDefault?.();event?.stopPropagation?.();if(fabricDialog&&!fabricDialog.open){try{fabricDialog.showModal();}catch(_){fabricDialog.setAttribute("open","");}}};
 if(fabricOpen&&fabricDialog&&!nordDimensions){
- const openFabricDialog=event=>{event?.preventDefault?.();event?.stopPropagation?.();if(!fabricDialog.open){try{fabricDialog.showModal();}catch(_){fabricDialog.setAttribute("open","");}}};
  fabricOpen.addEventListener("click",openFabricDialog,true);
  fabricOpen.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){openFabricDialog(event);}},true);
  fabricOpen.style.setProperty("pointer-events","auto","important");
  fabricOpen.style.setProperty("position","relative","important");
  fabricOpen.style.setProperty("z-index","5","important");
  if(colorSwatch){colorSwatch.setAttribute("role","button");colorSwatch.tabIndex=0;colorSwatch.setAttribute("aria-haspopup","dialog");colorSwatch.setAttribute("aria-controls","fabric-picker-dialog");colorSwatch.style.setProperty("cursor","pointer","important");colorSwatch.style.setProperty("pointer-events","auto","important");colorSwatch.style.setProperty("position","relative","important");colorSwatch.style.setProperty("z-index","5","important");colorSwatch.addEventListener("click",openFabricDialog,true);colorSwatch.addEventListener("pointerup",openFabricDialog,true);colorSwatch.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){openFabricDialog(event);}},true);}
+}
+if(fabricDialog){
  fabricDialog.querySelector(".fabric-picker-close")?.addEventListener("click",()=>fabricDialog.close());
  fabricDialog.querySelector(".fabric-picker-done")?.addEventListener("click",()=>fabricDialog.close());
  fabricDialog.addEventListener("click",event=>{if(event.target===fabricDialog)fabricDialog.close();});
@@ -682,7 +684,7 @@ if(inlineSwatches)inlineSwatches.addEventListener("click",event=>{
  const btn=event.target.closest("[data-fabric-color]");
  if(!btn||!swatches)return;
  const dialogSwatch=Array.from(swatches.querySelectorAll("[data-fabric-color]")).find(item=>item.dataset.fabricColor===btn.dataset.fabricColor);
- if(dialogSwatch){dialogSwatch.click();fabricOpen?.click();}
+ if(dialogSwatch){dialogSwatch.click();openFabricDialog(event);}
 });
 if(collectionOptions)collectionOptions.addEventListener("click",event=>{const btn=event.target.closest("[data-fabric-collection]");if(!btn)return;selectedCollectionId=btn.dataset.fabricCollection;selected=makeFabricSelection(selectedTypeId,selectedColorId,selectedCollectionId);const availableSamples=getFabricCollections(selectedTypeId,selectedColorId).find(item=>item.id===selectedCollectionId)?.samples||[];const activeCollectionName=getFabricCollections(selectedTypeId,selectedColorId).find(item=>item.id===selectedCollectionId)?.name;const preferredSampleByColor=getPreferredFabricSampleByColor(activeCollectionName);selectedFabricSampleId=availableSamples.find(sample=>sample.id===preferredSampleByColor[selectedColorId])?.id||availableSamples.find(sample=>sample.id==="Pine")?.id||availableSamples[0]?.id||"";renderFabricChoices();renderFabric();updateRequest();saveUpholsteryConfig();root.dispatchEvent(new Event("nord-fabric-change"));});
 renderFabricChoices();
