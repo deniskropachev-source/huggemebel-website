@@ -34,7 +34,6 @@ const p=base&&validModel?{...base,price:base.modelPrices?.[model]??base.price,ti
 const nordDimensions=id==="sofa-straight"&&model==="1"?{width:2000,depth:800,height:800}:null;
 const nordGallery=nordDimensions?[
  {src:new URL("images/nord/nord-primary-living-v2.png?v=nord-gallery-photos-20261228-v2",documentsBase).href,label:"В интерьере",alt:"Диван Nord в изумрудной обивке в светлом интерьере"},
- {src:new URL("images/nord/nord-front.webp",documentsBase).href,label:"Вид спереди",alt:"Диван Nord, вид спереди"},
  {src:new URL("images/nord/nord-side-v2.png",documentsBase).href,label:"Вид сбоку",alt:"Диван Nord, вид сбоку"},
  {src:new URL("images/nord/nord-rear-v2.png",documentsBase).href,label:"Вид сзади",alt:"Диван Nord, вид сзади"},
  {src:new URL("images/nord/nord-side-angle.webp",documentsBase).href,label:"Ракурс 3/4",alt:"Диван Nord, боковой ракурс"},
