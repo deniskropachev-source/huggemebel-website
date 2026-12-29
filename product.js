@@ -380,7 +380,8 @@ if(nordDimensions){
    const constructorAction=document.createElement("div");
    constructorAction.className="nord-constructor-action";
    constructorAction.append(view3d);
-   colorRow.replaceChildren(fabricSelection,constructorAction);
+   colorRow.replaceChildren(fabricSelection);
+   colorRow.after(constructorAction);
   }
  }
 }
@@ -656,7 +657,7 @@ const isCustom=()=>false; // Размеры в карточке товара н�
 function syncConfiguratorLink(){const url=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');const params={v:'101',step:'1',source:'huggemebel',category:id,model,sku:p.sku,configuration:isCustom()?'custom':'standard',currency:'RUB',quantity:1};if(isCustom()){for(const k of ['width','depth']){const el=root.querySelector('#custom-'+k);if(el.value&&el.checkValidity())params[k+'Mm']=el.value;}}if(id==='sofa-straight'&&model==='1'){params.widthMm=params.widthMm||2000;params.depthMm=params.depthMm||800;params.heightMm=800;}params.fabricId=selected.id;params.fabricName=selected.tone;params.fabricColor=selected.hex;params.fabricType=selected.type;params.fabricCollection=selected.collection;params.fabricCollectionId=selected.collectionId;params.fabricArticle=selected.article||"";params.fabricComposition=selected.composition||"";params.fabricDensity=selected.density||"";url.search=new URLSearchParams(params).toString();root.querySelectorAll('.product-view-3d,.product-config-link').forEach(a=>a.href=url.href);}
 function updateRequest(){syncConfiguratorLink();}
 
-function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen)fabricOpen.textContent="Выбрать ткань: "+label;if(colorSwatch){colorSwatch.style.setProperty("--fabric-color",selected.hex||"#164b3c");colorSwatch.setAttribute("aria-label","Выбранный цвет ткани: "+selected.tone);colorSwatch.title=selected.tone;const colorPhoto=colorSwatch.querySelector("i");if(colorPhoto){const safePhoto=selected.samplePhoto?encodeURI(String(selected.samplePhoto)):"";colorPhoto.style.setProperty("background-image",safePhoto?`url("${safePhoto}")`:"none");colorPhoto.style.setProperty("background-position",selected.samplePosition||"center");colorPhoto.style.setProperty("background-size",selected.samplePosition?"400% 200%":"cover");}}if(colorSwatchName)colorSwatchName.textContent=selected.tone;
+function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen){fabricOpen.textContent="Выберите обивку";fabricOpen.setAttribute("aria-label","Выбрать ткань. Сейчас выбрано: "+label);}if(colorSwatch){colorSwatch.style.setProperty("--fabric-color",selected.hex||"#164b3c");colorSwatch.setAttribute("aria-label","Выбранная обивка: "+label);colorSwatch.title=selected.tone;const colorPhoto=colorSwatch.querySelector("i");if(colorPhoto){const safePhoto=selected.samplePhoto?encodeURI(String(selected.samplePhoto)):"";colorPhoto.style.setProperty("background-image",safePhoto?`url("${safePhoto}")`:"none");colorPhoto.style.setProperty("background-position",selected.samplePosition||"center");colorPhoto.style.setProperty("background-size",selected.samplePosition?"400% 200%":"cover");}}if(colorSwatchName)colorSwatchName.textContent=selected.type+" · "+selected.tone;
 const quickSwatches=root.querySelector(".nord-inline-fabric-swatches");
 if(quickSwatches){
  const activeColors=fabricColors.slice(0,4);
