@@ -126,7 +126,7 @@ if(root&&base&&!validModel){
    ?'<p class="model-card-price">'+formatPrice(modelPrice)+'</p>'
    :'<p class="model-card-price model-card-price-request">Цена по запросу</p>';
   const homeLabel=index===2?'<span class="home-model-label">Для дома</span>':"";
-  const cardTitleMarkup=id==="sofa-straight"&&index===0?'<span class="model-card-title-prefix">Прямой диван</span><span class="model-card-title-main">Nord</span>':escapeModelCardText(modelTitle);
+  const cardTitleMarkup=id==="sofa-straight"&&index===0?'<span class="model-card-title-main">Nord</span>':escapeModelCardText(modelTitle);
   return '<article class="model-card" data-model-number="'+modelNumber+'"'+filterDataAttrs+'>'+
    '<div class="model-card-media">'+
     '<a class="model-card-image" href="'+escapeModelCardText(modelHref)+'" aria-label="Открыть '+escapeModelCardText(modelTitle)+'">'+imageMarkup+'</a>'+
