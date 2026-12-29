@@ -5374,3 +5374,32 @@ html body #product-root .product-detail .compact-color-picker .product-color-row
   overflow-wrap:anywhere;
  }
 }
+
+
+/* Approved catalogue preview: photo-led cards with one purchase action. */
+.model-card{border-radius:8px;box-shadow:0 2px 12px rgba(23,37,43,.035)}
+.model-card-media{aspect-ratio:4/3;background:#eeede9}
+.model-card-image{background:#eeede9}
+.model-card-image img{object-fit:cover}
+.model-card-body{padding:18px 20px 20px}
+.model-card-price{margin:0 0 10px;font-size:25px;font-weight:800;letter-spacing:-.025em}
+.model-card-body h2{margin:0 0 5px;font-family:var(--font-display);font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.2;letter-spacing:-.035em}
+.model-card-category{margin:0 0 13px;color:#536168;font-size:14px;font-weight:500}
+.model-card-dimensions{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:12px 0 14px;border-top:1px solid #e5e6e2;color:#26353a;font-size:12px;font-weight:600;line-height:1.45}
+.model-card-dimensions-pending{color:#788187;font-weight:400}
+.model-card-actions{grid-template-columns:minmax(0,1fr);margin-top:auto;padding-top:8px}
+.model-card-actions .model-card-cart-button{width:100%;min-height:48px;border-radius:6px;font-size:13px}
+.model-card .model-placeholder.model-card-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,#eeede9,#e7e6e1);color:#68757a;font-size:13px}
+.model-card-placeholder .model-placeholder-icon{display:grid;place-items:center;width:54px;height:54px;border:1px solid #c8ceca;border-radius:50%;color:#526268;font:400 34px/1 var(--font-display)}
+@media(max-width:900px){
+ .model-card-body{padding:16px}
+ .model-card-price{font-size:23px}
+ .model-card-dimensions{gap:5px 10px}
+}
+@media(max-width:600px){
+ .model-grid{grid-template-columns:minmax(0,1fr)}
+ .model-card-media{aspect-ratio:4/3}
+ .model-card-body{padding:16px}
+ .model-card-body h2{font-size:23px}
+ .model-card-dimensions{font-size:12px}
+}
