@@ -367,6 +367,19 @@ if(nordDimensions){
  if(fabricPicker&&productInfo){
   if(serviceInfo)serviceInfo.before(fabricPicker);
   else productInfo.append(fabricPicker);
+  const colorRow=fabricPicker.querySelector(".product-color-row");
+  const fabricOpen=colorRow?.querySelector(".fabric-open");
+  const selectedSwatch=colorRow?.querySelector(".fabric-selected-swatch");
+  const view3d=colorRow?.querySelector(".product-view-3d");
+  if(colorRow&&fabricOpen&&selectedSwatch&&view3d){
+   const fabricSelection=document.createElement("div");
+   fabricSelection.className="nord-fabric-selection";
+   fabricSelection.append(fabricOpen,selectedSwatch);
+   const constructorAction=document.createElement("div");
+   constructorAction.className="nord-constructor-action";
+   constructorAction.append(view3d);
+   colorRow.replaceChildren(fabricSelection,constructorAction);
+  }
  }
 }
 const shareButton=root.querySelector(".product-share-icon");
