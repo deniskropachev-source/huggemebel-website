@@ -5694,12 +5694,12 @@ main,.section,.catalog-hero,.model-selection,.product-detail,.account-page,.cart
 .footer-newsletter input{background:#ffffff!important;color:#2b3336!important;border-color:#cbd3cf!important}
 .footer-newsletter input::placeholder{color:#7a8588!important}
 .header .header-top .nav-config-cta{
- background:#5d8f73!important;
- border-color:#5d8f73!important;
+ background:#6b7270!important;
+ border-color:#6b7270!important;
  border-radius:8px!important;
  color:#ffffff!important;
 }
-.header .header-top .nav-config-cta:hover{background:#4f8066!important;border-color:#4f8066!important}
+.header .header-top .nav-config-cta:hover{background:#59615e!important;border-color:#59615e!important}
 .model-card-actions .model-card-config-link{
  background:#ffffff!important;
  border-color:#6f9e82!important;
