@@ -5680,3 +5680,30 @@ body{background-color:#ffffff!important}
  .model-card .model-card-dimension strong{font-size:13px!important}
  .model-card .model-card-actions .model-card-cart-button{font-size:13px}
 }
+
+/* Final white-surface pass for remaining page-level blocks and controls. */
+main,.section,.catalog-hero,.model-selection,.product-detail,.account-page,.cart-page,.favorites-page,.compare-page{
+ background:#ffffff!important;
+}
+.footer-newsletter{
+ background:#ffffff!important;
+ color:#2b3336!important;
+ border:1px solid #e4e8e5!important;
+}
+.footer-newsletter h2,.footer-newsletter h3,.footer-newsletter p{color:#2b3336!important}
+.footer-newsletter input{background:#ffffff!important;color:#2b3336!important;border-color:#cbd3cf!important}
+.footer-newsletter input::placeholder{color:#7a8588!important}
+.header .header-top .nav-config-cta{
+ background:#5d8f73!important;
+ border-color:#5d8f73!important;
+ color:#ffffff!important;
+}
+.header .header-top .nav-config-cta:hover{background:#4f8066!important;border-color:#4f8066!important}
+.model-card-actions .model-card-config-link{
+ background:#ffffff!important;
+ border-color:#6f9e82!important;
+ color:#4f8066!important;
+}
+.model-card-actions .model-card-config-link:hover{background:#edf3ef!important;border-color:#6f9e82!important}
+.config-visual{color:#2b3336!important}
+.config-visual .config-visual-label,.config-visual .config-visual-caption{color:#667175!important}
