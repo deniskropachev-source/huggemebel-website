@@ -1,6 +1,9 @@
 const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
 const siteBase = new URL(siteBasePath, window.location.origin);
 const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
+const homeConstructorIcon = document.body.classList.contains('home-page')
+  ? '<svg class="product-constructor-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5M8 5.2 16 9.7"/></svg>'
+  : '';
 
 /* Render one shared header on every public page. */
 (() => {
@@ -25,7 +28,7 @@ const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteB
           '<a class="nav-account nav-icon-action" href="' + siteHref("account.html") + '" aria-label="Кабинет"><span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"></path></svg></span><span class="header-action-label">Кабинет</span></a>' +
           '<a class="nav-account nav-favorites nav-icon-action" href="' + siteHref("favorites.html") + '" aria-label="Избранное"><span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"></path></svg></span><span class="header-action-label">Избранное</span></a>' +
           '<a class="nav-account nav-cart nav-icon-action" href="' + siteHref("cart.html") + '" aria-label="Корзина"><span class="header-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" aria-hidden="true" hidden>0</span></span><span class="header-action-label">Корзина</span></a>' +
-          '<a class="nav-config-cta" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конструктор</a>' +
+          '<a class="nav-config-cta" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">' + homeConstructorIcon + '3D-конструктор</a>' +
         '</div>' +
       '</div>' +
       '<div class="header-bottom">' +
@@ -40,7 +43,7 @@ const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteB
           '<a href="' + siteHref("business-horeca.html") + '">HoReCa</a>' +
           '<a class="menu-custom-order-link" href="' + siteHref("custom-furniture.html") + '">Мебель на заказ</a>' +
           '<a class="menu-promo-link" href="' + siteHref("catalog.html") + '">Акции <span class="menu-promo-icon" aria-hidden="true">%</span></a>' +
-          '<a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">3D-конструктор</a>' +
+          '<a class="nav-config-cta nav-config-mobile" href="https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&amp;step=4" target="_blank" rel="noopener">' + homeConstructorIcon + '3D-конструктор</a>' +
         '</nav>' +
       '</div>' +
       '<datalist id="hm-furniture-search-suggestions"><option value="Диваны"></option><option value="Прямые диваны"></option><option value="Угловые диваны"></option><option value="Модульные диваны"></option><option value="Кресла"></option><option value="Банкетки"></option><option value="Пуфы"></option><option value="Мебель на заказ"></option><option value="Мебель для отелей"></option><option value="Мебель для ресторанов"></option></datalist>' +
@@ -95,7 +98,7 @@ if (isProductCardPage) {
   configuratorLink.href = 'https://deniskropachev-source.github.io/soft-furniture-3d-configurator/?v=60&step=4';
   configuratorLink.target = '_blank';
   configuratorLink.rel = 'noopener';
-  configuratorLink.textContent = '3D-конфигуратор';
+  configuratorLink.innerHTML = homeConstructorIcon + (homeConstructorIcon ? '3D-конструктор' : '3D-конфигуратор');
   desktopHeaderActions.appendChild(configuratorLink);
 }
 
