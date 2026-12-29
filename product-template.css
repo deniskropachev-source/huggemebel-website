@@ -57,8 +57,8 @@ html body.product-page-template #product-root .product-specs .product-specs-deta
 html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-row dt,html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-row dd{display:inline!important;margin:0!important;border:0!important;text-decoration:none!important}
 html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-row dt{font-weight:600!important;color:#17252b!important}
 html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-row dd{color:#536168!important}
-@media(max-width:900px){html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 22px!important}}
-@media(max-width:600px){html body.product-page-template #product-root .product-specs .drawing-grid,html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:900px){html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 14px!important}}
+@media(max-width:600px){html body.product-page-template #product-root .product-specs .drawing-grid{grid-template-columns:minmax(0,1fr)!important}html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 10px!important}html body.product-page-template #product-root .product-specs .product-specs-details .model-spec-row{font-size:12px!important}}
 html body.product-page-template #product-root .product-detail{padding-bottom:0!important}
 html body.product-page-template #product-root .product-description-wide{width:100%!important;padding:24px 0 38px!important}
 html body.product-page-template #product-root .product-description-wide>.container{width:min(1200px,calc(100% - 64px))!important;margin:0 auto!important}
