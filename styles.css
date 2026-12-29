@@ -5824,3 +5824,13 @@ html body #product-root .product-detail .product-info .product-service-inline .p
 .catalog-gallery .product-card:focus-visible{outline:3px solid #6f9e82;outline-offset:3px}
 @media(max-width:800px){.catalog-gallery .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:280px 220px 220px;gap:12px}.catalog-gallery .card-large{grid-column:span 2;grid-row:auto}}
 @media(max-width:520px){.catalog-gallery .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:250px 190px 190px;gap:10px}.catalog-gallery .card-large{grid-column:span 2}.catalog-gallery .product-card:nth-child(4){grid-column:span 2}.catalog-gallery .card-caption{left:15px;right:12px;bottom:14px}.catalog-gallery .card-caption b{font-size:19px}.catalog-gallery .card-caption small{font-size:10px}.catalog-gallery .card-large .card-caption b{font-size:27px}}
+.hero-stats{position:absolute;z-index:2;top:50%;right:max(32px,calc((100vw - 1200px)/2));transform:translateY(-44%);box-sizing:border-box;width:min(440px,calc(50vw - 40px));padding:25px 28px 22px;background:rgba(251,250,247,.9);border:1px solid #e5e4de;color:var(--ink)}
+.hero-stats-kicker{display:flex;align-items:center;gap:12px;margin:0 0 15px;color:#51605e;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.hero-stats-kicker span{width:24px;height:1px;background:var(--blue)}
+.hero-stat{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #2b33361c}
+.hero-stat>strong{color:var(--blue);font-family:var(--font-display);font-size:38px;font-weight:400;line-height:1;letter-spacing:-.06em}
+.hero-stat>div{display:grid;gap:4px}
+.hero-stat b{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.hero-stat div span{color:#626b6b;font-size:11px;line-height:1.55}
+@media(max-width:1100px){.hero{height:auto;min-height:0;padding-bottom:54px}.hero-stats{position:relative;top:auto;right:auto;transform:none;width:calc(100% - 64px);max-width:1200px;margin:34px auto 0}.hero-index{bottom:20px}}
+@media(max-width:520px){.hero-stats{width:calc(100% - 40px);padding:19px 18px 15px;margin-top:27px}.hero-stat{grid-template-columns:56px 1fr;gap:9px;padding:12px 0}.hero-stat>strong{font-size:32px}.hero-stat b{font-size:13px}.hero-stat div span{font-size:10px}}
