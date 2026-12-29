@@ -183,7 +183,7 @@ function updateCurrent() {
   const label = selected.type + ' · ' + selected.tone;
   fabricCurrent.textContent = label;
   fabricSwatch.style.backgroundColor = selected.hex || '#164b3c';
-  const samplePhoto=selected.samplePhoto||selected.photo||'';
+  const samplePhoto=selected.samplePhoto&&!/^https?:\\/\\//i.test(selected.samplePhoto)?selected.samplePhoto:(selected.photo||selected.samplePhoto||'');
   if(samplePhoto){const safePhoto=samplePhoto.replace(/["'()\\\s]/g,character=>encodeURIComponent(character));fabricSwatch.style.backgroundImage='url("'+safePhoto+'")';fabricSwatch.style.backgroundPosition=selected.samplePosition||'center';fabricSwatch.style.backgroundSize=selected.samplePosition?'400% 200%':'cover';fabricSwatch.style.backgroundRepeat='no-repeat';}
   else{fabricSwatch.style.backgroundImage='none';fabricSwatch.style.backgroundPosition='center';fabricSwatch.style.backgroundSize='cover';}
   fabricOpen.setAttribute('aria-label', 'Выбрать обивку. Сейчас выбрано: ' + label);
