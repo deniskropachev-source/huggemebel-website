@@ -5669,3 +5669,14 @@ body{background-color:#ffffff!important}
 .nord-3d-config *{color:inherit}
 .nord-3d-spin[aria-pressed=true],.nord-3d-save-button,.nord-3d-compare-button{background:#5d8f73!important;border-color:#5d8f73!important;color:#ffffff!important}
 .home-product-slider-arrow:hover:not(:disabled){background:#5d8f73!important;border-color:#5d8f73!important;color:#ffffff!important}
+
+
+/* Second readability pass: enlarge model-card dimension labels and values. */
+.model-card .model-card-dimension-label{font-size:13px!important;line-height:1.3!important}
+.model-card .model-card-dimension strong{font-size:15px!important;line-height:1.35!important}
+.model-card .model-card-actions .model-card-cart-button{font-size:15px}
+@media(max-width:600px){
+ .model-card .model-card-dimension-label{font-size:12px!important}
+ .model-card .model-card-dimension strong{font-size:13px!important}
+ .model-card .model-card-actions .model-card-cart-button{font-size:13px}
+}
