@@ -8,7 +8,7 @@ layout: null
 <meta name="theme-color" content="#17252b"><title>Прямой диван Nord — HuggeMebel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=nord-reference-layout-20261229-v9"><style id="nord-product-layout-variant">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=nord-reference-layout-20261229-v10"><style id="nord-product-layout-variant">
 body.nord-product-page #product-root .product-detail{padding:30px 0 34px!important}
 body.nord-product-page #product-root .product-layout{box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)!important;gap:32px!important;align-items:stretch!important;padding:16px!important;border:1px solid #e5e4df!important;border-radius:16px!important;background:#faf9f6!important;box-shadow:0 6px 24px rgba(23,37,43,.035)!important}
 body.nord-product-page #product-root .product-visual{min-width:0!important;align-self:start!important}
@@ -63,6 +63,14 @@ html body.nord-product-page #product-root .product-detail .product-info .product
  html body.nord-product-page #product-root .product-detail .product-info .product-service-inline{margin:0!important;padding:0!important}
 }
 @media(max-width:600px){
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker{padding:12px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection{grid-template-columns:minmax(0,1fr) auto!important;gap:9px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch{grid-template-columns:54px minmax(0,1fr) 13px!important;min-height:54px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch>i{width:54px!important;height:54px!important;min-width:54px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatches{gap:2px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch{flex-basis:34px!important;width:34px!important;height:34px!important}
+ html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch>i{width:28px!important;height:28px!important}
+
  html body.nord-product-page #product-root .product-detail .product-info .product-size-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  html body.nord-product-page #product-root .product-detail .product-info .compact-color-picker .nord-fabric-selection{grid-template-columns:minmax(0,1fr) 120px!important;gap:8px!important}
  html body.nord-product-page #product-root .product-detail .product-info .compact-color-picker .nord-fabric-selection>.fabric-open{grid-column:1/-1!important}
@@ -75,9 +83,19 @@ html body.nord-product-page #product-root .product-detail .product-info .product
 
 html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker{margin:14px 0 0!important}
 html body.nord-product-page #product-root .product-detail .product-info>.product-service-inline{margin:14px 0 0!important}
-html body.nord-product-page #product-root .product-detail .compact-color-picker{display:none!important}
-html body.nord-product-page #product-root .product-detail .product-info>.product-purchase-row{margin:0 0 12px!important}
-html body.nord-product-page #product-root .product-detail .product-info>.nord-constructor-action{display:block!important;width:100%!important;margin:0 0 12px!important}
+
+html body.nord-product-page #product-root .product-detail .product-info>.product-purchase-row{margin:0 0 14px!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker{box-sizing:border-box!important;display:block!important;width:100%!important;margin:0 0 14px!important;padding:14px!important;border:1px solid #e1e3df!important;border-radius:12px!important;background:#fbfaf7!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px 12px!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-open{grid-column:1/-1!important;height:auto!important;min-height:20px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#263d36!important;font:700 15px/1.25 Onest,Arial,sans-serif!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch{box-sizing:border-box!important;display:grid!important;grid-template-columns:66px minmax(0,1fr) 15px!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;height:auto!important;min-height:66px!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#263d36!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch>i{display:block!important;box-sizing:border-box!important;width:66px!important;height:66px!important;min-width:66px!important;border:1px solid rgba(30,40,35,.12)!important;border-radius:8px!important;background-color:var(--fabric-color,#164b3c)!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch>span{display:-webkit-box!important;min-width:0!important;overflow:hidden!important;color:#263d36!important;font:600 15px/1.25 Onest,Arial,sans-serif!important;text-align:left!important;text-overflow:ellipsis!important;white-space:normal!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-fabric-selection>.fabric-selected-swatch:after{content:"›";display:block!important;color:#5d8f73!important;font:400 27px/1 Onest,Arial,sans-serif!important;text-align:center!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatches{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch{flex:0 0 42px!important;width:42px!important;height:42px!important}
+html body.nord-product-page #product-root .product-detail .product-info>.compact-color-picker .nord-inline-fabric-swatch>i{width:36px!important;height:36px!important;border-radius:6px!important}
+html body.nord-product-page #product-root .product-detail .product-info>.nord-constructor-action{display:block!important;width:100%!important;margin:0 0 14px!important}
 html body.nord-product-page #product-root .product-detail .product-info>.nord-constructor-action>.product-view-3d{box-sizing:border-box!important;display:flex!important;width:100%!important;min-width:0!important;min-height:46px!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:6px!important;background:#17252b!important;color:#fff!important;font:700 15px/1.2 Onest,Arial,sans-serif!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
 html body.nord-product-page #product-root .product-detail .product-info>.nord-constructor-action>.product-view-3d:hover{background:#263a42!important}
 html body.nord-product-page #product-root .product-detail .product-info>.product-service-inline{margin:0!important}
@@ -165,14 +183,16 @@ html body.nord-product-page #product-root .product-detail .product-info>.product
     <a class="footer-to-top" href="divany/nord/#top" aria-label="Наверх">↑</a>
   </div>
 </footer>
-<script src="app.js?v={{ site.github.build_revision }}"></script><script src="product-data.js?v={{ site.github.build_revision }}"></script><script src="cart.js?v={{ site.github.build_revision }}"></script><script src="product.js?v=nord-product-layout-20261229-v13"></script>
+<script src="app.js?v={{ site.github.build_revision }}"></script><script src="product-data.js?v={{ site.github.build_revision }}"></script><script src="cart.js?v={{ site.github.build_revision }}"></script><script src="product.js?v=nord-product-layout-20261229-v14"></script>
 <script>
 (function(){
  const root=document.getElementById('product-root');
  if(!root)return;
  const constructorAction=root.querySelector('.nord-constructor-action');
+ const fabricPicker=root.querySelector('.product-info>.compact-color-picker');
  const purchaseRow=root.querySelector('.product-purchase-row');
- if(constructorAction&&purchaseRow)purchaseRow.after(constructorAction);
+ if(fabricPicker&&purchaseRow)purchaseRow.after(fabricPicker);
+ if(constructorAction&&fabricPicker)fabricPicker.after(constructorAction);
  document.addEventListener('click',function(event){
   const button=event.target.closest('#add-to-cart,#favorite-model');
   if(!button||!root.contains(button)||root.dataset.productControlsReady==='true')return;
