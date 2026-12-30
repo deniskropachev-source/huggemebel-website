@@ -35,7 +35,7 @@ const nordDimensions=id==="sofa-straight"&&model==="1"?{width:2000,depth:800,hei
 const modelTypeLabels={"sofa-straight":"Прямой диван","sofa-corner":"Угловой диван",armchair:"Кресло",pouf:"Пуф",modular:"Модульный диван",banquette:"Банкетка"};
 const modelSpecRows=[["Тип",modelTypeLabels[id]||p?.title||"Модель"],...Object.entries(window.HUGGE_MODEL_SPECS?.[p?.sku]||{}).map(([label,value])=>[label,value??"Уточняется"])];
 const dimensionValues=nordDimensions?[nordDimensions.width,nordDimensions.depth,nordDimensions.height]:(String(window.HUGGE_MODEL_SPECS?.[p?.sku]?.["Габариты (Ш × Г × В)"]||"").match(/\d+/g)||[]).slice(0,3);
-const sizeSummaryMarkup=["Ширина","Глубина","Высота"].map((label,index)=>"<div><span>"+label+"</span><b>"+(dimensionValues[index]?dimensionValues[index]+" мм":"Уточняется")+"</b></div>").join("");
+const sizeSummaryMarkup=[{label:"Ширина",icon:"↔"},{label:"Глубина",icon:"↗"},{label:"Высота",icon:"↕"}].map((item,index)=>"<div><span aria-hidden=\"true\">"+item.icon+"</span><small>"+item.label+"</small><b>"+(dimensionValues[index]?dimensionValues[index]+" мм":"Уточняется")+"</b></div>").join("");
 const nordGallery=nordDimensions?[
  {src:new URL("images/nord/nord-primary-living-v2.png?v=nord-gallery-photos-20261228-v2",documentsBase).href,label:"В интерьере",alt:"Диван Nord в изумрудной обивке в светлом интерьере"},
  {src:new URL("images/nord/nord-side-v2.png",documentsBase).href,label:"Вид сбоку",alt:"Диван Nord, вид сбоку"},
@@ -437,8 +437,10 @@ if(validModel){
   meta.classList.add("pc-meta-line");
   meta.querySelector(".product-top-actions")?.remove();
   const skuLabel=meta.querySelector(".product-sku");
-  const shareMarkup='<div class="pc-rating"><a href="reviews.html" aria-label="Отзывы покупателей">0 отзывов</a><i aria-hidden="true"></i><div class="pc-share-wrap"><button class="pc-share-toggle" type="button" data-share-toggle aria-haspopup="true" aria-expanded="false" aria-controls="pc-share-menu">↗ Поделиться</button><div class="pc-share-menu" id="pc-share-menu" role="menu" aria-label="Поделиться ссылкой" hidden><a role="menuitem" data-share-service="telegram" target="_blank" rel="noopener noreferrer"><span class="pc-share-wordmark" aria-hidden="true">➤</span>Telegram</a><a role="menuitem" data-share-service="vk" target="_blank" rel="noopener noreferrer"><span class="pc-share-wordmark" aria-hidden="true">VK</span>ВКонтакте</a><a role="menuitem" data-share-service="max" target="_blank" rel="noopener noreferrer"><span class="pc-share-wordmark" aria-hidden="true">M</span>MAX</a><button type="button" role="menuitem" data-copy-share-link>▢ Скопировать ссылку</button><span class="pc-share-status" data-share-status role="status" aria-live="polite"></span></div></div></div>';
-  if(skuLabel){skuLabel.classList.add("pc-sku");skuLabel.insertAdjacentHTML("afterend",shareMarkup);}else meta.insertAdjacentHTML("beforeend",shareMarkup);
+  const shareMarkup='<div class="pc-rating"><b>Нет оценок</b><a href="reviews.html" aria-label="Отзывы покупателей">(0 отзывов)</a><i aria-hidden="true"></i><div class="pc-share-wrap"><button class="pc-share-toggle" type="button" data-share-toggle aria-haspopup="true" aria-expanded="false" aria-controls="pc-share-menu">↗ Поделиться</button><div class="pc-share-menu" id="pc-share-menu" role="menu" aria-label="Поделиться ссылкой" hidden><a role="menuitem" data-share-service="telegram" target="_blank" rel="noopener noreferrer"><span class="pc-share-wordmark" aria-hidden="true">➤</span>Telegram</a><a role="menuitem" data-share-service="vk" target="_blank" rel="noopener noreferrer"><span class="pc-share-wordmark" aria-hidden="true">VK</span>ВКонтакте</a><a role="menuitem" data-share-service="max" target="_blank" rel="noopener noreferrer"><span class="pc-share-wordmark" aria-hidden="true">M</span>MAX</a><button type="button" role="menuitem" data-copy-share-link>▢ Скопировать ссылку</button><span class="pc-share-status" data-share-status role="status" aria-live="polite"></span></div></div></div>';
+  if(skuLabel)skuLabel.classList.add("pc-sku");
+  const heading=info.querySelector("h1");
+  if(heading)heading.insertAdjacentHTML("afterend",shareMarkup);else meta.insertAdjacentHTML("beforeend",shareMarkup);
  }
  decorate(".product-action-row","pc-action-row");
  const view3d=root.querySelector(".product-view-3d");
