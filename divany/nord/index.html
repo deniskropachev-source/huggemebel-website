@@ -202,11 +202,41 @@ layout: null
   </div>
 </footer>
 <script src="app.js?v={{ site.github.build_revision }}"></script>
+<script src="nord-fabric-gallery-data.js?v=nord-samples-v1"></script>
 
 <script src="cart.js?v={{ site.github.build_revision }}"></script>
 <script>
     const previewGalleryTrack = document.querySelector('#pc-gallery-track');
     const previewThumbWrap = document.querySelector('.pc-thumbnails');
+    (window.HUGGE_NORD_FABRIC_BASE_PHOTOS || []).forEach(fabric => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.image = fabric.file;
+      button.dataset.alt = 'Диван Nord в ткани «' + fabric.tone + '»';
+      button.dataset.fabricColorKey = fabric.colorId;
+      button.setAttribute('aria-label', 'Цвет обивки: ' + fabric.tone);
+      const image = document.createElement('img');
+      image.src = fabric.file;
+      image.alt = '';
+      image.loading = 'lazy';
+      button.append(image);
+      previewThumbWrap.append(button);
+    });
+    (window.HUGGE_NORD_FABRIC_SAMPLE_PHOTOS || []).forEach(fabric => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.image = fabric.file;
+      button.dataset.alt = 'Диван Nord в образце ткани «' + fabric.tone + '», коллекция ' + fabric.collection;
+      button.dataset.fabricSampleKey = fabric.key;
+      button.setAttribute('aria-label', 'Образец ткани: ' + fabric.tone + ', ' + fabric.collection);
+      const image = document.createElement('img');
+      image.src = fabric.file;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      button.append(image);
+      previewThumbWrap.append(button);
+    });
     const previewThumbs = Array.from(document.querySelectorAll('.pc-thumbnails button'));
     const previewSlides = [previewGalleryTrack.querySelector('.pc-gallery-slide')];
     previewThumbs.slice(1).forEach(button => {

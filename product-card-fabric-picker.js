@@ -179,6 +179,14 @@ function updateConfiguratorLinks() {
 function saveSelection() {
   try { localStorage.setItem(savedConfigKey, JSON.stringify({typeId:selectedTypeId,colorId:selectedColorId,collectionId:selectedCollectionId,sampleId:selectedFabricSampleId})); } catch (_) {}
 }
+function syncNordGalleryToFabric() {
+  const sampleKey = [selectedTypeId, selectedCollectionId, selectedFabricSampleId].join('|');
+  const galleryButtons = Array.from(document.querySelectorAll('.pc-thumbnails button'));
+  const sampleButton = galleryButtons.find(button => button.dataset.fabricSampleKey === sampleKey);
+  const colorButton = galleryButtons.find(button => button.dataset.fabricColorKey === selectedColorId);
+  const button = sampleButton || colorButton;
+  if (button && !button.classList.contains('is-active')) button.click();
+}
 function updateCurrent() {
   const label = selected.type + ' · ' + selected.tone;
   fabricCurrent.textContent = label;
@@ -188,6 +196,7 @@ function updateCurrent() {
   else{fabricSwatch.style.backgroundImage='none';fabricSwatch.style.backgroundPosition='center';fabricSwatch.style.backgroundSize='cover';}
   fabricOpen.setAttribute('aria-label', 'Выбрать обивку. Сейчас выбрано: ' + label);
   updateConfiguratorLinks();
+  syncNordGalleryToFabric();
 }
 function renderFabricChoices() {
   const state = syncSelectedSample();

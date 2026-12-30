@@ -115,6 +115,9 @@
       "armrest",
       "back"
     ],
-    "recommendedFormat": "WebP, кадры 4:3 с единым интерьером, светом и ракурсом; меняется только ткань дивана."
-  }
+    "recommendedFormat": "WebP, кадры 4:3 с единым интерьером, светом и ракурсом; меняется только ткань дивана.",
+    "samplePhotoRequirement": "Для образцов тканей из коллекций галерея Nord включает отдельный кадр в соответствующем цвете; выбор образца открывает связанный кадр."
+  },
+  "sampleGalleryManifest": "images/nord/fabric-samples-manifest.json",
+  "samplePhotoCount": 60
 }
