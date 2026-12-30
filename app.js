@@ -1,9 +1,7 @@
 const siteBasePath = window.location.pathname.startsWith('/huggemebel-website/') ? '/huggemebel-website/' : '/';
 const siteBase = new URL(siteBasePath, window.location.origin);
 const siteHref = path => new URL(String(path).replace(/^(?:\.\.\/)+/, ''), siteBase).href;
-const homeConstructorIcon = document.body.classList.contains('home-page')
-  ? '<svg class="product-constructor-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5M8 5.2 16 9.7"/></svg>'
-  : '';
+const homeConstructorIcon = '<svg class="product-constructor-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 2.8 7 4v7l-7 4-7-4v-7l7-4Z"/><path d="m9.5 9.8 7-3M9.5 9.8v8M9.5 9.8l-7-3"/><path d="M14 12.2v8.2l2.1-2.1 1.8 3.1 1.5-.9-1.8-3.1h3.1L14 12.2Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>';
 
 /* Render one shared header on every public page. */
 (() => {
