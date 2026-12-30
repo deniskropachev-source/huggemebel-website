@@ -9,7 +9,7 @@
   "banquette":"banketki"
  };
  const names={
-  "sofa-straight":["Nord","Luna","для дома"],
+  "sofa-straight":["Fjord","Skagen","для дома"],
   "sofa-corner":["01","02","для дома"],
   "armchair":["01","02","для дома"],
   "pouf":["01","02","для дома"],
@@ -44,7 +44,7 @@
   items.forEach((x,index)=>{
    const p=window.HUGGE_PRODUCTS[x.id];
    const modelName=names[x.id][Number(x.model)-1]||String(x.model);
-   const title=x.id==='sofa-straight'&&x.model==='1'?'Nord':p.title+' '+modelName;
+   const title=x.id==='sofa-straight'&&x.model==='1'?'Fjord':p.title+' '+modelName;
    const sku=p.sku+'-'+x.model;
    const card=make('article','favorite-card');
    const imageLink=make('a','favorite-card-image');

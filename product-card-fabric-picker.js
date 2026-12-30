@@ -261,7 +261,7 @@ let cartResetTimer = 0;
 cartButton.addEventListener('click', () => {
   if (!window.HMCart || typeof window.HMCart.add !== 'function') { cartLabel.textContent = 'Корзина недоступна'; return; }
   try {
-    window.HMCart.add({image:new URL('images/nord/nord-primary-living-v2.png', document.baseURI).href,title:'Диван Nord',sku:'HM-SF-001-1',price:23990,category:'sofa-straight',model:'1',custom:false,quantity:1,width:2000,depth:800,height:800,fabric:selected.type + ' — ' + selected.tone + ' — ' + selected.collection + ' (' + selected.id + ')',purpose:'Для дома'});
+    window.HMCart.add({image:new URL('images/nord/nord-primary-living-v2.png', document.baseURI).href,title:'Диван Fjord',sku:'HM-SF-001-1',price:23990,category:'sofa-straight',model:'1',custom:false,quantity:1,width:2000,depth:800,height:800,fabric:selected.type + ' — ' + selected.tone + ' — ' + selected.collection + ' (' + selected.id + ')',purpose:'Для дома'});
     cartButton.classList.add('is-added'); cartLabel.textContent = 'Добавлено ✓';
     clearTimeout(cartResetTimer); cartResetTimer = setTimeout(() => { cartButton.classList.remove('is-added'); cartLabel.textContent = 'В корзину'; }, 2400);
   } catch (_) { cartLabel.textContent = 'Не удалось добавить'; }

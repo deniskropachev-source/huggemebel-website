@@ -548,8 +548,8 @@ if (footerLegal && !footerLegal.closest('footer')?.querySelector('.footer-platfo
 
   const image = (id, width = 960) => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + width + '&h=' + Math.round(width * 0.75) + '&q=85';
   const products = {
-    nord: { title: 'Диван Nord', category: 'Прямой диван', href: 'divany/nord/', image: siteHref('images/nord/nord-interior.webp?v=home-slider-20261229') },
-    luna: { title: 'Диван Luna', category: 'Прямой диван', href: 'divany/luna/', image: image('photo-1555041469-a586c61ea9bc') },
+    nord: { title: 'Диван Fjord', category: 'Прямой диван', href: 'divany/nord/', image: siteHref('images/nord/nord-interior.webp?v=home-slider-20261229') },
+    luna: { title: 'Диван Skagen', category: 'Прямой диван', href: 'divany/luna/', image: image('photo-1555041469-a586c61ea9bc') },
     corner: { title: 'Угловой диван · 01', category: 'Угловой диван', href: 'uglovye-divany/01/', image: image('photo-1550254478-ead40cc54513') },
     armchair: { title: 'Кресло · 01', category: 'Кресло', href: 'kresla/01/', image: image('photo-1567538096630-e0c55bd6374c') },
     modular: { title: 'Модульный диван · 01', category: 'Модульный диван', href: 'modulnye-divany/01/', image: image('photo-1600210492486-724fe5c67fb0') },

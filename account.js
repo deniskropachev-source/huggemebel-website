@@ -286,7 +286,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  const preview=document.getElementById('account-favorites-preview');
  if(!summary||!preview)return;
  const names={
-  'sofa-straight':['Nord','Luna','для дома'],
+  'sofa-straight':['Fjord','Skagen','для дома'],
   'sofa-corner':['01','02','для дома'],
   armchair:['01','02','для дома'],
   pouf:['01','02','для дома'],
@@ -315,7 +315,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    image.loading='lazy';
    image.src=item.id==='sofa-straight'&&String(item.model)==='1'?'images/nord/nord-interior.webp':product.image;
    const label=document.createElement('span');
-   label.textContent=item.id==='sofa-straight'&&item.model==='1'?'Nord':product.title+' '+modelName;
+   label.textContent=item.id==='sofa-straight'&&item.model==='1'?'Fjord':product.title+' '+modelName;
    link.append(image,label);
    preview.append(link);
   });
@@ -419,7 +419,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
    });
    header.append(el('h3','',title),actions);
    card.append(header,el('p','saved-configuration-product',(config.product?.name||record.productName||'Модель')+' · '+(config.product?.category||'')));
-   if(/nord/i.test(String(title)+' '+String(config.product?.name||record.productName||''))){const preview=el('img','saved-configuration-preview');preview.src='images/nord/nord-green-main.webp';preview.alt='Диван Nord в зелёной обивке';preview.loading='lazy';card.append(preview);}
+   if(/nord/i.test(String(title)+' '+String(config.product?.name||record.productName||''))){const preview=el('img','saved-configuration-preview');preview.src='images/nord/nord-green-main.webp';preview.alt='Диван Fjord в зелёной обивке';preview.loading='lazy';card.append(preview);}
    const dimensions=config.dimensions||{};
    const grid=el('div','saved-configuration-details');
    [['Габариты',(dimensions.width??'—')+' × '+(dimensions.depth??'—')+' × '+(dimensions.height??'—')+' мм'],['Обивка',[config.upholstery?.material,config.upholstery?.color,config.upholstery?.name].filter(Boolean).join(' · ')||'—'],['Спинка',config.modules?.back||'—'],['Боковины',config.modules?.arms||'—'],['Сиденье',config.modules?.seat||'—'],['Опоры',config.modules?.supports||'—'],['Высота опор',config.modules?.supportHeight??'—']].forEach(([label,value])=>{const item=el('div','saved-configuration-detail');item.append(el('span','',label),el('b','',String(value)));grid.append(item);});
