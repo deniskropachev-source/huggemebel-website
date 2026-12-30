@@ -43,7 +43,6 @@ const nordGallery=nordDimensions?[
  {src:new URL("images/nord/nord-rear-v2.png",documentsBase).href,label:"Вид сзади",alt:"Диван Nord, вид сзади"},
  {src:new URL("images/nord/nord-side-angle.webp",documentsBase).href,label:"Ракурс 3/4",alt:"Диван Nord, боковой ракурс"},
  {src:new URL("images/nord/nord-back-angle.webp",documentsBase).href,label:"Задний ракурс",alt:"Диван Nord сзади под углом"},
- {src:new URL("images/nord/nord-top.webp",documentsBase).href,label:"Вид сверху",alt:"Диван Nord, вид сверху"},
  {src:new URL("images/nord/nord-green-armrest.webp",documentsBase).href,label:"Подлокотник",alt:"Обивка и форма подлокотника дивана Nord"},
  {src:new URL("images/nord/nord-green-fabric.webp",documentsBase).href,label:"Фактура обивки",alt:"Фактура ткани дивана Nord"}
 ]:((id==='sofa-straight'||id==='sofa-corner'||id==='modular')&&validModel)?(()=>{const key=id==='sofa-straight'?(model==='2'?'luna':'straight-home'):id==='sofa-corner'?(model==='1'?'corner-01':model==='2'?'corner-02':'corner-home'):(model==='1'?'modular-01':model==='2'?'modular-02':'modular-home');const basePath='images/sofas/'+key+'/';return [{src:new URL(basePath+'interior.png',documentsBase).href,label:'В интерьере',alt:p.title+' в интерьере'},...Array.from({length:9},(_,i)=>({src:new URL(basePath+'angle-'+String(i+1).padStart(2,'0')+'.png',documentsBase).href,label:'Ракурс '+(i+1),alt:p.title+' — 3D ракурс '+(i+1)}))]})():null;
