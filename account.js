@@ -286,7 +286,7 @@ document.querySelectorAll('.order-detail-toggle').forEach(button=>{
  const preview=document.getElementById('account-favorites-preview');
  if(!summary||!preview)return;
  const names={
-  'sofa-straight':['Fjord','Skagen','для дома'],
+  'sofa-straight':['Fjord','Skagen','Fjord'],
   'sofa-corner':['01','02','для дома'],
   armchair:['01','02','для дома'],
   pouf:['01','02','для дома'],

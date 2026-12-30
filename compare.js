@@ -9,7 +9,7 @@
   const feedback=document.getElementById('compare-status');
   const routes={'sofa-straight':'divany','sofa-corner':'uglovye-divany',armchair:'kresla',pouf:'pufy',modular:'modulnye-divany',banquette:'banketki'};
   const modelUrl=(id,model)=>routes[id]+'/'+(id==='sofa-straight'?['nord','luna','home-01'][Number(model)-1]:String(model).padStart(2,'0'))+'/';
-  const modelTitle=(p,id,model)=>id==='sofa-straight'&&model==='1'?'Fjord':p.title+' '+(id==='sofa-straight'?['Fjord','Skagen','для дома']:['01','02','для дома'])[Number(model)-1];
+  const modelTitle=(p,id,model)=>id==='sofa-straight'&&model==='1'?'Fjord':p.title+' '+(id==='sofa-straight'?['Fjord','Skagen','Fjord']:['01','02','для дома'])[Number(model)-1];
   const price=p=>typeof p.price==='number'&&Number.isFinite(p.price)?'от '+new Intl.NumberFormat('ru-RU').format(p.price)+' ₽':'Уточняется';
   const known=value=>value!==null&&value!==undefined&&String(value).trim()!=='';
   const valueText=(value,hasField)=>hasField?(known(value)?String(value):'Уточняется'):'—';
