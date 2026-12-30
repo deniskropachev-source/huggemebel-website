@@ -13,5 +13,6 @@ window.HUGGE_PRODUCTS={
 window.HUGGE_MODEL_SPECS=Object.fromEntries(Object.entries(window.HUGGE_PRODUCTS).flatMap(([id,p])=>[1,2,3].map(n=>[p.sku+'-'+n,{
 "Габариты (Ш × Г × В)":null,"Посадочное место (Г × В)":null,"Высота":null,"Материал каркаса":null,"Наполнитель сиденья":null,"Материал опор":null,"Материал обивки":null,"Цвет":null,"Просвет от пола":null,"Максимальная нагрузка на посадочное место":null,"Вариант доставки":null,"Страна производства":null,"Гарантия":null,...(id.startsWith("sofa-")||id==="modular"?{"Спальное место":null,"Механизм трансформации":null,"Ящик для белья":null,"Наполнитель приспинных подушек":null,"Декоративные подушки":null,"Максимальная нагрузка на спальное место":null}:{}),...(id!=="pouf"?{"Высота подлокотников":null,"Цвет подлокотников":null}:{}),...(id==="sofa-corner"?{"Ориентация угла":null}:{}),...(id==="modular"?{"Состав модулей":null}:{}),"Серия":null,"Коллекция":null}])));
 window.HUGGE_MODEL_SPECS["HM-SF-001-1"]["Габариты (Ш × Г × В)"]="2000 × 800 × 800 мм";
+window.HUGGE_MODEL_SPECS["HM-SF-001-2"]["Габариты (Ш × Г × В)"]="2000 × 800 × 800 мм";
 window.HUGGE_MODEL_SPECS["HM-SF-001-3"]["Габариты (Ш × Г × В)"]="2000 × 800 × 800 мм";
 window.HUGGE_MODEL_SPECS["HM-SF-001-1"]["Высота"]="450 мм";

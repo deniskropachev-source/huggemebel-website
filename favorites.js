@@ -9,7 +9,7 @@
   "banquette":"banketki"
  };
  const names={
-  "sofa-straight":["Fjord","Skagen","Fjord"],
+  "sofa-straight":["Nord","Skagen","Fjord"],
   "sofa-corner":["01","02","для дома"],
   "armchair":["01","02","для дома"],
   "pouf":["01","02","для дома"],
