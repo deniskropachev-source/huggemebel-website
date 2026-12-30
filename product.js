@@ -37,8 +37,20 @@ const modelSpecRows=[["Тип",modelTypeLabels[id]||p?.title||"Модель"],..
 const dimensionValues=nordDimensions?[nordDimensions.width,nordDimensions.depth,nordDimensions.height]:(String(window.HUGGE_MODEL_SPECS?.[p?.sku]?.["Габариты (Ш × Г × В)"]||"").match(/\d+/g)||[]).slice(0,3);
 const modelDimensions=dimensionValues.length===3&&dimensionValues.every(Number.isFinite)?{width:dimensionValues[0],depth:dimensionValues[1],height:dimensionValues[2]}:null;
 const sizeSummaryMarkup=[{label:"Ширина",icon:"↔"},{label:"Глубина",icon:"↗"},{label:"Высота",icon:"↕"}].map((item,index)=>"<div><span aria-hidden=\"true\">"+item.icon+"</span><small>"+item.label+"</small><b>"+(dimensionValues[index]?dimensionValues[index]+" мм":"Уточняется")+"</b></div>").join("");
+const nordFabricGalleryPhotos=[
+ {id:"MAT-DEMO-01",tone:"Изумрудный",file:"nord-primary-living-v2.png?v=nord-gallery-fabrics-v1"},
+ {id:"MAT-DEMO-02",tone:"Графитовый",file:"fabrics/graphite.webp"},
+ {id:"MAT-DEMO-03",tone:"Тёмно-синий",file:"fabrics/ocean.webp"},
+ {id:"MAT-DEMO-04",tone:"Песочный",file:"fabrics/sand.webp"},
+ {id:"MAT-DEMO-05",tone:"Светло-серый",file:"fabrics/silver.webp"},
+ {id:"MAT-DEMO-06",tone:"Молочный",file:"fabrics/ivory.webp"},
+ {id:"MAT-DEMO-07",tone:"Бежевый",file:"fabrics/beige.webp"},
+ {id:"MAT-DEMO-08",tone:"Шоколадный",file:"fabrics/chocolate.webp"},
+ {id:"MAT-DEMO-09",tone:"Терракотовый",file:"fabrics/terracotta.webp"},
+ {id:"MAT-DEMO-10",tone:"Бордовый",file:"fabrics/burgundy.webp"}
+];
 const nordGallery=nordDimensions?[
- {src:new URL("images/nord/nord-primary-living-v2.png?v=nord-gallery-photos-20261228-v2",documentsBase).href,label:"В интерьере",alt:"Диван Nord в изумрудной обивке в светлом интерьере"},
+ ...nordFabricGalleryPhotos.map(fabric=>({fabricId:fabric.id,fabricTone:fabric.tone,src:new URL("images/nord/"+fabric.file,documentsBase).href,label:"Ткань: "+fabric.tone,alt:"Диван Nord в ткани «"+fabric.tone+"» в том же интерьере"})),
  {src:new URL("images/nord/nord-side-v2.png",documentsBase).href,label:"Вид сбоку",alt:"Диван Nord, вид сбоку"},
  {src:new URL("images/nord/nord-rear-v2.png",documentsBase).href,label:"Вид сзади",alt:"Диван Nord, вид сзади"},
  {src:new URL("images/nord/nord-side-angle.webp",documentsBase).href,label:"Ракурс 3/4",alt:"Диван Nord, боковой ракурс"},
@@ -276,15 +288,15 @@ const categoryHref=escapeModelCardText(new URL("index.html",documentsBase).href)
 const demoFabricTypes=[{id:"velour",name:"Велюр"},{id:"chenille",name:"Шенилл"},{id:"boucle",name:"Букле"},{id:"eco-leather",name:"Экокожа"},{id:"matting",name:"Рогожка"}];
 const demoFabricColors=[
 {id:"MAT-DEMO-01",name:"Emerald",tone:"Изумрудный",hex:"#164b3c",galleryStatus:"available"},
-{id:"MAT-DEMO-02",name:"Graphite",tone:"Графитовый",hex:"#46515a",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-03",name:"Ocean",tone:"Тёмно-синий",hex:"#244b64",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-04",name:"Sand",tone:"Песочный",hex:"#d8cbb9",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-05",name:"Silver",tone:"Светло-серый",hex:"#aab4bc",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-06",name:"Ivory",tone:"Молочный",hex:"#eee7d8",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-07",name:"Beige",tone:"Бежевый",hex:"#b99b78",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-08",name:"Chocolate",tone:"Шоколадный",hex:"#604334",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-09",name:"Terracotta",tone:"Терракотовый",hex:"#b9654b",galleryStatus:"awaiting_photos"},
-{id:"MAT-DEMO-10",name:"Burgundy",tone:"Бордовый",hex:"#702d3b",galleryStatus:"awaiting_photos"}];
+{id:"MAT-DEMO-02",name:"Graphite",tone:"Графитовый",hex:"#46515a",galleryStatus:"available"},
+{id:"MAT-DEMO-03",name:"Ocean",tone:"Тёмно-синий",hex:"#244b64",galleryStatus:"available"},
+{id:"MAT-DEMO-04",name:"Sand",tone:"Песочный",hex:"#d8cbb9",galleryStatus:"available"},
+{id:"MAT-DEMO-05",name:"Silver",tone:"Светло-серый",hex:"#aab4bc",galleryStatus:"available"},
+{id:"MAT-DEMO-06",name:"Ivory",tone:"Молочный",hex:"#eee7d8",galleryStatus:"available"},
+{id:"MAT-DEMO-07",name:"Beige",tone:"Бежевый",hex:"#b99b78",galleryStatus:"available"},
+{id:"MAT-DEMO-08",name:"Chocolate",tone:"Шоколадный",hex:"#604334",galleryStatus:"available"},
+{id:"MAT-DEMO-09",name:"Terracotta",tone:"Терракотовый",hex:"#b9654b",galleryStatus:"available"},
+{id:"MAT-DEMO-10",name:"Burgundy",tone:"Бордовый",hex:"#702d3b",galleryStatus:"available"}];
 const carminaSampleByColor={"MAT-DEMO-01":"Aqua","MAT-DEMO-02":"Ebony","MAT-DEMO-03":"Denim","MAT-DEMO-04":"Truffle","MAT-DEMO-05":"Silver","MAT-DEMO-06":"Cream","MAT-DEMO-07":"Truffle","MAT-DEMO-08":"Chocolate","MAT-DEMO-09":"Red","MAT-DEMO-10":"Mulberry"};
 const primeiraSampleByColor={"MAT-DEMO-01":"Forest","MAT-DEMO-02":"Asphalt","MAT-DEMO-03":"Marine","MAT-DEMO-04":"Putty","MAT-DEMO-05":"Silver","MAT-DEMO-06":"Putty","MAT-DEMO-07":"Mushroom","MAT-DEMO-08":"Tobacco","MAT-DEMO-09":"Paprika","MAT-DEMO-10":"Burgundy"};
 const defaultFabricSampleByColor={"MAT-DEMO-01":"Bottle","MAT-DEMO-02":"Silver","MAT-DEMO-03":"Navy","MAT-DEMO-04":"Putty","MAT-DEMO-05":"Silver","MAT-DEMO-06":"Putty","MAT-DEMO-07":"Putty","MAT-DEMO-08":"Stone","MAT-DEMO-09":"Terracotta","MAT-DEMO-10":"Damson"};
@@ -774,6 +786,13 @@ function syncConfiguratorLink(){
  const url=new URL('https://deniskropachev-source.github.io/soft-furniture-3d-configurator/');const params={v:'101',step:'1',source:'huggemebel',category:id,model,sku:p.sku,configuration:isCustom()?'custom':'standard',currency:'RUB',quantity:1};if(isCustom()){for(const k of ['width','depth']){const el=root.querySelector('#custom-'+k);if(el.value&&el.checkValidity())params[k+'Mm']=el.value;}}if(id==='sofa-straight'&&model==='1'){params.widthMm=params.widthMm||2000;params.depthMm=params.depthMm||800;params.heightMm=800;}params.fabricId=selected.id;params.fabricName=selected.tone;params.fabricColor=selected.hex;params.fabricType=selected.type;params.fabricCollection=selected.collection;params.fabricCollectionId=selected.collectionId;params.fabricArticle=selected.article||"";params.fabricComposition=selected.composition||"";params.fabricDensity=selected.density||"";url.search=new URLSearchParams(params).toString();root.querySelectorAll('.product-view-3d,.product-config-link').forEach(a=>a.href=url.href);}
 function updateRequest(){syncConfiguratorLink();}
 
+function syncNordGalleryToFabric(){
+ if(!nordDimensions||!nordGallery)return;
+ const color=fabricColors.find(item=>item.id===selectedColorId);
+ const index=nordGallery.findIndex(item=>item.fabricTone&&normalizeFabricTone(item.fabricTone)===normalizeFabricTone(color?.tone));
+ if(index<0)return;
+ root.querySelector('.gallery-thumb[data-gallery-index="'+index+'"]')?.click();
+}
 function renderFabric(){const label=selected.type+" · "+selected.tone+" · "+selected.collection;if(current)current.textContent="Выбрано: "+label;if(fabricOpen){fabricOpen.textContent="Выберите обивку";fabricOpen.setAttribute("aria-label",nordDimensions?"Выберите обивку":"Выбрать ткань. Сейчас выбрано: "+label);}if(colorSwatch){const chosenColor=fabricColors.find(item=>item.id===selectedColorId);colorSwatch.style.setProperty("--fabric-color",(nordDimensions?chosenColor?.hex:selected.hex)||"#164b3c");colorSwatch.setAttribute("aria-label",nordDimensions?"Изменить обивку. Сейчас выбрано: "+label:"Выбранная обивка: "+label);colorSwatch.title=selected.tone;const colorPhoto=colorSwatch.querySelector("i");if(colorPhoto){const safePhoto=selected.samplePhoto?encodeURI(String(selected.samplePhoto)):"";colorPhoto.style.setProperty("background-image",safePhoto?`url("${safePhoto}")`:"none");colorPhoto.style.setProperty("background-position",selected.samplePosition||"center");colorPhoto.style.setProperty("background-size",selected.samplePosition?"400% 200%":"cover");}}if(colorSwatchName)colorSwatchName.textContent=selected.type+" · "+selected.tone;
 const quickSwatches=root.querySelector(".nord-inline-fabric-swatches");
 if(quickSwatches){
@@ -781,7 +800,7 @@ if(quickSwatches){
  const currentColor=fabricColors.find(item=>item.id===selectedColorId);
  if(currentColor&&!activeColors.some(item=>item.id===currentColor.id))activeColors[activeColors.length-1]=currentColor;
  quickSwatches.innerHTML=activeColors.map(item=>{const sample=fabricSampleForColor(item);return '<button type="button" class="nord-inline-fabric-swatch'+(item.id===selectedColorId?' selected':'')+'" data-fabric-color="'+item.id+'" aria-label="'+String(item.tone).replace(/"/g,'&quot;')+'" title="'+String(item.tone).replace(/"/g,'&quot;')+'" aria-pressed="'+(item.id===selectedColorId)+'"><i style="--fabric-color:'+item.hex+';'+samplePhotoStyle(sample)+'"></i></button>';}).join("");
-}const note=root.querySelector("#fabric-picker-note");if(note)note.textContent="Выбирайте оттенок по фотографиям образцов. Цвет на экране может немного отличаться от реального материала.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selectedFabricSampleId?"Выбран образец "+selected.tone+". Фактический оттенок подтверждается по физическому образцу.":selected.galleryStatus==="available"?"Выбран оттенок ткани.":"Фотографии выбранного исполнения ещё не загружены.";}
+}const note=root.querySelector("#fabric-picker-note");if(note)note.textContent="Выбирайте оттенок по фотографиям образцов. Цвет на экране может немного отличаться от реального материала.";const status=root.querySelector("#fabric-gallery-status");if(status)status.textContent=selectedFabricSampleId?"Выбран образец "+selected.tone+". Фактический оттенок подтверждается по физическому образцу.":selected.galleryStatus==="available"?"Выбран оттенок ткани.":"Фотографии выбранного исполнения ещё не загружены.";syncNordGalleryToFabric();}
 renderFabric();
 function applyNordReturnedConfig(config){
  if(!config||config.product?.id!=="HM-NORD"||!config.dimensions||!config.upholstery)return false;

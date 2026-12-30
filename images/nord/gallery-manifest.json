@@ -17,7 +17,7 @@
       "directory": "images/nord",
       "status": "available",
       "images": {
-        "main": "nord-green-main.webp",
+        "main": "nord-primary-living-v2.png",
         "side": "nord-green-side.webp",
         "fabric": "nord-green-fabric.webp",
         "armrest": "nord-green-armrest.webp",
@@ -27,30 +27,83 @@
     {
       "id": "MAT-DEMO-02",
       "name": "Графитовый",
-      "directory": "images/nord/graphite",
-      "status": "awaiting_photos",
-      "images": {}
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/graphite.webp"
+      }
     },
     {
       "id": "MAT-DEMO-03",
       "name": "Тёмно-синий",
-      "directory": "images/nord/ocean",
-      "status": "awaiting_photos",
-      "images": {}
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/ocean.webp"
+      }
     },
     {
       "id": "MAT-DEMO-04",
       "name": "Песочный",
-      "directory": "images/nord/sand",
-      "status": "awaiting_photos",
-      "images": {}
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/sand.webp"
+      }
     },
     {
       "id": "MAT-DEMO-05",
       "name": "Светло-серый",
-      "directory": "images/nord/silver",
-      "status": "awaiting_photos",
-      "images": {}
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/silver.webp"
+      }
+    },
+    {
+      "id": "MAT-DEMO-06",
+      "name": "Молочный",
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/ivory.webp"
+      }
+    },
+    {
+      "id": "MAT-DEMO-07",
+      "name": "Бежевый",
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/beige.webp"
+      }
+    },
+    {
+      "id": "MAT-DEMO-08",
+      "name": "Шоколадный",
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/chocolate.webp"
+      }
+    },
+    {
+      "id": "MAT-DEMO-09",
+      "name": "Терракотовый",
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/terracotta.webp"
+      }
+    },
+    {
+      "id": "MAT-DEMO-10",
+      "name": "Бордовый",
+      "directory": "images/nord",
+      "status": "partial",
+      "images": {
+        "main": "fabrics/burgundy.webp"
+      }
     }
   ],
   "notes": {
@@ -62,6 +115,6 @@
       "armrest",
       "back"
     ],
-    "recommendedFormat": "WebP, кадры 4:3 с единым оттенком зелёной ткани и близкой экспозицией."
+    "recommendedFormat": "WebP, кадры 4:3 с единым интерьером, светом и ракурсом; меняется только ткань дивана."
   }
 }
