@@ -25,3 +25,4 @@
 @media(prefers-reduced-motion:reduce){.pc-related-card{transition:none}}
 
 .pc-action-row .pc-config-icon{width:20px;height:20px;flex:0 0 20px;display:block}
+.pc-gallery-slide img[role="button"]{cursor:zoom-in}.pc-gallery-slide img[role="button"]:focus-visible{outline:3px solid var(--pc-green);outline-offset:-3px}

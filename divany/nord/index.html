@@ -282,6 +282,76 @@ layout: null
         scrollPreviewTo(previewActiveIndex + (event.key === 'ArrowRight' ? 1 : -1));
       }
     });
+    const photoLightbox = document.createElement('dialog');
+    photoLightbox.className = 'product-lightbox pc-gallery-lightbox';
+    photoLightbox.setAttribute('aria-label', 'Фотографии дивана Nord');
+    photoLightbox.innerHTML = '<button type="button" class="gallery-close" aria-label="Закрыть">×</button><div class="product-lightbox-thumbs" aria-label="Фотографии дивана Nord"></div><div class="product-lightbox-stage"><button type="button" class="gallery-nav gallery-prev" aria-label="Предыдущее фото">‹</button><img alt=""><button type="button" class="gallery-nav gallery-next" aria-label="Следующее фото">›</button><span class="gallery-counter" aria-live="polite"></span></div>';
+    document.body.append(photoLightbox);
+    const lightboxImage = photoLightbox.querySelector('.product-lightbox-stage img');
+    const lightboxCounter = photoLightbox.querySelector('.gallery-counter');
+    const lightboxThumbWrap = photoLightbox.querySelector('.product-lightbox-thumbs');
+    const lightboxThumbButtons = [];
+    let lightboxIndex = 0;
+    const setLightboxIndex = index => {
+      lightboxIndex = (index + previewSlides.length) % previewSlides.length;
+      const source = previewSlides[lightboxIndex].querySelector('img');
+      lightboxImage.src = source.currentSrc || source.src;
+      lightboxImage.alt = source.alt;
+      lightboxCounter.textContent = (lightboxIndex + 1) + ' / ' + previewSlides.length;
+      lightboxThumbButtons.forEach((button, buttonIndex) => {
+        const active = buttonIndex === lightboxIndex;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      scrollPreviewTo(lightboxIndex);
+    };
+    const openPhotoLightbox = index => {
+      setLightboxIndex(index);
+      if (!photoLightbox.open) photoLightbox.showModal();
+    };
+    previewSlides.forEach((slide, index) => {
+      const source = slide.querySelector('img');
+      source.tabIndex = 0;
+      source.setAttribute('role', 'button');
+      source.setAttribute('aria-label', 'Открыть фото: ' + source.alt);
+      source.addEventListener('click', () => openPhotoLightbox(index));
+      source.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openPhotoLightbox(index);
+        }
+      });
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'product-lightbox-thumb';
+      button.setAttribute('aria-label', source.alt || 'Фото ' + (index + 1));
+      button.setAttribute('aria-pressed', 'false');
+      const image = document.createElement('img');
+      image.src = source.currentSrc || source.src;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      button.append(image);
+      button.addEventListener('click', () => setLightboxIndex(index));
+      lightboxThumbButtons.push(button);
+      lightboxThumbWrap.append(button);
+    });
+    photoLightbox.querySelector('.gallery-close').addEventListener('click', () => photoLightbox.close());
+    photoLightbox.querySelector('.gallery-prev').addEventListener('click', () => setLightboxIndex((lightboxIndex - 1 + previewSlides.length) % previewSlides.length));
+    photoLightbox.querySelector('.gallery-next').addEventListener('click', () => setLightboxIndex((lightboxIndex + 1) % previewSlides.length));
+    photoLightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setLightboxIndex((lightboxIndex - 1 + previewSlides.length) % previewSlides.length);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setLightboxIndex((lightboxIndex + 1) % previewSlides.length);
+      }
+    });
+    photoLightbox.addEventListener('click', event => {
+      if (event.target === photoLightbox) photoLightbox.close();
+    });
   </script>
 <script src="product-card-fabric-picker.js?v=preview-20261229-live-v1"></script>
 <script src="product-share.js?v=share-20261229-v1"></script>
